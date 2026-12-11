@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e99">
+<meta name="description" content="Find the nearest public water dispenser in Singapore.">
+<title>SG Water Dispenser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>💧 SG Water Dispenser</h1>
+  <p>Nearest public drinking water in Singapore</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search controls">
+    <button id="locate" type="button">Use my precise location</button>
+    <label>Radius
+      <select id="radius">
+        <option value="1000">1 km</option>
+        <option value="2000" selected>2 km</option>
+        <option value="5000">5 km</option>
+      </select>
+    </label>
+    <button id="search-centre" type="button" class="secondary">Search map centre</button>
+    <p id="status" role="status">Tap “Use my precise location”. Your browser will ask permission. Coordinates are used only to query OpenStreetMap for nearby points and are not stored by this app.</p>
+    <div class="areas" aria-label="Manual areas">
+      <span>No location?</span>
+      <button data-area="1.2903,103.8520" type="button">City Hall</button>
+      <button data-area="1.3521,103.8198" type="button">Central SG</button>
+      <button data-area="1.4382,103.7891" type="button">Woodlands</button>
+      <button data-area="1.3329,103.7436" type="button">Jurong East</button>
+      <button data-area="1.3526,103.9447" type="button">Tampines</button>
+    </div>
+  </section>
+
+  <div id="map" aria-label="Map of public drinking water points"></div>
+  <p id="map-fallback" hidden>Map library could not load. The nearest list below still works.</p>
+
+  <section>
+    <h2 id="results-heading">Nearest points</h2>
+    <p class="source">Source: OpenStreetMap via the Overpass API (<code>amenity=drinking_water</code> and <code>drinking_water=yes</code>). Coverage is community-mapped, incomplete and unverified. A point may be removed, closed or access-restricted.</p>
+    <ol id="results"></ol>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
