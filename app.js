@@ -92,8 +92,20 @@ if (typeof document !== "undefined") {
     map.setView([origin.lat, origin.lon], 15);
   }
 
+  let allPoints = [];
+
+  function drawPins(points) {
+    if (!markers) return;
+    markers.clearLayers();
+    points.forEach((point) => {
+      const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
+      L.marker([point.lat, point.lon]).addTo(markers)
+        .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
+    });
+  }
+
   function render(points, note = "") {
-    if (markers) markers.clearLayers();
+    drawPins(allPoints.length ? allPoints : points);
     if (!points.length) {
       resultsEl.innerHTML = `<li>No mapped drinking-water points found in this radius. Try 5 km. OpenStreetMap coverage is incomplete, so this does not mean none exists.</li>`;
       return;
@@ -104,10 +116,6 @@ if (typeof document !== "undefined") {
         .map((key) => `${key.replace("addr:", "")}: ${point.tags[key]}`).join(" · ");
       const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
       const osm = `https://www.openstreetmap.org/${point.id}`;
-      if (markers) {
-        L.marker([point.lat, point.lon]).addTo(markers)
-          .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
-      }
       return `<li><h3>${escapeHtml(point.name)}</h3>
         <span class="distance">${formatDistance(point.distance)}</span> straight-line
         ${useful ? `<p class="tags">${escapeHtml(useful)}</p>` : ""}
@@ -116,33 +124,36 @@ if (typeof document !== "undefined") {
     if (note) setStatus(note);
   }
 
+  function withDistances(origin) {
+    return allPoints
+      .map((point) => ({ ...point, distance: distanceMetres(origin, point) }))
+      .sort((a, b) => a.distance - b.distance);
+  }
+
   async function search(origin, label) {
+    if (!allPoints.length) await loadDataset();
+    if (!allPoints.length) return;
     const radius = Number(document.querySelector("#radius").value);
-    setStatus(`Searching OpenStreetMap within ${radius / 1000} km of ${label}…`);
-    locateBtn.disabled = true;
+    const sorted = withDistances(origin);
+    // Keep every pin on the map, with distances from this origin.
+    allPoints = sorted;
+    const within = sorted.filter((point) => point.distance <= radius);
+    render(within, `${within.length} point(s) within ${radius / 1000} km of ${label}, nearest first. All ${sorted.length} Singapore points stay pinned on the map. Coverage is incomplete and unverified.`);
+  }
+
+  async function loadDataset() {
+    setStatus("Loading the full Singapore dispenser list…");
     try {
-      const response = await fetch(OVERPASS_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: new URLSearchParams({ data: overpassQuery(origin.lat, origin.lon, radius) })
-      });
-      if (!response.ok) throw new Error(`Overpass returned HTTP ${response.status}`);
+      const response = await fetch("dispensers.json");
+      if (!response.ok) throw new Error(`dispensers.json returned HTTP ${response.status}`);
       const data = await response.json();
-      const points = normalise(data.elements || [], origin);
-      // Cache public pins and their distances only. Do not cache origin coordinates.
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), points }));
-      render(points, `${points.length} mapped point(s) found. Nearest first. Coverage is incomplete and unverified.`);
+      allPoints = (data.points || [])
+        .map((point) => ({ ...point, distance: distanceMetres(currentOrigin, point) }))
+        .sort((a, b) => a.distance - b.distance);
+      render(allPoints, `${allPoints.length} public drinking-water points across Singapore (OpenStreetMap, retrieved ${data.retrieved || "earlier"}). All are pinned on the map, nearest to central Singapore first. Tap “Use my precise location” to re-sort from you.`);
     } catch (error) {
-      // No fake pins on failure. Offer clearly labelled cached public pins if present.
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if (cached?.points?.length) {
-        render(cached.points, `Live search failed (${error.message}). Showing public pins cached ${new Date(cached.savedAt).toLocaleString()}; distances are from that earlier search. Tap search again to retry.`);
-      } else {
-        resultsEl.innerHTML = `<li class="error"><strong>Live search failed.</strong> ${escapeHtml(error.message)}. Check your connection and tap search again. No locations have been invented.</li>`;
-        setStatus("Could not reach OpenStreetMap. Please retry.");
-      }
-    } finally {
-      locateBtn.disabled = false;
+      resultsEl.innerHTML = `<li class="error"><strong>List failed to load.</strong> ${escapeHtml(error.message)}. Check your connection and reload. No locations have been invented.</li>`;
+      setStatus("Could not load the dispenser list. Please reload.");
     }
   }
 
@@ -180,6 +191,8 @@ if (typeof document !== "undefined") {
       search({ lat, lon }, button.textContent);
     });
   });
+
+  loadDataset();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

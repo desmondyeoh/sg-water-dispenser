@@ -29,7 +29,7 @@
       </select>
     </label>
     <button id="search-centre" type="button" class="secondary">Search map centre</button>
-    <p id="status" role="status">Tap “Use my precise location”. Your browser will ask permission. Coordinates are used only to query OpenStreetMap for nearby points and are not stored by this app.</p>
+    <p id="status" role="status">Loading the full Singapore dispenser list… All points are pinned on the map below. Tap “Use my precise location” to re-sort nearest to you. Your coordinates are not stored by this app.</p>
     <div class="areas" aria-label="Manual areas">
       <span>No location?</span>
       <button data-area="1.2903,103.8520" type="button">City Hall</button>
@@ -45,7 +45,7 @@
 
   <section>
     <h2 id="results-heading">Nearest points</h2>
-    <p class="source">Source: OpenStreetMap via the Overpass API (<code>amenity=drinking_water</code> and <code>drinking_water=yes</code>). Coverage is community-mapped, incomplete and unverified. A point may be removed, closed or access-restricted.</p>
+    <p class="source">Source: OpenStreetMap via the Overpass API (<code>amenity=drinking_water</code> and <code>drinking_water=yes</code>), snapshot in <code>dispensers.json</code> retrieved 18 Dec 2026. Coverage is community-mapped, incomplete and unverified. A point may be removed, closed or access-restricted.</p>
     <ol id="results"></ol>
   </section>
 </main>

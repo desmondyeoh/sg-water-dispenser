@@ -1,0 +1,2502 @@
+{
+ "source": "OpenStreetMap via Overpass API, amenity=drinking_water and drinking_water=yes, Singapore bbox",
+ "retrieved": "2026-12-18",
+ "count": 249,
+ "points": [
+  {
+   "id": "node/9875833653",
+   "lat": 1.2434368,
+   "lon": 103.8284799,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9875833654",
+   "lat": 1.2434891,
+   "lon": 103.8284746,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/4293905489",
+   "lat": 1.2511083,
+   "lon": 103.8172924,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/4293900892",
+   "lat": 1.2516221,
+   "lon": 103.8168527,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/13045384101",
+   "lat": 1.2542854,
+   "lon": 103.8140826,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11482357269",
+   "lat": 1.2556124,
+   "lon": 103.8175457,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5673179362",
+   "lat": 1.258495,
+   "lon": 103.8088338,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13110329392",
+   "lat": 1.2592924,
+   "lon": 103.8077974,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4555684792",
+   "lat": 1.2640354,
+   "lon": 103.8056269,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5569994923",
+   "lat": 1.26483,
+   "lon": 103.8034755,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5518438122",
+   "lat": 1.2659381,
+   "lon": 103.8020125,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5905840085",
+   "lat": 1.2670144,
+   "lon": 103.8189337,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5734106123",
+   "lat": 1.267178,
+   "lon": 103.8023221,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11235795242",
+   "lat": 1.2699072,
+   "lon": 103.7962837,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11235795243",
+   "lat": 1.2700576,
+   "lon": 103.7957564,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12927918525",
+   "lat": 1.2721564,
+   "lon": 103.8219364,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11141074189",
+   "lat": 1.272746,
+   "lon": 103.8188686,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13032519787",
+   "lat": 1.2743713,
+   "lon": 103.8475845,
+   "name": "Public drinking water point",
+   "tags": {
+    "drinking_water": "chilled",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10547818450",
+   "lat": 1.2746145,
+   "lon": 103.7917494,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5533557622",
+   "lat": 1.2747086,
+   "lon": 103.8045174,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5584617837",
+   "lat": 1.2747275,
+   "lon": 103.8043878,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5533557722",
+   "lat": 1.2753541,
+   "lon": 103.8044448,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5533557623",
+   "lat": 1.2753563,
+   "lon": 103.8044038,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10940110474",
+   "lat": 1.2756959,
+   "lon": 103.8043473,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5584618423",
+   "lat": 1.2757348,
+   "lon": 103.8042554,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10687458213",
+   "lat": 1.2759184,
+   "lon": 103.7913281,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13033102830",
+   "lat": 1.2760044,
+   "lon": 103.8336849,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10554393010",
+   "lat": 1.2760479,
+   "lon": 103.819724,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8362869784",
+   "lat": 1.2775951,
+   "lon": 103.8035327,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7056597521",
+   "lat": 1.2779975,
+   "lon": 103.812995,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6009464985",
+   "lat": 1.2781336,
+   "lon": 103.8134476,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10234854126",
+   "lat": 1.2786055,
+   "lon": 103.7987179,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13180122133",
+   "lat": 1.2790246,
+   "lon": 103.8012867,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5549359225",
+   "lat": 1.2792684,
+   "lon": 103.7980867,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12208424388",
+   "lat": 1.2801784,
+   "lon": 103.8710603,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5905840185",
+   "lat": 1.2805312,
+   "lon": 103.8712783,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "description": "On the roof under the shade.",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13038523380",
+   "lat": 1.2805487,
+   "lon": 103.8445334,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5913121885",
+   "lat": 1.281502,
+   "lon": 103.8439787,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11876208636",
+   "lat": 1.2816993,
+   "lon": 103.864613,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11379424741",
+   "lat": 1.2820064,
+   "lon": 103.8618695,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13444562083",
+   "lat": 1.2825871,
+   "lon": 103.8654265,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/14282901963",
+   "lat": 1.2826219,
+   "lon": 103.8635077,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7958463719",
+   "lat": 1.2835249,
+   "lon": 103.7910467,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5518507948",
+   "lat": 1.2839156,
+   "lon": 103.7903177,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11048973413",
+   "lat": 1.2850933,
+   "lon": 103.862505,
+   "name": "Bottle refill station",
+   "tags": {
+    "name": "Bottle refill station",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13032898271",
+   "lat": 1.2862254,
+   "lon": 103.8422548,
+   "name": "Offer & save",
+   "tags": {
+    "name": "Offer & save",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/5479250978",
+   "lat": 1.287429,
+   "lon": 103.8154079,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7813586604",
+   "lat": 1.2883353,
+   "lon": 103.8462761,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "private",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5518019326",
+   "lat": 1.2892221,
+   "lon": 103.7715841,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5560746675",
+   "lat": 1.2892663,
+   "lon": 103.7715755,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9448969830",
+   "lat": 1.2894343,
+   "lon": 103.7989654,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11046386446",
+   "lat": 1.289782,
+   "lon": 103.7703343,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11039879146",
+   "lat": 1.2898107,
+   "lon": 103.8559329,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6328446557",
+   "lat": 1.2916865,
+   "lon": 103.8479564,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5682315421",
+   "lat": 1.2919866,
+   "lon": 103.8472966,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11137500578",
+   "lat": 1.292553,
+   "lon": 103.7738644,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13377823626",
+   "lat": 1.292558,
+   "lon": 103.845319,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13377823627",
+   "lat": 1.2925914,
+   "lon": 103.8453074,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5700952521",
+   "lat": 1.2930491,
+   "lon": 103.8455509,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5936531505",
+   "lat": 1.2936836,
+   "lon": 103.7741557,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5284518591",
+   "lat": 1.2945044,
+   "lon": 103.8458534,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5936531503",
+   "lat": 1.2946351,
+   "lon": 103.773893,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14321073414",
+   "lat": 1.2948289,
+   "lon": 103.7742462,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12865862982",
+   "lat": 1.2950292,
+   "lon": 103.8664839,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5971138873",
+   "lat": 1.2950839,
+   "lon": 103.7723576,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12866199848",
+   "lat": 1.2951281,
+   "lon": 103.8932848,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5936531502",
+   "lat": 1.2952892,
+   "lon": 103.7737855,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5580292721",
+   "lat": 1.2965536,
+   "lon": 103.8027929,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8597982482",
+   "lat": 1.2965838,
+   "lon": 103.89939,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11018992694",
+   "lat": 1.2966467,
+   "lon": 103.780415,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10134055934",
+   "lat": 1.2967476,
+   "lon": 103.8864964,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11816881169",
+   "lat": 1.2967823,
+   "lon": 103.8531235,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/5710746921",
+   "lat": 1.2967969,
+   "lon": 103.762646,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9345938582",
+   "lat": 1.2970672,
+   "lon": 103.7810517,
+   "name": "Public drinking water point",
+   "tags": {
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5204440733",
+   "lat": 1.2976636,
+   "lon": 103.8386349,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10702091656",
+   "lat": 1.2984397,
+   "lon": 103.9056862,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9776122090",
+   "lat": 1.2987256,
+   "lon": 103.76834,
+   "name": "Public drinking water point",
+   "tags": {
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10901301128",
+   "lat": 1.3003481,
+   "lon": 103.7758603,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10016104180",
+   "lat": 1.3024036,
+   "lon": 103.918185,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/11327670609",
+   "lat": 1.3024474,
+   "lon": 103.9182101,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/3924980567",
+   "lat": 1.3028325,
+   "lon": 103.7698155,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12201012012",
+   "lat": 1.3030966,
+   "lon": 103.766938,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11090863005",
+   "lat": 1.3040109,
+   "lon": 103.9239428,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7082552774",
+   "lat": 1.3040125,
+   "lon": 103.9239323,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11563386259",
+   "lat": 1.3050557,
+   "lon": 103.8516366,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "fee": "no",
+    "description": "On level 2 next to toilets",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12882643332",
+   "lat": 1.3056088,
+   "lon": 103.8673106,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/3671878660",
+   "lat": 1.3057862,
+   "lon": 103.7722841,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11395308824",
+   "lat": 1.3057891,
+   "lon": 103.8741253,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7082573701",
+   "lat": 1.3060371,
+   "lon": 103.9342505,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11663229533",
+   "lat": 1.3070705,
+   "lon": 103.8337662,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7092928666",
+   "lat": 1.3080661,
+   "lon": 103.8183271,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7109244557",
+   "lat": 1.3080845,
+   "lon": 103.8183084,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7804277687",
+   "lat": 1.3081839,
+   "lon": 103.8710394,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6378309985",
+   "lat": 1.3082511,
+   "lon": 103.8854488,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/6375722488",
+   "lat": 1.3085708,
+   "lon": 103.8861853,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/1757312860",
+   "lat": 1.3085827,
+   "lon": 103.8161303,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6378310185",
+   "lat": 1.3095732,
+   "lon": 103.8845088,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/13383084920",
+   "lat": 1.3101668,
+   "lon": 103.8151026,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14208391718",
+   "lat": 1.3112476,
+   "lon": 103.7948241,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9995358079",
+   "lat": 1.3112613,
+   "lon": 103.8139722,
+   "name": "Public drinking water point",
+   "tags": {
+    "drinking_water": "yes",
+    "amenity": "shelter"
+   }
+  },
+  {
+   "id": "node/6401751285",
+   "lat": 1.3118265,
+   "lon": 103.8146975,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9106384962",
+   "lat": 1.3137576,
+   "lon": 103.8100044,
+   "name": "Water fountain",
+   "tags": {
+    "name": "Water fountain",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9106311557",
+   "lat": 1.313958,
+   "lon": 103.8096667,
+   "name": "Water tap",
+   "tags": {
+    "name": "Water tap",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4781359822",
+   "lat": 1.3140834,
+   "lon": 103.8143822,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7626001720",
+   "lat": 1.3142957,
+   "lon": 103.9614581,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4293905189",
+   "lat": 1.3147294,
+   "lon": 103.8908243,
+   "name": "free drinking water",
+   "tags": {
+    "name": "free drinking water",
+    "addr:street": "Geylang Road",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/2854769902",
+   "lat": 1.3149603,
+   "lon": 103.8162547,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11834999299",
+   "lat": 1.3153165,
+   "lon": 103.8955425,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9042392565",
+   "lat": 1.3158863,
+   "lon": 103.9145158,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11521903352",
+   "lat": 1.3168043,
+   "lon": 103.8351061,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/11090809658",
+   "lat": 1.316885,
+   "lon": 103.975214,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12944665023",
+   "lat": 1.3171729,
+   "lon": 103.8165536,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10134028966",
+   "lat": 1.3173346,
+   "lon": 103.893454,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11243530837",
+   "lat": 1.3174605,
+   "lon": 103.8920645,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8957977444",
+   "lat": 1.3179092,
+   "lon": 103.9008583,
+   "name": "Public drinking water point",
+   "tags": {
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "description": "Water Fountain is behide shutter which is closed at night",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12400548920",
+   "lat": 1.3192526,
+   "lon": 103.9014851,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5743945683",
+   "lat": 1.3207208,
+   "lon": 103.8177913,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/10287172752",
+   "lat": 1.3207991,
+   "lon": 103.8178314,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11170437619",
+   "lat": 1.3220277,
+   "lon": 103.8153143,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8176574721",
+   "lat": 1.3229472,
+   "lon": 103.855273,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8176574419",
+   "lat": 1.3232412,
+   "lon": 103.8535975,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10705898796",
+   "lat": 1.3234269,
+   "lon": 103.8270131,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7321007610",
+   "lat": 1.3248454,
+   "lon": 103.8569847,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11520444351",
+   "lat": 1.3259775,
+   "lon": 103.8502402,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "drinking_water": "yes"
+   }
+  },
+  {
+   "id": "node/10134037751",
+   "lat": 1.3325838,
+   "lon": 103.8886348,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10785004447",
+   "lat": 1.3339189,
+   "lon": 103.7274962,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "wheelchair": "yes",
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6502182301",
+   "lat": 1.334056,
+   "lon": 103.776959,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "description": "Located outside the toilet",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8957985715",
+   "lat": 1.3354334,
+   "lon": 103.925006,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10005928489",
+   "lat": 1.3358394,
+   "lon": 103.7813955,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12466598433",
+   "lat": 1.3375522,
+   "lon": 103.7319479,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14094825881",
+   "lat": 1.3382111,
+   "lon": 103.694044,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "limited",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10797303047",
+   "lat": 1.3384787,
+   "lon": 103.6943579,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "limited",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8957987621",
+   "lat": 1.3387106,
+   "lon": 103.9335325,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10775706122",
+   "lat": 1.3388762,
+   "lon": 103.727328,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14405524894",
+   "lat": 1.3398026,
+   "lon": 103.9849766,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10775706121",
+   "lat": 1.3403331,
+   "lon": 103.7243314,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13703984702",
+   "lat": 1.3412151,
+   "lon": 103.9327364,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7263775363",
+   "lat": 1.3412447,
+   "lon": 103.7810721,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6499063738",
+   "lat": 1.3423826,
+   "lon": 103.8350633,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10611612614",
+   "lat": 1.3434651,
+   "lon": 103.7791774,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13811248969",
+   "lat": 1.3435274,
+   "lon": 103.7220708,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5846398487",
+   "lat": 1.3443399,
+   "lon": 103.8349953,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12881508753",
+   "lat": 1.3460267,
+   "lon": 103.6888975,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12883921642",
+   "lat": 1.3461821,
+   "lon": 103.6888946,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "private",
+    "fee": "no",
+    "wheelchair": "limited",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12882797140",
+   "lat": 1.3463006,
+   "lon": 103.688169,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/1736930799",
+   "lat": 1.347382,
+   "lon": 103.924348,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5518024033",
+   "lat": 1.3482512,
+   "lon": 103.7769249,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6342882663",
+   "lat": 1.3494938,
+   "lon": 103.7632123,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11953574017",
+   "lat": 1.3517568,
+   "lon": 103.7556394,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12083098139",
+   "lat": 1.351836,
+   "lon": 103.9882779,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "passengers",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12493906076",
+   "lat": 1.3518849,
+   "lon": 103.9842236,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/8957947305",
+   "lat": 1.3520428,
+   "lon": 103.9394976,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12083098129",
+   "lat": 1.3524392,
+   "lon": 103.9885373,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "passengers",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9018885948",
+   "lat": 1.3527652,
+   "lon": 103.9411997,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11975347494",
+   "lat": 1.3534933,
+   "lon": 103.9900323,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "passengers",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13694194381",
+   "lat": 1.3537817,
+   "lon": 103.9428927,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10951103540",
+   "lat": 1.354231,
+   "lon": 103.6876601,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "private",
+    "drinking_water": "yes",
+    "amenity": "water_point"
+   }
+  },
+  {
+   "id": "node/6935116885",
+   "lat": 1.3549759,
+   "lon": 103.9898206,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6935116985",
+   "lat": 1.3553102,
+   "lon": 103.9899742,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12951481408",
+   "lat": 1.3558007,
+   "lon": 103.9900641,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6935143187",
+   "lat": 1.3561833,
+   "lon": 103.9923579,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5542855929",
+   "lat": 1.35703,
+   "lon": 103.8127581,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10684979977",
+   "lat": 1.3572874,
+   "lon": 103.7681024,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12882882456",
+   "lat": 1.3573445,
+   "lon": 103.7494122,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "private",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13047407401",
+   "lat": 1.357475,
+   "lon": 103.986285,
+   "name": "Public drinking water point",
+   "tags": {
+    "addr:street": "Airport Boulevard",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14142058750",
+   "lat": 1.3576788,
+   "lon": 103.7532839,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14142058754",
+   "lat": 1.357809,
+   "lon": 103.753167,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4281193591",
+   "lat": 1.3584063,
+   "lon": 103.9864936,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12460874295",
+   "lat": 1.3594555,
+   "lon": 103.9874052,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12007015167",
+   "lat": 1.3595766,
+   "lon": 103.9874433,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9419703049",
+   "lat": 1.3596153,
+   "lon": 103.850537,
+   "name": "npark",
+   "tags": {
+    "operator": "npark",
+    "access": "yes",
+    "fee": "yes",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/14138922815",
+   "lat": 1.3597983,
+   "lon": 103.7524775,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4961965523",
+   "lat": 1.3603431,
+   "lon": 103.8270235,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6988765687",
+   "lat": 1.3603844,
+   "lon": 103.7770988,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4418695285",
+   "lat": 1.361322,
+   "lon": 103.9911057,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12415064523",
+   "lat": 1.3619189,
+   "lon": 103.7641819,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6099518545",
+   "lat": 1.362584,
+   "lon": 103.8462254,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12758694587",
+   "lat": 1.3629264,
+   "lon": 103.9894776,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5564705418",
+   "lat": 1.3635298,
+   "lon": 103.9892686,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5518019327",
+   "lat": 1.3642698,
+   "lon": 103.7765259,
+   "name": "National Parks Board",
+   "tags": {
+    "operator": "National Parks Board",
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6099518544",
+   "lat": 1.3642845,
+   "lon": 103.8383759,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11230980559",
+   "lat": 1.3643706,
+   "lon": 103.8383599,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13992322401",
+   "lat": 1.3653986,
+   "lon": 103.9898392,
+   "name": "Public drinking water point",
+   "tags": {
+    "addr:street": "Airport Boulevard",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11610242929",
+   "lat": 1.3669925,
+   "lon": 103.8993558,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12878504097",
+   "lat": 1.3670818,
+   "lon": 104.0178889,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12144397201",
+   "lat": 1.3677602,
+   "lon": 103.7663332,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "permissive",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12421910283",
+   "lat": 1.3692336,
+   "lon": 103.7734627,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7043055127",
+   "lat": 1.3704768,
+   "lon": 103.8278376,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13016465918",
+   "lat": 1.3708337,
+   "lon": 103.8930915,
+   "name": "Public drinking water point",
+   "tags": {
+    "drinking_water": "water",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11190044170",
+   "lat": 1.3709039,
+   "lon": 103.9639008,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6988765686",
+   "lat": 1.3716083,
+   "lon": 103.7797363,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7017349014",
+   "lat": 1.3716381,
+   "lon": 103.7797784,
+   "name": "National Parks",
+   "tags": {
+    "operator": "National Parks",
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10035353129",
+   "lat": 1.3726104,
+   "lon": 103.8289859,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7077371877",
+   "lat": 1.3744386,
+   "lon": 103.811804,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6779791775",
+   "lat": 1.3793913,
+   "lon": 103.8731926,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13049492683",
+   "lat": 1.3828189,
+   "lon": 103.7650749,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/1628817488",
+   "lat": 1.3833952,
+   "lon": 103.9454762,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11966561182",
+   "lat": 1.3842513,
+   "lon": 103.9461197,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11610400082",
+   "lat": 1.3851294,
+   "lon": 103.9023795,
+   "name": "Public drinking water point",
+   "tags": {
+    "description": "water fountain",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6913008407",
+   "lat": 1.3852545,
+   "lon": 103.8206609,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10760659303",
+   "lat": 1.3858599,
+   "lon": 103.7467174,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11610385718",
+   "lat": 1.3859111,
+   "lon": 103.9070499,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12053283539",
+   "lat": 1.387298,
+   "lon": 103.7612188,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11185834307",
+   "lat": 1.3884108,
+   "lon": 103.7463064,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9876419578",
+   "lat": 1.3889954,
+   "lon": 103.7530394,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5288339972",
+   "lat": 1.3914781,
+   "lon": 103.9906909,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6771061327",
+   "lat": 1.3927749,
+   "lon": 103.8938499,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7884282342",
+   "lat": 1.3937021,
+   "lon": 103.9184221,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6758519365",
+   "lat": 1.3955014,
+   "lon": 103.8932602,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7082575999",
+   "lat": 1.3971412,
+   "lon": 103.8030536,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/6499063522",
+   "lat": 1.3983568,
+   "lon": 103.8839548,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9603458235",
+   "lat": 1.4011695,
+   "lon": 103.8175092,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10060541854",
+   "lat": 1.402906,
+   "lon": 103.8719271,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10055556298",
+   "lat": 1.4029735,
+   "lon": 103.8719068,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes",
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "node/11293429406",
+   "lat": 1.4039828,
+   "lon": 103.7887202,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "customers",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11243615160",
+   "lat": 1.4041684,
+   "lon": 103.9022317,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10878772933",
+   "lat": 1.4047923,
+   "lon": 103.7803124,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5977457085",
+   "lat": 1.4052775,
+   "lon": 103.794157,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12666383991",
+   "lat": 1.4059535,
+   "lon": 103.7944876,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10878501692",
+   "lat": 1.4064536,
+   "lon": 103.7824362,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10878772934",
+   "lat": 1.4073648,
+   "lon": 103.7821829,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10102519909",
+   "lat": 1.4083704,
+   "lon": 103.9040371,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10778560975",
+   "lat": 1.4085038,
+   "lon": 103.7807233,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12630449669",
+   "lat": 1.408545,
+   "lon": 103.782203,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10108638784",
+   "lat": 1.4087349,
+   "lon": 103.9043083,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12630449671",
+   "lat": 1.4091877,
+   "lon": 103.780728,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11259374338",
+   "lat": 1.409589,
+   "lon": 103.8981413,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12630449670",
+   "lat": 1.4098293,
+   "lon": 103.7803213,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10033952737",
+   "lat": 1.4104751,
+   "lon": 103.8329825,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4397143390",
+   "lat": 1.4112951,
+   "lon": 103.903948,
+   "name": "Public drinking water point",
+   "tags": {
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13616979948",
+   "lat": 1.4145299,
+   "lon": 103.8715771,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13033870834",
+   "lat": 1.4145312,
+   "lon": 103.8997311,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7197718011",
+   "lat": 1.4196995,
+   "lon": 103.7204419,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/4197390016",
+   "lat": 1.4241451,
+   "lon": 103.6171425,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13003719194",
+   "lat": 1.4250785,
+   "lon": 103.7621241,
+   "name": "Kunyit Kedai",
+   "tags": {
+    "name": "Kunyit Kedai",
+    "drinking_water": "yes",
+    "amenity": "fast_food"
+   }
+  },
+  {
+   "id": "node/11992132306",
+   "lat": 1.4252337,
+   "lon": 103.7924435,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "drinking_water": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13026717980",
+   "lat": 1.4293819,
+   "lon": 103.7812074,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/12053289884",
+   "lat": 1.4402749,
+   "lon": 103.7356314,
+   "name": "Public drinking water point",
+   "tags": {
+    "access": "yes",
+    "fee": "no",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9890930003",
+   "lat": 1.4403542,
+   "lon": 103.7352403,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/13003600410",
+   "lat": 1.4434058,
+   "lon": 103.8301749,
+   "name": "Ananas",
+   "tags": {
+    "name": "Ananas",
+    "description": "3.2, option 1",
+    "drinking_water": "yes",
+    "amenity": "fast_food"
+   }
+  },
+  {
+   "id": "node/9890950230",
+   "lat": 1.4460534,
+   "lon": 103.7287601,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9603054924",
+   "lat": 1.4509963,
+   "lon": 103.78018,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/7684564989",
+   "lat": 1.4525153,
+   "lon": 103.7788239,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/11051427587",
+   "lat": 1.4589787,
+   "lon": 103.8438743,
+   "name": "Public drinking water point",
+   "tags": {
+    "fee": "no",
+    "wheelchair": "yes",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9024162719",
+   "lat": 1.4613828,
+   "lon": 103.8366189,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/9196878000",
+   "lat": 1.4630048,
+   "lon": 103.8373829,
+   "name": "Public drinking water point",
+   "tags": {
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5573609621",
+   "lat": 1.4663712,
+   "lon": 103.752742,
+   "name": "water dispenser",
+   "tags": {
+    "name": "water dispenser",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/5573591722",
+   "lat": 1.4718769,
+   "lon": 103.736603,
+   "name": "water dispenser",
+   "tags": {
+    "name": "water dispenser",
+    "amenity": "drinking_water"
+   }
+  },
+  {
+   "id": "node/10829096561",
+   "lat": 1.4733227,
+   "lon": 103.6701882,
+   "name": "Water vending machine",
+   "tags": {
+    "name": "Water vending machine",
+    "amenity": "drinking_water"
+   }
+  }
+ ]
+}
