@@ -1,2501 +1,4773 @@
 {
- "source": "OpenStreetMap via Overpass API, amenity=drinking_water and drinking_water=yes, Singapore bbox",
+ "source": "Google Sheet 'Watercooler Datapoint' (spreadsheet 1bX9D0oE99jXfDdgQTREIRci8XH7g0bIVjCb8hJ2pn8I), read 2026-12-18. Coordinates: from the sheet where present; plus codes decoded; remaining rows geocoded by postal code using OneMap building data (xkjyeah/singapore-postal-codes dump).",
  "retrieved": "2026-12-18",
- "count": 249,
+ "count": 311,
  "points": [
   {
-   "id": "node/9875833653",
-   "lat": 1.2434368,
-   "lon": 103.8284799,
-   "name": "Public drinking water point",
+   "id": "sheet/row-98",
+   "lat": 1.2493092,
+   "lon": 103.8218787,
+   "name": "Sentosa: Palawan Beach Walk Toilet",
+   "tags": {
+    "postal_code": "98236",
+    "level": "1",
+    "description": "Outside toilet, near bus stop for Beach Shuttle. West direction from HydroDash",
+    "temperature": "Cold, Room Temperature",
+    "operator": "Sentosa",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-301",
+   "lat": 1.2542741,
+   "lon": 103.8140929,
+   "name": "Sentosa: Siloso Beach Toilets",
+   "tags": {
+    "postal_code": "7R37+PJ Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "Sentosa",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-302",
+   "lat": 1.25851,
+   "lon": 103.80876,
+   "name": "Sentosa: Fort Siloso Battery Command Post",
+   "tags": {
+    "postal_code": "7R55+CG2 Singapore",
+    "level": "1",
+    "description": "Shelter between Battery Command Post and Fort Siloso Introduction area",
+    "temperature": "Cold",
+    "operator": "Sentosa",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-28",
+   "lat": 1.264046,
+   "lon": 103.805585,
+   "name": "Labrador Nature Reserve Park: Berlayer Shade",
+   "tags": {
+    "postal_code": "7R74+J68 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-32",
+   "lat": 1.2645843,
+   "lon": 103.8036655,
+   "name": "Labrador Nature Reserve Park: Carpark B",
+   "tags": {
+    "postal_code": "7R73+RF Singapore",
+    "level": "Ground",
+    "description": "Next to public toilet and Car Park B",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-44",
+   "lat": 1.2655826,
+   "lon": 103.8195614,
+   "name": "Harbourfront Bus Interchange",
+   "tags": {
+    "postal_code": "Singaproe 099253",
+    "level": "1",
+    "description": "Near to the Buzz convenience store",
+    "temperature": "Cold, Room Temperature",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
+   }
+  },
+  {
+   "id": "sheet/row-4",
+   "lat": 1.2735576,
+   "lon": 103.8076044,
+   "name": "Telok Blangah Food Centre",
+   "tags": {
+    "postal_code": "100079",
+    "level": "1",
+    "description": "Beside open air carpark",
+    "temperature": "Unsure",
+    "operator": "West Coast Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-179",
+   "lat": 1.2745882,
+   "lon": 103.8434707,
+   "name": "100AM: NTUC FairPrice Finest",
+   "tags": {
+    "postal_code": "79027",
+    "level": "B1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NTUC",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-103",
+   "lat": 1.2746583,
+   "lon": 103.8474874,
+   "name": "Shenton Way Bus Terminal",
+   "tags": {
+    "postal_code": "7RFW+VX Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-152",
+   "lat": 1.2758046,
+   "lon": 103.849615,
+   "name": "Singapore Chinese Cultural Centre",
+   "tags": {
+    "postal_code": "18906",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Singapore Chinese Cultural Centre",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-25",
+   "lat": 1.27595,
+   "lon": 103.8330071,
+   "name": "Kampong Bahru Bus Terminal",
+   "tags": {
+    "postal_code": "7RGM+95Q Singapore",
+    "level": "1",
+    "description": "Next to Ticketing Office",
+    "temperature": "Cold, Hot",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-26",
+   "lat": 1.2759813,
+   "lon": 103.8333694,
+   "name": "Kampong Bahru Bus Terminal",
+   "tags": {
+    "postal_code": "7RGM+98X Singapore",
+    "level": "1",
+    "description": "Next to canteen. Near the public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-293",
+   "lat": 1.276167,
+   "lon": 103.8415842,
+   "name": "Tanjong Pagar Community Club",
+   "tags": {
+    "postal_code": "89774",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-304",
+   "lat": 1.2766146,
+   "lon": 103.843167,
+   "name": "Tanjong Pagar Plaza Market & Food Centre",
+   "tags": {
+    "postal_code": "81006",
+    "level": "2",
+    "description": "Opposite the drinks stall and next to the basin for washing hands",
+    "temperature": "Cold",
+    "operator": "Tanjong Pagar Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-87",
+   "lat": 1.2773368,
+   "lon": 103.8523824,
+   "name": "Marina One West Tower",
+   "tags": {
+    "postal_code": "18937",
+    "level": "B1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Marina One Building Mgmt",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-107",
+   "lat": 1.2779938,
+   "lon": 103.8131112,
+   "name": "Telok Blangah Hill Park",
+   "tags": {
+    "postal_code": "7RH7+56X Singapore",
+    "level": "Ground",
+    "description": "Next to main road",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-88",
+   "lat": 1.2780324,
+   "lon": 103.8528832,
+   "name": "Marina One East Tower",
+   "tags": {
+    "postal_code": "18936",
+    "level": "B1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Marina One Building Mgmt",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-104",
+   "lat": 1.2781386,
+   "lon": 103.8133774,
+   "name": "Telok Blangah Hill Park",
+   "tags": {
+    "postal_code": "7RH7+69 Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets (Next to carpark 1, Red Chinese rooftop + white walls)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-23",
+   "lat": 1.278153,
+   "lon": 103.81353,
+   "name": "Telok Blangah Hill Park",
+   "tags": {
+    "postal_code": "109178",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-24",
+   "lat": 1.27889,
+   "lon": 103.8014111,
+   "name": "Hortpark: Visiter Centre Building",
+   "tags": {
+    "postal_code": "7RH2+JGG Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-151",
+   "lat": 1.2793399,
+   "lon": 103.8466525,
+   "name": "Amoy Street Food Centre",
+   "tags": {
+    "postal_code": "69111",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-74",
+   "lat": 1.279349,
+   "lon": 103.798106,
+   "name": "Hortpark: Hands On House building",
+   "tags": {
+    "postal_code": "7QHX+P6Q Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-75",
+   "lat": 1.280383,
+   "lon": 103.87146,
+   "name": "Marina Barrage",
+   "tags": {
+    "postal_code": "7VJC+5H4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "Marina Barrage",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-31",
+   "lat": 1.2807355,
+   "lon": 103.8447862,
+   "name": "Maxwell Food Centre",
+   "tags": {
+    "postal_code": "69184",
+    "level": "1",
+    "description": "Near the toilets",
+    "temperature": "Unsure",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
+   }
+  },
+  {
+   "id": "sheet/row-252",
+   "lat": 1.2811926,
+   "lon": 103.8430128,
+   "name": "Kreta Ayer CC",
+   "tags": {
+    "postal_code": "88995",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-296",
+   "lat": 1.2825745,
+   "lon": 103.8585622,
+   "name": "Marina Bay Sands Expo & Convention Centre",
+   "tags": {
+    "postal_code": "18956",
+    "level": "B2, 3 (Dispenser); 4 (normal spout, Cold only)",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "MBS",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-312",
+   "lat": 1.28266,
+   "lon": 103.85923,
+   "name": "Marina Bay Sands: Convention Centre",
+   "tags": {
+    "postal_code": "7VM5+3M9 Singapore",
+    "level": "B3",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "MBS",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-63",
+   "lat": 1.2828774,
+   "lon": 103.81723,
+   "name": "Bukit Merah Bus Interchange",
+   "tags": {
+    "postal_code": "159840",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
+   }
+  },
+  {
+   "id": "sheet/row-20",
+   "lat": 1.2830878,
+   "lon": 103.843055,
+   "name": "Chinatown Complex",
+   "tags": {
+    "postal_code": "50335",
+    "level": "2",
+    "description": "Outside public toilets at blue zone",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-291",
+   "lat": 1.2834525,
+   "lon": 103.8318827,
+   "name": "Tiong Bahru Community Centre",
+   "tags": {
+    "postal_code": "169715",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-73",
+   "lat": 1.283503,
+   "lon": 103.791071,
+   "name": "Kent Ridge Park",
+   "tags": {
+    "postal_code": "7QMR+9C7 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Green rooftop + beige walls)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-150",
+   "lat": 1.2835152,
+   "lon": 103.8468789,
+   "name": "Cross Street Exchange",
+   "tags": {
+    "postal_code": "48423",
+    "level": "B1",
+    "description": "Relax Zone, near toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "Cross Street Exchange",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-115",
+   "lat": 1.2841875,
+   "lon": 103.8501875,
+   "name": "CapitaSpring: Market Street Hawker Centre",
+   "tags": {
+    "postal_code": "7VM2+M3 Singapore",
+    "level": "2, 3",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "CapitaSpring",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
+   }
+  },
+  {
+   "id": "sheet/row-290",
+   "lat": 1.2847924,
+   "lon": 103.832551,
+   "name": "Tiong Bahru Market",
+   "tags": {
+    "postal_code": "168716",
+    "level": "2",
+    "description": "Near hong heng fried sotong prawn mee, near escalator",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "name geocode (OpenStreetMap Nominatim)"
+   }
+  },
+  {
+   "id": "sheet/row-40",
+   "lat": 1.2876835,
+   "lon": 103.8430394,
+   "name": "State Courts",
+   "tags": {
+    "postal_code": "59724",
+    "level": "Every Storey",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "Courts",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
+   }
+  },
+  {
+   "id": "sheet/row-297",
+   "lat": 1.287932,
+   "lon": 103.824622,
+   "name": "Tiong Bahru Park",
+   "tags": {
+    "postal_code": "7RQF+5RH Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-7",
+   "lat": 1.2894134,
+   "lon": 103.8563204,
+   "name": "Esplanade",
+   "tags": {
+    "postal_code": "39802",
+    "level": "1",
+    "description": "Outside public toilets beside Aniplus store",
+    "temperature": "Cold",
+    "operator": "Esplanade Company",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-249",
+   "lat": 1.2894237,
+   "lon": 103.856327,
+   "name": "Esplanade",
+   "tags": {
+    "postal_code": "7VQ4+QG8 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Esplanade Company",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-216",
+   "lat": 1.2894426,
+   "lon": 103.8540622,
+   "name": "Esplanade Park",
+   "tags": {
+    "postal_code": "7VQ3+QJF Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-67",
+   "lat": 1.289555,
+   "lon": 103.798949,
+   "name": "Masjid Hang Jebat Mosque",
+   "tags": {
+    "postal_code": "139533",
+    "level": "1",
+    "description": "Near main entrance of mosque",
+    "temperature": "Cold",
+    "operator": "Masjid Hang Jebat Mosque",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-96",
+   "lat": 1.2895625,
+   "lon": 103.7989375,
+   "name": "Railway Corridor - Masjid Heng Jebat",
+   "tags": {
+    "postal_code": "7QQX+RH Singapore",
+    "level": "1",
+    "description": "Masjid Heng Jebat along the Southern Rail Corridor",
+    "temperature": "Cold",
+    "operator": "Masjid Hang Jebat Mosque",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
+   }
+  },
+  {
+   "id": "sheet/row-86",
+   "lat": 1.289629,
+   "lon": 103.855902,
+   "name": "Esplanade",
+   "tags": {
+    "postal_code": "7VQ4+V92 Singapore",
+    "level": "2",
+    "description": "Outside public toilets (Next to escalator)",
+    "temperature": "Room Temperature",
+    "operator": "Esplanade Company",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-182",
+   "lat": 1.2896782,
+   "lon": 103.8634126,
+   "name": "Singapore Flyer",
+   "tags": {
+    "postal_code": "39803",
+    "level": "1",
+    "description": "Courtyard",
+    "temperature": "Room Temperature",
+    "operator": "Singapore Flyer",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-14",
+   "lat": 1.289815,
+   "lon": 103.770184,
+   "name": "West Coast Park",
+   "tags": {
+    "postal_code": "7QQC+W3F Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red rooftop + beige walls)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-282",
+   "lat": 1.290216,
+   "lon": 103.836372,
+   "name": "Opposite the Beast and Butterfly Restaurant, facing the river",
+   "tags": {
+    "postal_code": "238259",
+    "level": "1",
+    "description": "By the river, opposite Beast and Butterfly restaurant. near the bike parking area",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-298",
+   "lat": 1.29022,
+   "lon": 103.83673,
+   "name": "Robertson Quay: Park Connector",
+   "tags": {
+    "postal_code": "7RRP+3MQ Singapore",
+    "level": "1",
+    "description": "Outside Beast & Butterflies",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-250",
+   "lat": 1.2904112,
+   "lon": 103.82038,
+   "name": "Delta Sports Hall",
+   "tags": {
+    "postal_code": "7RRC+556 Singapore",
+    "level": "1",
+    "description": "Behind the badminton courts, ground floor/ beside the toilets",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-261",
+   "lat": 1.2906553,
+   "lon": 103.851708,
+   "name": "National Gallery of Singapore",
+   "tags": {
+    "postal_code": "178957",
+    "level": "1",
+    "description": "Outside public toilets, eg L1 near the museum shop",
+    "temperature": "Unsure",
+    "operator": "National Gallery of Singapore",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-285",
+   "lat": 1.291778,
+   "lon": 103.847917,
+   "name": "Fort Canning Park: At the top of the stairs to Raffles Garden",
+   "tags": {
+    "postal_code": "7RRX+P57 Singapore",
+    "level": "Ground",
+    "description": "On the right side",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-10",
+   "lat": 1.292011,
+   "lon": 103.766177,
+   "name": "West Coast Park",
+   "tags": {
+    "postal_code": "7QR8+RF3 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Next to bicycle shop)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-286",
+   "lat": 1.29325,
+   "lon": 103.845472,
+   "name": "Fort Canning Park: Exercise Area",
+   "tags": {
+    "postal_code": "7RVW+855 Singapore",
+    "level": "Ground",
+    "description": "Right next to the exercise area",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-217",
+   "lat": 1.2936875,
+   "lon": 103.8766875,
+   "name": "Keppel Marina East Desalination Plant",
+   "tags": {
+    "postal_code": "7VVG+FM Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "Keppel Infrastructure",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
+   }
+  },
+  {
+   "id": "sheet/row-164",
+   "lat": 1.2937603,
+   "lon": 103.8527683,
+   "name": "Raffles City",
+   "tags": {
+    "postal_code": "179103",
+    "level": "B1, 3",
+    "description": "Pantry near toilets. B1 - besides Management Office; L3 - besides Lemongrass House",
+    "temperature": "Cold, Hot",
+    "operator": "CapitaLand",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-27",
+   "lat": 1.2940477,
+   "lon": 103.868299,
+   "name": "GBTB: Bay East Garden Visitor Centre",
+   "tags": {
+    "postal_code": "437438",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-287",
+   "lat": 1.294667,
+   "lon": 103.845806,
+   "name": "Fort Canning Park: Peak of the park",
+   "tags": {
+    "postal_code": "7RVW+V87 Singapore",
+    "level": "Ground",
+    "description": "Towards the reservoir from Fort Gate",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-51",
+   "lat": 1.2950448,
+   "lon": 103.8670019,
+   "name": "PAssion Wave @ Marina Bay",
+   "tags": {
+    "postal_code": "7VV8+XQ Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "Passion Wave",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
+   }
+  },
+  {
+   "id": "sheet/row-48",
+   "lat": 1.2950795,
+   "lon": 103.8664925,
+   "name": "Passion Wave @ Marina Bay",
+   "tags": {
+    "postal_code": "437440",
+    "level": "1",
+    "description": "Near the water sports entrance towards of Passion Wave @ Marina Bay",
+    "temperature": "Cold, Room Temperature",
+    "operator": "Passion Wave",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-100",
+   "lat": 1.2956218,
+   "lon": 103.8507674,
+   "name": "Jean-Marie Beurel Centre",
+   "tags": {
+    "postal_code": "188533",
+    "level": "1",
+    "description": "Outside the Cathedral Heritage Gallery",
+    "temperature": "Cold",
+    "operator": "Cathedral of the Good Shepherd",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-295",
+   "lat": 1.2960573,
+   "lon": 103.8468037,
+   "name": "Fort Canning Park: Fort Canning Arts Centre",
+   "tags": {
+    "postal_code": "179620",
+    "level": "1",
+    "description": "Near toilets on the left wing",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-8",
+   "lat": 1.296779,
+   "lon": 103.762734,
+   "name": "West Coast Park",
+   "tags": {
+    "postal_code": "7QW7+M4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red round rooftop + white walls)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
+   }
+  },
+  {
+   "id": "sheet/row-195",
+   "lat": 1.2974323,
+   "lon": 103.8540714,
+   "name": "Central Public Library",
+   "tags": {
+    "postal_code": "188064",
+    "level": "B1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-215",
+   "lat": 1.2974323,
+   "lon": 103.8540714,
+   "name": "National Library Board",
+   "tags": {
+    "postal_code": "188064",
+    "level": "B1, 7, 8, 9, 10, and 11",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "National Library Board",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
+   }
+  },
+  {
+   "id": "sheet/row-77",
+   "lat": 1.297772,
+   "lon": 103.773209,
+   "name": "NUS: LT 4",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "7QXF+474 Singapore",
+    "description": "Outside public toilets at LT4",
+    "temperature": "Cold, Hot",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9875833654",
-   "lat": 1.2434891,
-   "lon": 103.8284746,
-   "name": "Public drinking water point",
+   "id": "sheet/row-37",
+   "lat": 1.2977808,
+   "lon": 103.8044252,
+   "name": "Margaret Drive Hawker Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "7RX3+4Q Singapore",
+    "level": "1",
+    "description": "Next to Queenstown Lontong",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4293905489",
-   "lat": 1.2511083,
-   "lon": 103.8172924,
-   "name": "Public drinking water point",
+   "id": "sheet/row-264",
+   "lat": 1.298601,
+   "lon": 103.805426,
+   "name": "Queenstown Public Library",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes"
+    "postal_code": "149297",
+    "level": "2",
+    "description": "Outside Level 2 Toilets, furthest wall from stairwell",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4293900892",
-   "lat": 1.2516221,
-   "lon": 103.8168527,
-   "name": "Public drinking water point",
+   "id": "sheet/row-69",
+   "lat": 1.29871,
+   "lon": 103.768317,
+   "name": "Clementi Woods Park",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes"
+    "postal_code": "129781",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13045384101",
-   "lat": 1.2542854,
-   "lon": 103.8140826,
-   "name": "Public drinking water point",
+   "id": "sheet/row-178",
+   "lat": 1.2991875,
+   "lon": 103.9066875,
+   "name": "Parkland Green",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "7WX4+MM Singapore",
+    "level": "1",
+    "description": "Toilet block, facing expressway",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11482357269",
-   "lat": 1.2556124,
-   "lon": 103.8175457,
-   "name": "Public drinking water point",
+   "id": "sheet/row-242",
+   "lat": 1.2998741,
+   "lon": 103.8514658,
+   "name": "Nanyang Academy of Fine Arts (NAFA)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "189655",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Room Temperature",
+    "operator": "NAFA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5673179362",
-   "lat": 1.258495,
-   "lon": 103.8088338,
-   "name": "Public drinking water point",
+   "id": "sheet/row-263",
+   "lat": 1.300415,
+   "lon": 103.797777,
+   "name": "Tanglin Halt Market",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "148813",
+    "level": "1",
+    "description": "Beside tray return, facing roadside",
+    "temperature": "Unsure",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13110329392",
-   "lat": 1.2592924,
-   "lon": 103.8077974,
-   "name": "Public drinking water point",
+   "id": "sheet/row-46",
+   "lat": 1.3005,
+   "lon": 103.8452,
+   "name": "Plaza Singapura: Muji",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "238839",
+    "level": "N1",
+    "description": "Inside Muji Shop",
+    "temperature": "Cold",
+    "operator": "Muji",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4555684792",
-   "lat": 1.2640354,
-   "lon": 103.8056269,
-   "name": "Public drinking water point",
+   "id": "sheet/row-185",
+   "lat": 1.3010607,
+   "lon": 103.9053395,
+   "name": "Parkway Parade",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "449269",
+    "level": "B1",
+    "description": "Dunman Food Centre",
+    "temperature": "Cold, Hot",
+    "operator": "LendLease",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5569994923",
-   "lat": 1.26483,
-   "lon": 103.8034755,
-   "name": "Public drinking water point",
+   "id": "sheet/row-186",
+   "lat": 1.3012112,
+   "lon": 103.8729052,
+   "name": "Water Sports Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "397699",
+    "level": "1",
+    "description": "Next to main doors",
+    "temperature": "Room Temperature",
+    "operator": "SportsHub",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5518438122",
-   "lat": 1.2659381,
-   "lon": 103.8020125,
-   "name": "Public drinking water point",
+   "id": "sheet/row-206",
+   "lat": 1.3013734,
+   "lon": 103.8405544,
+   "name": "Orchard Point",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "238842",
+    "level": "1",
+    "description": "Side entrance facing Koek Road",
+    "temperature": "Cold, Hot",
+    "operator": "Orchard Point",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5905840085",
-   "lat": 1.2670144,
-   "lon": 103.8189337,
-   "name": "Public drinking water point",
+   "id": "sheet/row-155",
+   "lat": 1.3015145,
+   "lon": 103.8400544,
+   "name": "The Centrepoint",
    "tags": {
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "238843",
+    "level": "B1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "The Centrepoint",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5734106123",
-   "lat": 1.267178,
-   "lon": 103.8023221,
-   "name": "Public drinking water point",
+   "id": "sheet/row-173",
+   "lat": 1.3022852,
+   "lon": 103.9063386,
+   "name": "Marine Parade Central Market and Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "440084",
+    "level": "1",
+    "description": "NEA/Marine Parade Town Council",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11235795242",
-   "lat": 1.2699072,
-   "lon": 103.7962837,
-   "name": "Public drinking water point",
+   "id": "sheet/row-202",
+   "lat": 1.3023542,
+   "lon": 103.8839799,
+   "name": "Blk 4A Jalan Batu Hawker Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "432004",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "Marine Parade Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11235795243",
-   "lat": 1.2700576,
-   "lon": 103.7957564,
-   "name": "Public drinking water point",
+   "id": "sheet/row-222",
+   "lat": 1.3024242,
+   "lon": 103.8346761,
+   "name": "Ngee Ann City",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "238873",
+    "level": "1",
+    "description": "Outside public toilets (Nursing Room)",
+    "temperature": "Hot, Room Temperature",
+    "operator": "Ngee Ann City",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12927918525",
-   "lat": 1.2721564,
-   "lon": 103.8219364,
-   "name": "Public drinking water point",
+   "id": "sheet/row-284",
+   "lat": 1.3026296,
+   "lon": 103.8610256,
+   "name": "Aliwal Arts Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "199918",
+    "level": "1",
+    "description": "Outside Aliwal Arts’ Centre toilet (Near Tipo Pasta Bar)",
+    "temperature": "Cold",
+    "operator": "Aliwal Arts Centre",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11141074189",
-   "lat": 1.272746,
-   "lon": 103.8188686,
-   "name": "Public drinking water point",
+   "id": "sheet/row-220",
+   "lat": 1.3026456,
+   "lon": 103.7648321,
+   "name": "West Coast Community Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "129605",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13032519787",
-   "lat": 1.2743713,
-   "lon": 103.8475845,
-   "name": "Public drinking water point",
+   "id": "sheet/row-241",
+   "lat": 1.302783,
+   "lon": 103.8635988,
+   "name": "Kampong Glam Community Club",
    "tags": {
-    "drinking_water": "chilled",
-    "amenity": "drinking_water"
+    "postal_code": "199581",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10547818450",
-   "lat": 1.2746145,
-   "lon": 103.7917494,
-   "name": "Public drinking water point",
+   "id": "sheet/row-267",
+   "lat": 1.3028127,
+   "lon": 103.8516866,
+   "name": "LASALLE College of the Arts",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "187940",
+    "level": "B1",
+    "description": "Next to Diploma in Fine Arts Studio B1-08/B1-09",
+    "temperature": "Cold, Hot",
+    "operator": "LASALLE College of the Arts",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5533557622",
-   "lat": 1.2747086,
-   "lon": 103.8045174,
-   "name": "Public drinking water point",
+   "id": "sheet/row-221",
+   "lat": 1.303782,
+   "lon": 103.7642645,
+   "name": "West Coast Market Square (Blk 726 Clementi West Street 2)",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "120726",
+    "level": "1",
+    "description": "Near Kim Guan Cooked Food (#01-145)",
+    "temperature": "Room Temperature",
+    "operator": "West Coast Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5584617837",
-   "lat": 1.2747275,
-   "lon": 103.8043878,
-   "name": "Public drinking water point",
+   "id": "sheet/row-213",
+   "lat": 1.3039965,
+   "lon": 103.7740329,
+   "name": "NUS: CREATE Building",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "138602",
+    "level": "1, 2",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5533557722",
-   "lat": 1.2753541,
-   "lon": 103.8044448,
-   "name": "Public drinking water point",
+   "id": "sheet/row-181",
+   "lat": 1.3040503,
+   "lon": 103.882062,
+   "name": "Decathlon - Singapore Lab",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "397799",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Decathlon",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5533557623",
-   "lat": 1.2753563,
-   "lon": 103.8044038,
-   "name": "Public drinking water point",
+   "id": "sheet/row-212",
+   "lat": 1.3047948,
+   "lon": 103.7724616,
+   "name": "NUS: Stephen Riady Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "138607",
+    "level": "1, 2",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10940110474",
-   "lat": 1.2756959,
-   "lon": 103.8043473,
-   "name": "Public drinking water point",
+   "id": "sheet/row-133",
+   "lat": 1.3050868,
+   "lon": 103.9050989,
+   "name": "i12 Katong",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "428802",
+    "level": "B1, 1, 2, 3",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "i12 Katong",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5584618423",
-   "lat": 1.2757348,
-   "lon": 103.8042554,
-   "name": "Public drinking water point",
+   "id": "sheet/row-309",
+   "lat": 1.305097,
+   "lon": 103.8516633,
+   "name": "Tekka Place",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8V42+2MM Singapore",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "Tekka Place",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10687458213",
-   "lat": 1.2759184,
-   "lon": 103.7913281,
-   "name": "Public drinking water point",
+   "id": "sheet/row-214",
+   "lat": 1.305479,
+   "lon": 103.7732306,
+   "name": "NUS: Education Resource Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "138608",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13033102830",
-   "lat": 1.2760044,
-   "lon": 103.8336849,
-   "name": "Public drinking water point",
+   "id": "sheet/row-198",
+   "lat": 1.3061771,
+   "lon": 103.8506113,
+   "name": "Tekka Centre (Blk 665 Buffalo Road)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "210665",
+    "level": "1",
+    "description": "Hand washing area at Chinese section, near POSB ATMs",
+    "temperature": "Room Temperature",
+    "operator": "Tanjong Pagar Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10554393010",
-   "lat": 1.2760479,
-   "lon": 103.819724,
-   "name": "Public drinking water point",
+   "id": "sheet/row-223",
+   "lat": 1.3061875,
+   "lon": 103.9346875,
+   "name": "East Coast Park: Toilet E1",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8W4M+FV Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/8362869784",
-   "lat": 1.2775951,
-   "lon": 103.8035327,
-   "name": "Public drinking water point",
+   "id": "sheet/row-183",
+   "lat": 1.3074572,
+   "lon": 103.9041689,
+   "name": "Joo Chiat Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "427633",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7056597521",
-   "lat": 1.2779975,
-   "lon": 103.812995,
-   "name": "Public drinking water point",
+   "id": "sheet/row-196",
+   "lat": 1.3079722,
+   "lon": 103.8618048,
+   "name": "Jalan Besar Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "208737",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6009464985",
-   "lat": 1.2781336,
-   "lon": 103.8134476,
-   "name": "Public drinking water point",
+   "id": "sheet/row-15",
+   "lat": 1.3080463,
+   "lon": 103.8835688,
+   "name": "Kallang Estate Market",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "397972",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Unsure",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10234854126",
-   "lat": 1.2786055,
-   "lon": 103.7987179,
-   "name": "Public drinking water point",
+   "id": "sheet/row-232",
+   "lat": 1.3081178,
+   "lon": 103.7927738,
+   "name": "Holland Drive Market and Food Centre (Blk 44, Holland Drive)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "270044",
+    "level": "1",
+    "description": "At exit leading to block 43",
+    "temperature": "Room Temperature",
+    "operator": "Tanjong Pagar Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13180122133",
-   "lat": 1.2790246,
-   "lon": 103.8012867,
-   "name": "Public drinking water point",
+   "id": "sheet/row-47",
+   "lat": 1.3081936,
+   "lon": 103.871077,
+   "name": "Old Terminal Lane: Kallang PCN",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8V5C+7C Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red triangle rooftop + white walls)",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5549359225",
-   "lat": 1.2792684,
-   "lon": 103.7980867,
-   "name": "Public drinking water point",
+   "id": "sheet/row-101",
+   "lat": 1.3082204,
+   "lon": 103.7733152,
+   "name": "NUS: Residential College 4, University Town",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "138614",
+    "description": "Outside public toilets and next to a vending machine",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12208424388",
-   "lat": 1.2801784,
-   "lon": 103.8710603,
-   "name": "Public drinking water point",
+   "id": "sheet/row-70",
+   "lat": 1.30856,
+   "lon": 103.88616,
+   "name": "Old Airport Road Food Court",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "390051",
+    "level": "1",
+    "description": "Outside public toilets (Female)",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5905840185",
-   "lat": 1.2805312,
-   "lon": 103.8712783,
-   "name": "Public drinking water point",
+   "id": "sheet/row-191",
+   "lat": 1.3092298,
+   "lon": 103.7926609,
+   "name": "Buona Vista Community Club",
    "tags": {
-    "wheelchair": "yes",
-    "description": "On the roof under the shade.",
-    "amenity": "drinking_water"
+    "postal_code": "270036",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13038523380",
-   "lat": 1.2805487,
-   "lon": 103.8445334,
-   "name": "Public drinking water point",
+   "id": "sheet/row-227",
+   "lat": 1.3092298,
+   "lon": 103.7926609,
+   "name": "Buona Vista Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "270036",
+    "level": "2",
+    "description": "Near MPH Toilet",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5913121885",
-   "lat": 1.281502,
-   "lon": 103.8439787,
-   "name": "Public drinking water point",
+   "id": "sheet/row-184",
+   "lat": 1.3094035,
+   "lon": 103.9018502,
+   "name": "Dunman Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "424768",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11876208636",
-   "lat": 1.2816993,
-   "lon": 103.864613,
-   "name": "Public drinking water point",
+   "id": "sheet/row-199",
+   "lat": 1.3105223,
+   "lon": 103.8362252,
+   "name": "Environment Building",
    "tags": {
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "228231",
+    "level": "2",
+    "description": "Canteen",
+    "temperature": "Cold",
+    "operator": "Ministry of Sustainability and the Environment",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11379424741",
-   "lat": 1.2820064,
-   "lon": 103.8618695,
-   "name": "Public drinking water point",
+   "id": "sheet/row-153",
+   "lat": 1.3105497,
+   "lon": 103.8391771,
+   "name": "Cairnhill Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "229944",
+    "level": "1, 3",
+    "description": "1 - Outside public toilets; 3 - near basketball court",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13444562083",
-   "lat": 1.2825871,
-   "lon": 103.8654265,
-   "name": "Public drinking water point",
+   "id": "sheet/row-200",
+   "lat": 1.311149,
+   "lon": 103.7948338,
+   "name": "Holland Village Market & Food Centre",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes"
+    "postal_code": "277700",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/14282901963",
-   "lat": 1.2826219,
-   "lon": 103.8635077,
-   "name": "Public drinking water point",
+   "id": "sheet/row-154",
+   "lat": 1.3118924,
+   "lon": 103.8395628,
+   "name": "Newton Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "229495",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7958463719",
-   "lat": 1.2835249,
-   "lon": 103.7910467,
-   "name": "Public drinking water point",
+   "id": "sheet/row-262",
+   "lat": 1.313274,
+   "lon": 103.764415,
+   "name": "Clementi 448 Market and Food Centre",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "120448",
+    "level": "1",
+    "description": "Near public toilets, beside sink, near staircase/ramp to block 445",
+    "temperature": "Cold",
+    "operator": "Jurong - Clementi Town Council",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5518507948",
-   "lat": 1.2839156,
-   "lon": 103.7903177,
-   "name": "Public drinking water point",
+   "id": "sheet/row-89",
+   "lat": 1.314255,
+   "lon": 103.8369311,
+   "name": "Alliance Francaise",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "258130",
+    "level": "2, 3",
+    "description": "Near the staircase behind",
+    "temperature": "Cold",
+    "operator": "Alliance Francaise Building Mgmt",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11048973413",
-   "lat": 1.2850933,
-   "lon": 103.862505,
-   "name": "Bottle refill station",
+   "id": "sheet/row-190",
+   "lat": 1.3153125,
+   "lon": 103.8984375,
+   "name": "FairPrice Joo Chiat Complex",
    "tags": {
-    "name": "Bottle refill station",
-    "amenity": "drinking_water"
+    "postal_code": "8V8X+49 Singapore",
+    "level": "1",
+    "description": "Next to cashier",
+    "temperature": "Cold",
+    "operator": "NTUC",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/13032898271",
-   "lat": 1.2862254,
-   "lon": 103.8422548,
-   "name": "Offer & save",
+   "id": "sheet/row-188",
+   "lat": 1.3154262,
+   "lon": 103.8954765,
+   "name": "Haig Road Market & Food Centre",
    "tags": {
-    "name": "Offer & save",
-    "drinking_water": "yes"
+    "postal_code": "430014",
+    "level": "1",
+    "description": "At second row of stalls after washrooms",
+    "temperature": "Room Temperature",
+    "operator": "Marine Parade Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5479250978",
-   "lat": 1.287429,
-   "lon": 103.8154079,
-   "name": "Public drinking water point",
+   "id": "sheet/row-240",
+   "lat": 1.3156172,
+   "lon": 103.9146681,
+   "name": "Telok Kurau Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "423466",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7813586604",
-   "lat": 1.2883353,
-   "lon": 103.8462761,
-   "name": "Public drinking water point",
+   "id": "sheet/row-112",
+   "lat": 1.316,
+   "lon": 103.8566,
+   "name": "Civil Service Club (Tessensohn)",
    "tags": {
-    "access": "private",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "217664",
+    "level": "1",
+    "description": "Next to Designated Smoking Room",
+    "temperature": "Cold",
+    "operator": "CSC",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5518019326",
-   "lat": 1.2892221,
-   "lon": 103.7715841,
-   "name": "Public drinking water point",
+   "id": "sheet/row-53",
+   "lat": 1.31622,
+   "lon": 103.8498,
+   "name": "Pek Kio Food Center",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "211041",
+    "level": "1",
+    "description": "Near Lai Heng #01-41",
+    "temperature": "Room Temperature",
+    "operator": "Tanjong Pagar Town Council",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5560746675",
-   "lat": 1.2892663,
-   "lon": 103.7715755,
-   "name": "Public drinking water point",
+   "id": "sheet/row-172",
+   "lat": 1.3166789,
+   "lon": 103.8981027,
+   "name": "Geylang Serai Market and Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "402001",
+    "level": "2",
+    "description": "Along the middle corridor",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9448969830",
-   "lat": 1.2894343,
-   "lon": 103.7989654,
-   "name": "Public drinking water point",
+   "id": "sheet/row-189",
+   "lat": 1.3166789,
+   "lon": 103.8981027,
+   "name": "Geylang Serai Market and Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "402001",
+    "level": "2",
+    "description": "Near overhead bridge to Wisma Geylang Serai",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11046386446",
-   "lat": 1.289782,
-   "lon": 103.7703343,
-   "name": "Public drinking water point",
+   "id": "sheet/row-72",
+   "lat": 1.3168518,
+   "lon": 103.9753454,
+   "name": "Changi Coast Road: NSRCC",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8X8G+Q57 Singapore",
+    "level": "1",
+    "description": "Directly infront of NSRCC Carpark entrance",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11039879146",
-   "lat": 1.2898107,
-   "lon": 103.8559329,
-   "name": "Public drinking water point",
+   "id": "sheet/row-6",
+   "lat": 1.3173041,
+   "lon": 103.8175114,
+   "name": "Botanic Garden Nassim Gate",
    "tags": {
-    "access": "yes",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "259598",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6328446557",
-   "lat": 1.2916865,
-   "lon": 103.8479564,
-   "name": "Public drinking water point",
+   "id": "sheet/row-177",
+   "lat": 1.3178568,
+   "lon": 103.9007543,
+   "name": "Kampong Ubi Community Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "409075",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5682315421",
-   "lat": 1.2919866,
-   "lon": 103.8472966,
-   "name": "Public drinking water point",
+   "id": "sheet/row-208",
+   "lat": 1.3184619,
+   "lon": 103.8190711,
+   "name": "MOE (Evans) Stadium",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "259366",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Ministry of Education",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11137500578",
-   "lat": 1.292553,
-   "lon": 103.7738644,
-   "name": "Public drinking water point",
+   "id": "sheet/row-207",
+   "lat": 1.3187126,
+   "lon": 103.9122188,
+   "name": "Masjid Kassim",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "419877",
+    "level": "1",
+    "description": "Along the public walkway at Changi Road",
+    "temperature": "Cold",
+    "operator": "Masjid Kassim",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13377823626",
-   "lat": 1.292558,
-   "lon": 103.845319,
-   "name": "Public drinking water point",
+   "id": "sheet/row-187",
+   "lat": 1.3189822,
+   "lon": 103.8947228,
+   "name": "SingPost Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "408600",
+    "level": "3",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "Singpost",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13377823627",
-   "lat": 1.2925914,
-   "lon": 103.8453074,
-   "name": "Public drinking water point",
+   "id": "sheet/row-175",
+   "lat": 1.3190625,
+   "lon": 103.8174375,
+   "name": "NUS: Lee Kuan Yew School of Public Policy",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8R98+JX Singapore",
+    "level": "1",
+    "description": "Besides Octobox",
+    "temperature": "Cold, Hot",
+    "operator": "NUS",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/5700952521",
-   "lat": 1.2930491,
-   "lon": 103.8455509,
-   "name": "Public drinking water point",
+   "id": "sheet/row-132",
+   "lat": 1.3193537,
+   "lon": 103.901989,
+   "name": "Eunos Bus Interchange",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "409388",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5936531505",
-   "lat": 1.2936836,
-   "lon": 103.7741557,
-   "name": "Public drinking water point",
+   "id": "sheet/row-52",
+   "lat": 1.3194216,
+   "lon": 103.8939016,
+   "name": "PLQ Mall",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "408533",
+    "level": "1",
+    "description": "On the walkway towards Tipsy Bird gastrobar",
+    "temperature": "Unsure",
+    "operator": "Lendlease",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/5284518591",
-   "lat": 1.2945044,
-   "lon": 103.8458534,
-   "name": "Public drinking water point",
+   "id": "sheet/row-237",
+   "lat": 1.3194523,
+   "lon": 103.892135,
+   "name": "Lifelong Learning Institute - Learning Hub in Singapore",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "408601",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "SkillsfutureSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5936531503",
-   "lat": 1.2946351,
-   "lon": 103.773893,
-   "name": "Public drinking water point",
+   "id": "sheet/row-18",
+   "lat": 1.3197268,
+   "lon": 103.7370052,
+   "name": "Pandan Reservoir Amenities Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "609159",
+    "level": "1",
+    "description": "Pandan Reservoir",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/14321073414",
-   "lat": 1.2948289,
-   "lon": 103.7742462,
-   "name": "Public drinking water point",
+   "id": "sheet/row-111",
+   "lat": 1.3203406,
+   "lon": 103.9043312,
+   "name": "Eunos Crescent Market and Food Centre",
    "tags": {
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "402004",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12865862982",
-   "lat": 1.2950292,
-   "lon": 103.8664839,
-   "name": "Public drinking water point",
+   "id": "sheet/row-21",
+   "lat": 1.320684,
+   "lon": 103.8440838,
+   "name": "Velocity",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "307683",
+    "level": "Multiple",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "Velocity",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/5971138873",
-   "lat": 1.2950839,
-   "lon": 103.7723576,
-   "name": "Public drinking water point",
+   "id": "sheet/row-211",
+   "lat": 1.3207808,
+   "lon": 103.8145345,
+   "name": "Singapore Botanical Gardens Melati Gate",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8RC7+7Q Singapore",
+    "level": "1",
+    "description": "Melati Gate Toilet",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12866199848",
-   "lat": 1.2951281,
-   "lon": 103.8932848,
-   "name": "Public drinking water point",
+   "id": "sheet/row-247",
+   "lat": 1.3209375,
+   "lon": 103.9054375,
+   "name": "VeganBurg",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8WC4+95 Singapore",
+    "level": "1",
+    "description": "Outside restaurant, along Jalan Yasin",
+    "temperature": "Cold",
+    "operator": "VeganBurg",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/5936531502",
-   "lat": 1.2952892,
-   "lon": 103.7737855,
-   "name": "Public drinking water point",
+   "id": "sheet/row-225",
+   "lat": 1.3220431,
+   "lon": 103.8153425,
+   "name": "Singapore Botanic Gardens Bukit Timah Gate",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8RC8+R48 Singapore",
+    "level": "1",
+    "description": "Next to Visitor Service Counter",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5580292721",
-   "lat": 1.2965536,
-   "lon": 103.8027929,
-   "name": "Public drinking water point",
+   "id": "sheet/row-12",
+   "lat": 1.322362,
+   "lon": 103.8705441,
+   "name": "Geylang Bahru Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "330069",
+    "level": "1",
+    "description": "Close to hand washing area & wet market",
+    "temperature": "Room Temperature",
+    "operator": "Jalan Besar Town Council",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/8597982482",
-   "lat": 1.2965838,
-   "lon": 103.89939,
-   "name": "Public drinking water point",
+   "id": "sheet/row-246",
+   "lat": 1.3229431,
+   "lon": 103.8551378,
+   "name": "Whampoa Makan Place",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "320090",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "Jalan Besar Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11018992694",
-   "lat": 1.2966467,
-   "lon": 103.780415,
-   "name": "Public drinking water point",
+   "id": "sheet/row-131",
+   "lat": 1.3231337,
+   "lon": 103.9127265,
+   "name": "Kampong Kembangan Community Club",
    "tags": {
-    "wheelchair": "yes",
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "417408",
+    "level": "1",
+    "description": "Near koi pond",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10134055934",
-   "lat": 1.2967476,
-   "lon": 103.8864964,
-   "name": "Public drinking water point",
+   "id": "sheet/row-226",
+   "lat": 1.3233552,
+   "lon": 103.8268909,
+   "name": "Tanglin Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "297829",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11816881169",
-   "lat": 1.2967823,
-   "lon": 103.8531235,
-   "name": "Public drinking water point",
+   "id": "sheet/row-197",
+   "lat": 1.3241161,
+   "lon": 103.9411538,
+   "name": "The Marketplace @ 58 (Blk 58 New Upper Changi Rd)",
    "tags": {
-    "access": "permissive",
-    "drinking_water": "yes"
+    "postal_code": "461058",
+    "level": "1",
+    "description": "Along perimeter of cooked food stalls side of hawker center, next to wash basin",
+    "temperature": "Room Temperature",
+    "operator": "East Coast Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5710746921",
-   "lat": 1.2967969,
-   "lon": 103.762646,
-   "name": "Public drinking water point",
+   "id": "sheet/row-11",
+   "lat": 1.3242321,
+   "lon": 103.8142463,
+   "name": "Adam Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "289876",
+    "level": "1",
+    "description": "Next to stall 1",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9345938582",
-   "lat": 1.2970672,
-   "lon": 103.7810517,
-   "name": "Public drinking water point",
+   "id": "sheet/row-135",
+   "lat": 1.32426,
+   "lon": 103.9360603,
+   "name": "Bedok Community Club",
    "tags": {
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "467352",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5204440733",
-   "lat": 1.2976636,
-   "lon": 103.8386349,
-   "name": "Public drinking water point",
+   "id": "sheet/row-128",
+   "lat": 1.3247013,
+   "lon": 103.8571053,
+   "name": "Whampoa Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "327737",
+    "level": "1",
+    "description": "Near playground",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10702091656",
-   "lat": 1.2984397,
-   "lon": 103.9056862,
-   "name": "Public drinking water point",
+   "id": "sheet/row-148",
+   "lat": 1.3266524,
+   "lon": 103.8077571,
+   "name": "Bougainvillea Park",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "289618",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "name geocode (OpenStreetMap Nominatim)"
    }
   },
   {
-   "id": "node/9776122090",
-   "lat": 1.2987256,
-   "lon": 103.76834,
-   "name": "Public drinking water point",
+   "id": "sheet/row-102",
+   "lat": 1.3268125,
+   "lon": 103.8630625,
+   "name": "Sri Lankaramaya Buddhist Temple",
    "tags": {
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8VG7+P6 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Sri Lankaramaya Buddhist Temple",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/10901301128",
-   "lat": 1.3003481,
-   "lon": 103.7758603,
-   "name": "Public drinking water point",
+   "id": "sheet/row-176",
+   "lat": 1.3269375,
+   "lon": 103.9321875,
+   "name": "Heartbeat @ Bedok",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8WGJ+QV Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/10016104180",
-   "lat": 1.3024036,
-   "lon": 103.918185,
-   "name": "Public drinking water point",
+   "id": "sheet/row-204",
+   "lat": 1.3269375,
+   "lon": 103.9321875,
+   "name": "Heartbeat @ Bedok",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes"
+    "postal_code": "8WGJ+QV Singapore",
+    "level": "Every Storey",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11327670609",
-   "lat": 1.3024474,
-   "lon": 103.9182101,
-   "name": "Public drinking water point",
+   "id": "sheet/row-203",
+   "lat": 1.3270445,
+   "lon": 103.933287,
+   "name": "Blk 216 Bedok Food Centre and Market",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "460216",
+    "level": "1",
+    "description": "Next to cleaner store near traffic junction",
+    "temperature": "Room Temperature",
+    "operator": "East Coast Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/3924980567",
-   "lat": 1.3028325,
-   "lon": 103.7698155,
-   "name": "Public drinking water point",
+   "id": "sheet/row-236",
+   "lat": 1.3270445,
+   "lon": 103.933287,
+   "name": "Blk 216 Bedok Food Centre and Market",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "460216",
+    "level": "1",
+    "description": "Exit leading to Bedok North Street 1",
+    "temperature": "Room Temperature",
+    "operator": "East Coast Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12201012012",
-   "lat": 1.3030966,
-   "lon": 103.766938,
-   "name": "Public drinking water point",
+   "id": "sheet/row-123",
+   "lat": 1.3278493,
+   "lon": 103.8871216,
+   "name": "80 Circuit Rd Market and Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "370080",
+    "level": "2",
+    "description": "In between Yong Tau Foo and Fried Bee hoon stall beside sink",
+    "temperature": "Cold, Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11090863005",
-   "lat": 1.3040109,
-   "lon": 103.9239428,
-   "name": "Public drinking water point",
+   "id": "sheet/row-36",
+   "lat": 1.3284447,
+   "lon": 103.8135913,
+   "name": "Adam Road Presbyterian Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "289894",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Adam Road Presbyterian Church",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/7082552774",
-   "lat": 1.3040125,
-   "lon": 103.9239323,
-   "name": "Public drinking water point",
+   "id": "sheet/row-57",
+   "lat": 1.3319713,
+   "lon": 103.9341581,
+   "name": "Bethesda (Bedok-Tampines) Church",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "469717",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/11563386259",
-   "lat": 1.3050557,
-   "lon": 103.8516366,
-   "name": "Public drinking water point",
+   "id": "sheet/row-274",
+   "lat": 1.33201,
+   "lon": 103.72568,
+   "name": "Jurong Lake Gardens: Next to the oval",
    "tags": {
-    "access": "permissive",
-    "fee": "no",
-    "description": "On level 2 next to toilets",
-    "amenity": "drinking_water"
+    "postal_code": "8PJG+R7 Singapore",
+    "level": "1",
+    "description": "Inside a white shelter, next to seating area",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12882643332",
-   "lat": 1.3056088,
-   "lon": 103.8673106,
-   "name": "Public drinking water point",
+   "id": "sheet/row-156",
+   "lat": 1.3320255,
+   "lon": 103.8483353,
+   "name": "HDB Hub",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "310480",
+    "level": "B1, 2, 3",
+    "description": "Pantry near toilets",
+    "temperature": "Cold, Hot",
+    "operator": "HDB",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/3671878660",
-   "lat": 1.3057862,
-   "lon": 103.7722841,
-   "name": "Public drinking water point",
+   "id": "sheet/row-79",
+   "lat": 1.3323125,
+   "lon": 103.7405625,
+   "name": "Jurong East Bus Interchange",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8PJR+W6 Singapore",
+    "level": "1",
+    "description": "Outside NTWU Canteen",
+    "temperature": "Cold",
+    "operator": "Tower Transit",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11395308824",
-   "lat": 1.3057891,
-   "lon": 103.8741253,
-   "name": "Public drinking water point",
+   "id": "sheet/row-169",
+   "lat": 1.3326338,
+   "lon": 103.8671517,
+   "name": "Potong Pasir Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "358361",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7082573701",
-   "lat": 1.3060371,
-   "lon": 103.9342505,
-   "name": "Public drinking water point",
+   "id": "sheet/row-76",
+   "lat": 1.3328803,
+   "lon": 103.7394928,
+   "name": "Jurong Regional Library",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "609732",
+    "level": "3",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11663229533",
-   "lat": 1.3070705,
-   "lon": 103.8337662,
-   "name": "Public drinking water point",
+   "id": "sheet/row-269",
+   "lat": 1.3330625,
+   "lon": 103.7461875,
+   "name": "Ng Teng Fong General Hospital Tower C/Jurong Community Hospital",
    "tags": {
-    "access": "permissive",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "8PMW+6F Singapore",
+    "level": "1",
+    "description": "At the visitors Lobby at Level 1, turn right towards the chairs for public seating, the water dispenser is behind the wall on the right",
+    "temperature": "Cold, Hot",
+    "operator": "NTFGH",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/7092928666",
-   "lat": 1.3080661,
-   "lon": 103.8183271,
-   "name": "Public drinking water point",
+   "id": "sheet/row-42",
+   "lat": 1.3331012,
+   "lon": 103.7430353,
+   "name": "JEM: Muji",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "608549",
+    "level": "4",
+    "description": "Inside Muji Shop",
+    "temperature": "Room Temperature",
+    "operator": "Muji",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7109244557",
-   "lat": 1.3080845,
-   "lon": 103.8183084,
-   "name": "Public drinking water point",
+   "id": "sheet/row-97",
+   "lat": 1.333149,
+   "lon": 103.774893,
+   "name": "Ngee Ann Polytechnic: Block 58",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "8QMF+7X2 Singapore",
+    "level": "1",
+    "description": "Block 58",
+    "temperature": "Room Temperature",
+    "operator": "NP",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7804277687",
-   "lat": 1.3081839,
-   "lon": 103.8710394,
-   "name": "Public drinking water point",
+   "id": "sheet/row-238",
+   "lat": 1.3331593,
+   "lon": 103.914054,
+   "name": "Bedok Reservoir Food Centre",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "470630",
+    "level": "1",
+    "description": "Faces shops at 632 Bedok Reservoir",
+    "temperature": "Room Temperature",
+    "operator": "Aljunied - Hougang Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6378309985",
-   "lat": 1.3082511,
-   "lon": 103.8854488,
-   "name": "Public drinking water point",
+   "id": "sheet/row-160",
+   "lat": 1.3335208,
+   "lon": 103.8504918,
+   "name": "Toa Payoh Public Library",
    "tags": {
-    "fee": "no",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "319191",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6375722488",
-   "lat": 1.3085708,
-   "lon": 103.8861853,
-   "name": "Public drinking water point",
+   "id": "sheet/row-265",
+   "lat": 1.3336534,
+   "lon": 103.7769731,
+   "name": "Ngee Ann Polytechnic: Blk 1  - The Atrium",
    "tags": {
-    "fee": "no",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "8QMG+FQ9 Singapore",
+    "level": "1",
+    "description": "Beside Vending Machines",
+    "temperature": "Cold",
+    "operator": "Ngee Ann Polytechnic",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/1757312860",
-   "lat": 1.3085827,
-   "lon": 103.8161303,
-   "name": "Public drinking water point",
+   "id": "sheet/row-163",
+   "lat": 1.3342683,
+   "lon": 103.7811304,
+   "name": "Bukit Timah Railway Station",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "599938",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "name geocode (OpenStreetMap Nominatim)"
    }
   },
   {
-   "id": "node/6378310185",
-   "lat": 1.3095732,
-   "lon": 103.8845088,
-   "name": "Public drinking water point",
+   "id": "sheet/row-273",
+   "lat": 1.334846,
+   "lon": 103.727557,
+   "name": "Jurong Lake Gardens: The Logs Trails",
    "tags": {
-    "fee": "no",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "8PMH+W2M Singapore",
+    "level": "1",
+    "description": "Next to a wood structure",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13383084920",
-   "lat": 1.3101668,
-   "lon": 103.8151026,
-   "name": "Public drinking water point",
+   "id": "sheet/row-174",
+   "lat": 1.3350072,
+   "lon": 103.7062787,
+   "name": "SAFRA Jurong",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "649848",
+    "level": "1",
+    "description": "Near basketball court",
+    "temperature": "Cold",
+    "operator": "SAFRA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/14208391718",
-   "lat": 1.3112476,
-   "lon": 103.7948241,
-   "name": "Public drinking water point",
+   "id": "sheet/row-210",
+   "lat": 1.335376,
+   "lon": 103.721508,
+   "name": "Taman Jurong Community Club",
    "tags": {
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "8PPC+5J2 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9995358079",
-   "lat": 1.3112613,
-   "lon": 103.8139722,
-   "name": "Public drinking water point",
+   "id": "sheet/row-243",
+   "lat": 1.3358107,
+   "lon": 103.8966808,
+   "name": "ComfortDelGro Driving Centre",
    "tags": {
-    "drinking_water": "yes",
-    "amenity": "shelter"
+    "postal_code": "408805",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "ComfortDelGro Driving Centre",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6401751285",
-   "lat": 1.3118265,
-   "lon": 103.8146975,
-   "name": "Public drinking water point",
+   "id": "sheet/row-145",
+   "lat": 1.3359046,
+   "lon": 103.7446364,
+   "name": "Devan Nair Institute For Employment And Employability",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "609607",
+    "level": "2",
+    "description": "En-route to the toilets from J-Walk, along the plants landscaping looking towards Toh Guan HDB Estate",
+    "temperature": "Cold",
+    "operator": "NTUC",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9106384962",
-   "lat": 1.3137576,
-   "lon": 103.8100044,
-   "name": "Water fountain",
+   "id": "sheet/row-254",
+   "lat": 1.3375089,
+   "lon": 103.7075371,
+   "name": "Jurong Central Park",
    "tags": {
-    "name": "Water fountain",
-    "amenity": "drinking_water"
+    "postal_code": "8PQ5+223 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9106311557",
-   "lat": 1.313958,
-   "lon": 103.8096667,
-   "name": "Water tap",
+   "id": "sheet/row-84",
+   "lat": 1.33816,
+   "lon": 103.77822,
+   "name": "Bukit Timah Plaza: Fairprice Finest",
    "tags": {
-    "name": "Water tap",
-    "amenity": "drinking_water"
+    "postal_code": "588996",
+    "level": "B3",
+    "description": "Next to carpark entrance, right in front of travellator leading to B2",
+    "temperature": "Cold, Hot",
+    "operator": "NTUC",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4781359822",
-   "lat": 1.3140834,
-   "lon": 103.8143822,
-   "name": "Public drinking water point",
+   "id": "sheet/row-209",
+   "lat": 1.3382109,
+   "lon": 103.6938687,
+   "name": "Jurong West ActiveSG Stadium",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "648965",
+    "level": "Ground",
+    "description": "Next to toilets, various spread out along the stadium",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7626001720",
-   "lat": 1.3142957,
-   "lon": 103.9614581,
-   "name": "Public drinking water point",
+   "id": "sheet/row-201",
+   "lat": 1.3384402,
+   "lon": 103.9836791,
+   "name": "Changi Airport T4: Carpark 4A",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "819665",
+    "level": "1",
+    "description": "Near bicycle racks, along cycling path",
+    "temperature": "Cold",
+    "operator": "Changi Airport Group",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/4293905189",
-   "lat": 1.3147294,
-   "lon": 103.8908243,
-   "name": "free drinking water",
+   "id": "sheet/row-272",
+   "lat": 1.338463,
+   "lon": 103.726192,
+   "name": "Jurong Lake Gardens: Cross junction towards Wave Plaza",
    "tags": {
-    "name": "free drinking water",
-    "addr:street": "Geylang Road",
-    "amenity": "drinking_water"
+    "postal_code": "8PQG+9FP Singapore",
+    "level": "1",
+    "description": "Inside a white shelter, next to seating area",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/2854769902",
-   "lat": 1.3149603,
-   "lon": 103.8162547,
-   "name": "Public drinking water point",
+   "id": "sheet/row-2",
+   "lat": 1.338747,
+   "lon": 103.933568,
+   "name": "Bedok Reservoir Carpark A: Near to toilets",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8WQM+GC4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red Rooftop + white walls)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11834999299",
-   "lat": 1.3153165,
-   "lon": 103.8955425,
-   "name": "Public drinking water point",
+   "id": "sheet/row-49",
+   "lat": 1.3388043,
+   "lon": 103.7443385,
+   "name": "Toh Guan Park: Next to the running track",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "8PQV+GPG Singapore",
+    "level": "1",
+    "description": "On IPPT track",
+    "temperature": "Unsure",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9042392565",
-   "lat": 1.3158863,
-   "lon": 103.9145158,
-   "name": "Public drinking water point",
+   "id": "sheet/row-95",
+   "lat": 1.33894,
+   "lon": 103.727368,
+   "name": "Jurong Lake Gardens: PassionWave",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8PQG+HWH Singapore",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11521903352",
-   "lat": 1.3168043,
-   "lon": 103.8351061,
-   "name": "Public drinking water point",
+   "id": "sheet/row-270",
+   "lat": 1.3391875,
+   "lon": 103.7414375,
+   "name": "Masjid Al-Mukminin/Al-Mukminin Mosque",
    "tags": {
-    "access": "permissive",
-    "drinking_water": "yes"
+    "postal_code": "8PQR+MH Singapore",
+    "level": "1",
+    "description": "Right across the first floor office/Right next to the door of the staircase that leads to the second floor",
+    "temperature": "Cold",
+    "operator": "Masjid Al-Mukminin/Al-Mukminin Mosque",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11090809658",
-   "lat": 1.316885,
-   "lon": 103.975214,
-   "name": "Public drinking water point",
+   "id": "sheet/row-91",
+   "lat": 1.33937,
+   "lon": 103.77574,
+   "name": "Bukit Timah Market & Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8QQG+P7X Singapore",
+    "level": "2",
+    "description": "Next to the link bridge",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12944665023",
-   "lat": 1.3171729,
-   "lon": 103.8165536,
-   "name": "Public drinking water point",
+   "id": "sheet/row-275",
+   "lat": 1.339804,
+   "lon": 103.706909,
+   "name": "Jurong Point",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8PQ4+VM Singapore",
+    "level": "3",
+    "description": "Next to public toilets, nearest to Courts",
+    "temperature": "Cold, Hot",
+    "operator": "Jurong Point",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10134028966",
-   "lat": 1.3173346,
-   "lon": 103.893454,
-   "name": "Public drinking water point",
+   "id": "sheet/row-288",
+   "lat": 1.3400828,
+   "lon": 103.737205,
+   "name": "Yuhua Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "609958",
+    "level": "1",
+    "description": "Multi Purpose Hall",
+    "temperature": "Unsure",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11243530837",
-   "lat": 1.3174605,
-   "lon": 103.8920645,
-   "name": "Public drinking water point",
+   "id": "sheet/row-81",
+   "lat": 1.34011,
+   "lon": 103.70557,
+   "name": "Jurong Point",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "648886",
+    "level": "3",
+    "description": "Pantry near Mongkok Toilets",
+    "temperature": "Cold, Hot",
+    "operator": "Jurong Point",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/8957977444",
-   "lat": 1.3179092,
-   "lon": 103.9008583,
-   "name": "Public drinking water point",
+   "id": "sheet/row-41",
+   "lat": 1.3402191,
+   "lon": 103.9624426,
+   "name": "SUTD Building 1",
    "tags": {
-    "opening_hours": "Mo-Su 10:00-22:00",
-    "description": "Water Fountain is behide shutter which is closed at night",
-    "amenity": "drinking_water"
+    "postal_code": "487372",
+    "level": "1",
+    "description": "Outside public toilets, next to d'Star Bistro @ SUTD",
+    "temperature": "Cold",
+    "operator": "SUTD",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12400548920",
-   "lat": 1.3192526,
-   "lon": 103.9014851,
-   "name": "Public drinking water point",
+   "id": "sheet/row-92",
+   "lat": 1.340249,
+   "lon": 103.724434,
+   "name": "Jurong Lake Gardens: Clusia Cove",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8PRF+3QV Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5743945683",
-   "lat": 1.3207208,
-   "lon": 103.8177913,
-   "name": "Public drinking water point",
+   "id": "sheet/row-125",
+   "lat": 1.3404892,
+   "lon": 103.7716841,
+   "name": "Bukit Timah Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "596569",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10287172752",
-   "lat": 1.3207991,
-   "lon": 103.8178314,
-   "name": "Public drinking water point",
+   "id": "sheet/row-205",
+   "lat": 1.3404892,
+   "lon": 103.7716841,
+   "name": "Bukit Timah Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "596569",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11170437619",
-   "lat": 1.3220277,
-   "lon": 103.8153143,
-   "name": "Public drinking water point",
+   "id": "sheet/row-168",
+   "lat": 1.3405188,
+   "lon": 103.7045497,
+   "name": "Jurong West Public Library",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "648346",
+    "level": "1",
+    "description": "Near entrance",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/8176574721",
-   "lat": 1.3229472,
-   "lon": 103.855273,
-   "name": "Public drinking water point",
+   "id": "sheet/row-271",
+   "lat": 1.340964,
+   "lon": 103.72301,
+   "name": "Jurong Lake Gardens: Water Watch Society",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8PRF+96J Singapore",
+    "level": "1",
+    "description": "Inside a white shelter, next to seating area",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/8176574419",
-   "lat": 1.3232412,
-   "lon": 103.8535975,
-   "name": "Public drinking water point",
+   "id": "sheet/row-300",
+   "lat": 1.3412947,
+   "lon": 103.9326028,
+   "name": "Bedok Reservoir: PAssion WaVe",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "479311",
+    "level": "1",
+    "description": "Between exercise corner and jogging path",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10705898796",
-   "lat": 1.3234269,
-   "lon": 103.8270131,
-   "name": "Public drinking water point",
+   "id": "sheet/row-109",
+   "lat": 1.341746,
+   "lon": 103.684141,
+   "name": "NTU: Yunan Gardens - Sheltered Pavilion (Nanyang Ave)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8MRM+MMR Singapore",
+    "level": "1",
+    "description": "Near to bus stop inside the Sheltered Pavilion",
+    "temperature": "Cold",
+    "operator": "NTU",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7321007610",
-   "lat": 1.3248454,
-   "lon": 103.8569847,
-   "name": "Public drinking water point",
+   "id": "sheet/row-251",
+   "lat": 1.342421,
+   "lon": 103.834849,
+   "name": "MacRitchie Reservoir - Amenities Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8RRM+XW9 Singapore",
+    "level": "Ground Floor",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11520444351",
-   "lat": 1.3259775,
-   "lon": 103.8502402,
-   "name": "Public drinking water point",
+   "id": "sheet/row-192",
+   "lat": 1.342692,
+   "lon": 103.9530508,
+   "name": "Eastpoint Mall",
    "tags": {
-    "access": "permissive",
-    "drinking_water": "yes"
+    "postal_code": "528833",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold, Hot",
+    "operator": "Frasers",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10134037751",
-   "lat": 1.3325838,
-   "lon": 103.8886348,
-   "name": "Public drinking water point",
+   "id": "sheet/row-108",
+   "lat": 1.343359,
+   "lon": 103.686172,
+   "name": "NTU: Yunan Gardens - Sheltered Pavilion (Nanyang Dr)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8MVP+8FV Singapore",
+    "level": "1",
+    "description": "Near to zebra crossing inside the Sheltered Pavilion",
+    "temperature": "Cold",
+    "operator": "NTU",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10785004447",
-   "lat": 1.3339189,
-   "lon": 103.7274962,
-   "name": "Public drinking water point",
+   "id": "sheet/row-307",
+   "lat": 1.3434385,
+   "lon": 103.7797485,
+   "name": "Rifle Range Nature Park",
    "tags": {
-    "access": "yes",
-    "wheelchair": "yes",
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8QVH+9VH Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6502182301",
-   "lat": 1.334056,
-   "lon": 103.776959,
-   "name": "Public drinking water point",
+   "id": "sheet/row-144",
+   "lat": 1.344019,
+   "lon": 103.725769,
+   "name": "SkatePark @ Lakeside Garden: Rainforest Pavilion",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "description": "Located outside the toilet",
-    "amenity": "drinking_water"
+    "postal_code": "8PVG+J82 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/8957985715",
-   "lat": 1.3354334,
-   "lon": 103.925006,
-   "name": "Public drinking water point",
+   "id": "sheet/row-99",
+   "lat": 1.3450187,
+   "lon": 103.9552298,
+   "name": "Changi Simei Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "529915",
+    "level": "1",
+    "description": "Next to toilet",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10005928489",
-   "lat": 1.3358394,
-   "lon": 103.7813955,
-   "name": "Public drinking water point",
+   "id": "sheet/row-139",
+   "lat": 1.3457516,
+   "lon": 103.7130835,
+   "name": "Boon Lay Place Food Village",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "642221",
+    "level": "1",
+    "description": "Perimeter of hawker center, near the carpark entrance",
+    "temperature": "Room Temperature",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12466598433",
-   "lat": 1.3375522,
-   "lon": 103.7319479,
-   "name": "Public drinking water point",
+   "id": "sheet/row-228",
+   "lat": 1.3457516,
+   "lon": 103.7130835,
+   "name": "Boon Lay Place Food Village (Blk 221B Boon Lay Place)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "642221",
+    "level": "1",
+    "description": "In front of #01-100, facing carpark gantry",
+    "temperature": "Room Temperature",
+    "operator": "West Coast Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/14094825881",
-   "lat": 1.3382111,
-   "lon": 103.694044,
-   "name": "Public drinking water point",
+   "id": "sheet/row-224",
+   "lat": 1.3464907,
+   "lon": 103.7290539,
+   "name": "Jurong East Sports Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "limited",
-    "amenity": "drinking_water"
+    "postal_code": "609517",
+    "level": "2",
+    "description": "Near Sports Hall entrance",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10797303047",
-   "lat": 1.3384787,
-   "lon": 103.6943579,
-   "name": "Public drinking water point",
+   "id": "sheet/row-127",
+   "lat": 1.3467589,
+   "lon": 103.8991191,
+   "name": "The Air Force Museum",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "limited",
-    "amenity": "drinking_water"
+    "postal_code": "534234",
+    "level": "1",
+    "description": "Near toilets",
+    "temperature": "Cold",
+    "operator": "Ministry of Defence",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/8957987621",
-   "lat": 1.3387106,
-   "lon": 103.9335325,
-   "name": "Public drinking water point",
+   "id": "sheet/row-3",
+   "lat": 1.3472843,
+   "lon": 103.9253415,
+   "name": "Bedok Reservoir Carpark B: Near to toilets",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "8WWG+W4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red Rooftop + grey walls)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10775706122",
-   "lat": 1.3388762,
-   "lon": 103.727328,
-   "name": "Public drinking water point",
+   "id": "sheet/row-140",
+   "lat": 1.3477586,
+   "lon": 103.7111799,
+   "name": "ActiveSG Hockey Village Gym @ Boon Lay",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "649883",
+    "level": "1",
+    "description": "Inside the resting lounge (hot and cold) and outside toilets (cold only)",
+    "temperature": "Cold, Hot",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/14405524894",
-   "lat": 1.3398026,
-   "lon": 103.9849766,
-   "name": "Public drinking water point",
+   "id": "sheet/row-141",
+   "lat": 1.3482255,
+   "lon": 103.7114949,
+   "name": "Boon Lay Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "649882",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10775706121",
-   "lat": 1.3403331,
-   "lon": 103.7243314,
-   "name": "Public drinking water point",
+   "id": "sheet/row-142",
+   "lat": 1.3483302,
+   "lon": 103.7181504,
+   "name": "Jurong Spring Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "649296",
+    "level": "1",
+    "description": "Near hardcourt",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13703984702",
-   "lat": 1.3412151,
-   "lon": 103.9327364,
-   "name": "Public drinking water point",
+   "id": "sheet/row-258",
+   "lat": 1.3484784,
+   "lon": 103.7766767,
+   "name": "Rifle Range Nature Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "8QXG+9M Singapore",
+    "level": "1",
+    "description": "Seating area behind stairs of main building",
+    "temperature": "Cold, Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7263775363",
-   "lat": 1.3412447,
-   "lon": 103.7810721,
-   "name": "Public drinking water point",
+   "id": "sheet/row-45",
+   "lat": 1.34947,
+   "lon": 103.76322,
+   "name": "Bukit Batok Nature Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "659761",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6499063738",
-   "lat": 1.3423826,
-   "lon": 103.8350633,
-   "name": "Public drinking water point",
+   "id": "sheet/row-113",
+   "lat": 1.3497688,
+   "lon": 103.8507501,
+   "name": "Bishan Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "579799",
+    "level": "1",
+    "description": "Toilet next to Starbucks",
+    "temperature": "Cold, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10611612614",
-   "lat": 1.3434651,
-   "lon": 103.7791774,
-   "name": "Public drinking water point",
+   "id": "sheet/row-159",
+   "lat": 1.3498333,
+   "lon": 103.848877,
+   "name": "Bishan Public Library",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "579841",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13811248969",
-   "lat": 1.3435274,
-   "lon": 103.7220708,
-   "name": "Public drinking water point",
+   "id": "sheet/row-167",
+   "lat": 1.3501908,
+   "lon": 103.7475144,
+   "name": "Bukit Batok Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "659959",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5846398487",
-   "lat": 1.3443399,
-   "lon": 103.8349953,
-   "name": "Public drinking water point",
+   "id": "sheet/row-157",
+   "lat": 1.3502394,
+   "lon": 103.8484776,
+   "name": "Junction 8",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "579837",
+    "level": "3",
+    "description": "Pantry near the toilets near Jean Yip (#03-06/07/08)",
+    "temperature": "Cold, Hot",
+    "operator": "CapitaLand",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12881508753",
-   "lat": 1.3460267,
-   "lon": 103.6888975,
-   "name": "Public drinking water point",
+   "id": "sheet/row-281",
+   "lat": 1.3502394,
+   "lon": 103.8484776,
+   "name": "Junction 8",
    "tags": {
-    "access": "permissive",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "579837",
+    "level": "3",
+    "description": "Toilet next to Jean Yip. At the corner to enter the male/female toilet, turn left got a small room. That's it!",
+    "temperature": "Cold, Hot",
+    "operator": "CapitaLand",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12883921642",
-   "lat": 1.3461821,
-   "lon": 103.6888946,
-   "name": "Public drinking water point",
+   "id": "sheet/row-143",
+   "lat": 1.350556,
+   "lon": 103.7253416,
+   "name": "Jurong Green Community Club",
    "tags": {
-    "access": "private",
-    "fee": "no",
-    "wheelchair": "limited",
-    "amenity": "drinking_water"
+    "postal_code": "649520",
+    "level": "1",
+    "description": "Hardcourt",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12882797140",
-   "lat": 1.3463006,
-   "lon": 103.688169,
-   "name": "Public drinking water point",
+   "id": "sheet/row-257",
+   "lat": 1.3506592,
+   "lon": 103.9873515,
+   "name": "Changi Airport T2: Hub & Spoke",
    "tags": {
-    "access": "permissive",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9X2P+7W9 Singapore",
+    "level": "1",
+    "description": "Foot washing area, along cycling path",
+    "temperature": "Cold",
+    "operator": "Changi Airport Group",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/1736930799",
-   "lat": 1.347382,
-   "lon": 103.924348,
-   "name": "Public drinking water point",
+   "id": "sheet/row-19",
+   "lat": 1.3509471,
+   "lon": 103.8725965,
+   "name": "NEX",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "556083",
+    "level": "B2",
+    "description": "Next to toilet beside Jinjja Chicken",
+    "temperature": "Cold, Hot",
+    "operator": "NEX",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5518024033",
-   "lat": 1.3482512,
-   "lon": 103.7769249,
-   "name": "Public drinking water point",
+   "id": "sheet/row-62",
+   "lat": 1.35104,
+   "lon": 103.8498428,
+   "name": "Bishan Bus Interchange",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "570514",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/6342882663",
-   "lat": 1.3494938,
-   "lon": 103.7632123,
-   "name": "Public drinking water point",
+   "id": "sheet/row-5",
+   "lat": 1.3517963,
+   "lon": 103.7555657,
+   "name": "Masjid Ar-Raudhah Mosque (Not Working)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "659919",
+    "level": "1",
+    "description": "50 Bukit Batok East Ave 5 - Next to rear gate",
+    "temperature": "Room Temperature",
+    "operator": "Masjid Ar-Raudhah Mosque",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11953574017",
-   "lat": 1.3517568,
-   "lon": 103.7556394,
-   "name": "Public drinking water point",
+   "id": "sheet/row-233",
+   "lat": 1.35289,
+   "lon": 103.8866573,
+   "name": "Lickers",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "530124",
+    "level": "1",
+    "description": "Inside shop but non-patrons allowed to use",
+    "temperature": "Room Temperature",
+    "operator": "Lickers",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12083098139",
-   "lat": 1.351836,
-   "lon": 103.9882779,
-   "name": "Public drinking water point",
+   "id": "sheet/row-256",
+   "lat": 1.3530625,
+   "lon": 103.9403125,
+   "name": "Our Tampines Hub",
    "tags": {
-    "access": "passengers",
-    "amenity": "drinking_water"
+    "postal_code": "9W3R+64 Singapore",
+    "level": "Multiple levels have a bottle water cooler and each toilet in the library has a cold/hot water dispenser.",
+    "description": "Escalator to basement 1, when entering from Tampines DTL direction.",
+    "temperature": "Cold, Hot",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/12493906076",
-   "lat": 1.3518849,
-   "lon": 103.9842236,
-   "name": "Public drinking water point",
+   "id": "sheet/row-136",
+   "lat": 1.3536875,
+   "lon": 103.9430625,
+   "name": "Tampines Bus Interchange",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9W3V+F6 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/8957947305",
-   "lat": 1.3520428,
-   "lon": 103.9394976,
-   "name": "Public drinking water point",
+   "id": "sheet/row-268",
+   "lat": 1.3538473,
+   "lon": 103.8900942,
+   "name": "Hougang Hainanese Village Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "530105",
+    "level": "2",
+    "description": "Next to escalator",
+    "temperature": "Room Temperature",
+    "operator": "Aljunied - Hougang Town Council",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12083098129",
-   "lat": 1.3524392,
-   "lon": 103.9885373,
-   "name": "Public drinking water point",
+   "id": "sheet/row-277",
+   "lat": 1.3543232,
+   "lon": 103.9451412,
+   "name": "Tampines 1",
    "tags": {
-    "access": "passengers",
-    "amenity": "drinking_water"
+    "postal_code": "529536",
+    "level": "2",
+    "description": "Pantry near the toilets next to Don Don Donki",
+    "temperature": "Cold, Hot",
+    "operator": "Frasers",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9018885948",
-   "lat": 1.3527652,
-   "lon": 103.9411997,
-   "name": "Public drinking water point",
+   "id": "sheet/row-278",
+   "lat": 1.35625,
+   "lon": 103.87488,
+   "name": "Serangoon Stadium",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9V4F+GX2 Singapore",
+    "level": "1",
+    "description": "Outside Male toilet",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11975347494",
-   "lat": 1.3534933,
-   "lon": 103.9900323,
-   "name": "Public drinking water point",
+   "id": "sheet/row-279",
+   "lat": 1.35626,
+   "lon": 103.87488,
+   "name": "Serangoon Stadium",
    "tags": {
-    "access": "passengers",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "545677",
+    "level": "1",
+    "description": "Outside Female toilet",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13694194381",
-   "lat": 1.3537817,
-   "lon": 103.9428927,
-   "name": "Public drinking water point",
+   "id": "sheet/row-94",
+   "lat": 1.3570652,
+   "lon": 103.8127065,
+   "name": "Ranger Station",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9R47+R4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10951103540",
-   "lat": 1.354231,
-   "lon": 103.6876601,
-   "name": "Public drinking water point",
+   "id": "sheet/row-311",
+   "lat": 1.35718,
+   "lon": 103.76826,
+   "name": "The Railway Mall: Entrance to Railway corridor",
    "tags": {
-    "access": "private",
-    "drinking_water": "yes",
-    "amenity": "water_point"
+    "postal_code": "9Q49+V8C Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6935116885",
-   "lat": 1.3549759,
-   "lon": 103.9898206,
-   "name": "Public drinking water point",
+   "id": "sheet/row-129",
+   "lat": 1.3579071,
+   "lon": 103.7530237,
+   "name": "Bukit Gombak ActiveSG Stadium",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "659081",
+    "level": "1",
+    "description": "Near entrance/toilet",
+    "temperature": "Unsure",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6935116985",
-   "lat": 1.3553102,
-   "lon": 103.9899742,
-   "name": "Public drinking water point",
+   "id": "sheet/row-65",
+   "lat": 1.3590973,
+   "lon": 103.8860623,
+   "name": "Kovan 209 Market and Food Centre",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "530209",
+    "level": "1",
+    "description": "Next to the Fatt Soon Kueh Stall, located with the wash basins.",
+    "temperature": "Cold",
+    "operator": "Aljunied - Hougang Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12951481408",
-   "lat": 1.3558007,
-   "lon": 103.9900641,
-   "name": "Public drinking water point",
+   "id": "sheet/row-93",
+   "lat": 1.3591396,
+   "lon": 103.7494832,
+   "name": "Hong Kah North Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9P5X+MQ5 Singapore",
+    "level": "1",
+    "description": "Between main office and CC hall",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6935143187",
-   "lat": 1.3561833,
-   "lon": 103.9923579,
-   "name": "Public drinking water point",
+   "id": "sheet/row-122",
+   "lat": 1.359756,
+   "lon": 103.7522855,
+   "name": "Bukit Gombak Sports Hall",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "659088",
+    "level": "1",
+    "description": "Near Gym",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5542855929",
-   "lat": 1.35703,
-   "lon": 103.8127581,
-   "name": "Public drinking water point",
+   "id": "sheet/row-68",
+   "lat": 1.3604782,
+   "lon": 103.8268131,
+   "name": "Winsor Nature Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "573858",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NPark",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10684979977",
-   "lat": 1.3572874,
-   "lon": 103.7681024,
-   "name": "Public drinking water point",
+   "id": "sheet/row-82",
+   "lat": 1.3607183,
+   "lon": 103.9893059,
+   "name": "Changi Airport Jewel: Muji",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9X6Q+7PM Singapore",
+    "level": "3",
+    "description": "Inside Muji Shop",
+    "temperature": "Cold, Hot",
+    "operator": "MUJI",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12882882456",
-   "lat": 1.3573445,
-   "lon": 103.7494122,
-   "name": "Public drinking water point",
+   "id": "sheet/row-162",
+   "lat": 1.3608712,
+   "lon": 103.7675422,
+   "name": "Bukit Panjang Methodist Church",
    "tags": {
-    "access": "private",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "678091",
+    "level": "1",
+    "description": "Right before entrance (public area)",
+    "temperature": "Cold",
+    "operator": "Bukit Panjang Methodist Church",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13047407401",
-   "lat": 1.357475,
-   "lon": 103.986285,
-   "name": "Public drinking water point",
+   "id": "sheet/row-43",
+   "lat": 1.3610676,
+   "lon": 103.7770588,
+   "name": "Dairy Farm Carpark B",
    "tags": {
-    "addr:street": "Airport Boulevard",
-    "amenity": "drinking_water"
+    "postal_code": "679059",
+    "level": "Ground",
+    "description": "At the shelter",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/14142058750",
-   "lat": 1.3576788,
-   "lon": 103.7532839,
-   "name": "Public drinking water point",
+   "id": "sheet/row-29",
+   "lat": 1.362049,
+   "lon": 103.764118,
+   "name": "Hillview Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9Q67+QP Singapore",
+    "level": "1",
+    "description": "Back entrance of CC",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/14142058754",
-   "lat": 1.357809,
-   "lon": 103.753167,
-   "name": "Public drinking water point",
+   "id": "sheet/row-119",
+   "lat": 1.3630887,
+   "lon": 103.8535361,
+   "name": "Teck Ghee Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "569734",
+    "level": "1, 2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/4281193591",
-   "lat": 1.3584063,
-   "lon": 103.9864936,
-   "name": "Public drinking water point",
+   "id": "sheet/row-294",
+   "lat": 1.3630887,
+   "lon": 103.8535361,
+   "name": "Teck Ghee Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "569734",
+    "level": "1, 2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12460874295",
-   "lat": 1.3594555,
-   "lon": 103.9874052,
-   "name": "Public drinking water point",
+   "id": "sheet/row-305",
+   "lat": 1.3649,
+   "lon": 103.89264,
+   "name": "Hougang Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "538840",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12007015167",
-   "lat": 1.3595766,
-   "lon": 103.9874433,
-   "name": "Public drinking water point",
+   "id": "sheet/row-166",
+   "lat": 1.3657739,
+   "lon": 103.7485209,
+   "name": "HomeTeamNS Bukit Batok",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "659003",
+    "level": "1",
+    "description": "Next to swimming pool (public area)",
+    "temperature": "Cold, Hot",
+    "operator": "HomeTeamNS",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9419703049",
-   "lat": 1.3596153,
-   "lon": 103.850537,
-   "name": "npark",
+   "id": "sheet/row-90",
+   "lat": 1.3671013,
+   "lon": 103.898278,
+   "name": "Opp Blk 321, Hougang Ave 7",
    "tags": {
-    "operator": "npark",
-    "access": "yes",
-    "fee": "yes",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "530321",
+    "level": "1",
+    "description": "Water point is near to bus stop",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/14138922815",
-   "lat": 1.3597983,
-   "lon": 103.7524775,
-   "name": "Public drinking water point",
+   "id": "sheet/row-66",
+   "lat": 1.369122,
+   "lon": 103.773678,
+   "name": "Chestnut Close Playground Shed/Exercise Area",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9Q9F+JFV Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4961965523",
-   "lat": 1.3603431,
-   "lon": 103.8270235,
-   "name": "Public drinking water point",
+   "id": "sheet/row-33",
+   "lat": 1.36962,
+   "lon": 103.84795,
+   "name": "AMK Hub",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "569933",
+    "level": "1",
+    "description": "Far end of bus interchange. Outside public toilets.",
+    "temperature": "Unsure",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6988765687",
-   "lat": 1.3603844,
-   "lon": 103.7770988,
-   "name": "Public drinking water point",
+   "id": "sheet/row-138",
+   "lat": 1.3709978,
+   "lon": 103.9641104,
+   "name": "Masjid Al-Istighfar",
    "tags": {
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "518239",
+    "level": "1",
+    "description": "Outside on public pavement, near main entrance",
+    "temperature": "Unsure",
+    "operator": "Masjid Al-Istighfar",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/4418695285",
-   "lat": 1.361322,
-   "lon": 103.9911057,
-   "name": "Public drinking water point",
+   "id": "sheet/row-78",
+   "lat": 1.371657,
+   "lon": 103.779822,
+   "name": "Chestnut Nature Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9QCH+MW8 Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Next to bicycle shop)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12415064523",
-   "lat": 1.3619189,
-   "lon": 103.7641819,
-   "name": "Public drinking water point",
+   "id": "sheet/row-9",
+   "lat": 1.3717234,
+   "lon": 103.8929343,
+   "name": "Hougang Central Interchange",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "538757",
+    "level": "1",
+    "description": "Next to Ticket Office",
+    "temperature": "Room Temperature",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6099518545",
-   "lat": 1.362584,
-   "lon": 103.8462254,
-   "name": "Public drinking water point",
+   "id": "sheet/row-106",
+   "lat": 1.3719397,
+   "lon": 103.6894824,
+   "name": "Garden Of Peace Carpark C",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9MCQ+QQH Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12758694587",
-   "lat": 1.3629264,
-   "lon": 103.9894776,
-   "name": "Public drinking water point",
+   "id": "sheet/row-105",
+   "lat": 1.3719713,
+   "lon": 103.6939558,
+   "name": "Lim Chu Kang Muslim Cemetery Carpark A",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9MCV+QHP Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5564705418",
-   "lat": 1.3635298,
-   "lon": 103.9892686,
-   "name": "Public drinking water point",
+   "id": "sheet/row-245",
+   "lat": 1.3721974,
+   "lon": 103.8465193,
+   "name": "Ang Mo Kio Central Market & Food Centre (Blk 724 Ang Mo Kio Ave 6)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "560724",
+    "level": "1",
+    "description": "Near tailor shops and wash basins. One NETS top-up machine nearby.",
+    "temperature": "Room Temperature",
+    "operator": "Ang Mo Kio Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5518019327",
-   "lat": 1.3642698,
-   "lon": 103.7765259,
-   "name": "National Parks Board",
+   "id": "sheet/row-292",
+   "lat": 1.3725332,
+   "lon": 103.8938835,
+   "name": "Hougang Mall",
    "tags": {
-    "operator": "National Parks Board",
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "538766",
+    "level": "3",
+    "description": "Outside public toilets near Popular Bookstore",
+    "temperature": "Cold, Hot",
+    "operator": "Frasers",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6099518544",
-   "lat": 1.3642845,
-   "lon": 103.8383759,
-   "name": "Public drinking water point",
+   "id": "sheet/row-117",
+   "lat": 1.3727597,
+   "lon": 103.8414159,
+   "name": "AMK Garden West: Walking track toilet",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9RFR+4H3 Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets (Near to walking track)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11230980559",
-   "lat": 1.3643706,
-   "lon": 103.8383599,
-   "name": "Public drinking water point",
+   "id": "sheet/row-230",
+   "lat": 1.37303,
+   "lon": 103.83786,
+   "name": "Kebun Baru Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9RFQ+649 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13992322401",
-   "lat": 1.3653986,
-   "lon": 103.9898392,
-   "name": "Public drinking water point",
+   "id": "sheet/row-38",
+   "lat": 1.3732346,
+   "lon": 103.8497294,
+   "name": "Cheng San Community Centre",
    "tags": {
-    "addr:street": "Airport Boulevard",
-    "amenity": "drinking_water"
+    "postal_code": "569205",
+    "level": "1",
+    "description": "Next to basketball court",
+    "temperature": "Unsure",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/11610242929",
-   "lat": 1.3669925,
-   "lon": 103.8993558,
-   "name": "Public drinking water point",
+   "id": "sheet/row-137",
+   "lat": 1.3735856,
+   "lon": 103.9498274,
+   "name": "Pasir Ris Bus Interchange",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "519490",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "Go-Ahead Singapore",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12878504097",
-   "lat": 1.3670818,
-   "lon": 104.0178889,
-   "name": "Public drinking water point",
+   "id": "sheet/row-260",
+   "lat": 1.3740594,
+   "lon": 103.9518503,
+   "name": "ActiveSG Pasir Ris Sport Centre",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "519640",
+    "level": "2",
+    "description": "Outside Public Toilets, above Swimming Pool",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12144397201",
-   "lat": 1.3677602,
-   "lon": 103.7663332,
-   "name": "Public drinking water point",
+   "id": "sheet/row-16",
+   "lat": 1.374309,
+   "lon": 103.811805,
+   "name": "Upper Pierce Reservoir Toilet",
    "tags": {
-    "access": "permissive",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9RF6+PPF Singapore",
+    "level": "1",
+    "description": "Next to toilet watch out for monkeys tho :)",
+    "temperature": "Room Temperature",
+    "operator": "NParks/PUB",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12421910283",
-   "lat": 1.3692336,
-   "lon": 103.7734627,
-   "name": "Public drinking water point",
+   "id": "sheet/row-289",
+   "lat": 1.374726,
+   "lon": 103.873766,
+   "name": "Hwi Yoh Community Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "555857",
+    "level": "1",
+    "description": "Next to vending machines (down corridor to the right of Anytime Fitness)",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7043055127",
-   "lat": 1.3704768,
-   "lon": 103.8278376,
-   "name": "Public drinking water point",
+   "id": "sheet/row-158",
+   "lat": 1.3747901,
+   "lon": 103.8455807,
+   "name": "Ang Mo Kio Public Library",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "569842",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13016465918",
-   "lat": 1.3708337,
-   "lon": 103.8930915,
-   "name": "Public drinking water point",
+   "id": "sheet/row-170",
+   "lat": 1.3763534,
+   "lon": 103.7706518,
+   "name": "Bukit Panjang Community Club",
    "tags": {
-    "drinking_water": "water",
-    "amenity": "drinking_water"
+    "postal_code": "678295",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11190044170",
-   "lat": 1.3709039,
-   "lon": 103.9639008,
-   "name": "Public drinking water point",
+   "id": "sheet/row-248",
+   "lat": 1.3775266,
+   "lon": 103.7725312,
+   "name": "Bukit Panjang Hawker Centre & Market (2, Bukit Panjang Ring Road)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "679947",
+    "level": "1",
+    "description": "Next to tray return station",
+    "temperature": "Unsure",
+    "operator": "FairPrice Group Hawker Centre",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6988765686",
-   "lat": 1.3716083,
-   "lon": 103.7797363,
-   "name": "Public drinking water point",
+   "id": "sheet/row-306",
+   "lat": 1.3777071,
+   "lon": 103.8972588,
+   "name": "Punggol Park: Public Toilet",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9VHW+3V Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7017349014",
-   "lat": 1.3716381,
-   "lon": 103.7797784,
-   "name": "National Parks",
+   "id": "sheet/row-276",
+   "lat": 1.3783125,
+   "lon": 103.9428125,
+   "name": "Pasir Ris Elias Community Club",
    "tags": {
-    "operator": "National Parks",
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9WHV+84 Singapore",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/10035353129",
-   "lat": 1.3726104,
-   "lon": 103.8289859,
-   "name": "Public drinking water point",
+   "id": "sheet/row-124",
+   "lat": 1.38061,
+   "lon": 103.96001,
+   "name": "Pasir Ris Park: Near to Carpark A",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9XJ6+62R Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7077371877",
-   "lat": 1.3744386,
-   "lon": 103.811804,
-   "name": "Public drinking water point",
+   "id": "sheet/row-121",
+   "lat": 1.3811542,
+   "lon": 103.7519072,
+   "name": "Chua Chu Kang Community Club",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "688892",
+    "level": "1",
+    "description": "1 near basketball court, 1 near McDonalds",
+    "temperature": "Cold, Room Temperature",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6779791775",
-   "lat": 1.3793913,
-   "lon": 103.8731926,
-   "name": "Public drinking water point",
+   "id": "sheet/row-120",
+   "lat": 1.3815868,
+   "lon": 103.7646596,
+   "name": "Senja-Cashew Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "679910",
+    "level": "2",
+    "description": "Outside ActiveSG gym",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13049492683",
-   "lat": 1.3828189,
-   "lon": 103.7650749,
-   "name": "Public drinking water point",
+   "id": "sheet/row-219",
+   "lat": 1.3829375,
+   "lon": 103.9481875,
+   "name": "Pasir Ris Park: Toilet D",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9WMX+57 Singapore",
+    "level": "1",
+    "description": "Next to vending machine",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/1628817488",
-   "lat": 1.3833952,
-   "lon": 103.9454762,
-   "name": "Public drinking water point",
+   "id": "sheet/row-218",
+   "lat": 1.3830625,
+   "lon": 103.8450625,
+   "name": "Yio Chu Kang Bus Interchange",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9RMW+62 Singapore",
+    "level": "1",
+    "description": "Next to Information Counter",
+    "temperature": "Cold",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11966561182",
-   "lat": 1.3842513,
-   "lon": 103.9461197,
-   "name": "Public drinking water point",
+   "id": "sheet/row-59",
+   "lat": 1.3848611,
+   "lon": 103.7448384,
+   "name": "Keat Hong Community Club",
    "tags": {
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "689687",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/11610400082",
-   "lat": 1.3851294,
-   "lon": 103.9023795,
-   "name": "Public drinking water point",
+   "id": "sheet/row-61",
+   "lat": 1.3857762,
+   "lon": 103.7467034,
+   "name": "Choa Chu Kang Park",
    "tags": {
-    "description": "water fountain",
-    "amenity": "drinking_water"
+    "postal_code": "689718",
+    "level": "1",
+    "description": "Outside of toilet",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/6913008407",
-   "lat": 1.3852545,
-   "lon": 103.8206609,
-   "name": "Public drinking water point",
+   "id": "sheet/row-80",
+   "lat": 1.386156,
+   "lon": 103.772975,
+   "name": "Zhenghua Nature Park",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9QPF+F59 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10760659303",
-   "lat": 1.3858599,
-   "lon": 103.7467174,
-   "name": "Public drinking water point",
+   "id": "sheet/row-253",
+   "lat": 1.3863125,
+   "lon": 103.9430625,
+   "name": "Pasir Ris Park: Toilet E2",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9WPV+G6 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/11610385718",
-   "lat": 1.3859111,
-   "lon": 103.9070499,
-   "name": "Public drinking water point",
+   "id": "sheet/row-171",
+   "lat": 1.386889,
+   "lon": 103.7717196,
+   "name": "Zhenghua Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "677738",
+    "level": "1",
+    "description": "Newspaper corner",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/12053283539",
-   "lat": 1.387298,
-   "lon": 103.7612188,
-   "name": "Public drinking water point",
+   "id": "sheet/row-60",
+   "lat": 1.387218,
+   "lon": 103.761221,
+   "name": "Senja Hawker Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9QP6+RC Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "Senja Hawker Centre",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11185834307",
-   "lat": 1.3884108,
-   "lon": 103.7463064,
-   "name": "Public drinking water point",
+   "id": "sheet/row-266",
+   "lat": 1.38859,
+   "lon": 103.74759,
+   "name": "SAFRA Choa Chu Kang",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9PQX+C2P Singapore",
+    "level": "2",
+    "description": "Next to Fustal Court",
+    "temperature": "Cold",
+    "operator": "SAFRA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9876419578",
-   "lat": 1.3889954,
-   "lon": 103.7530394,
-   "name": "Public drinking water point",
+   "id": "sheet/row-64",
+   "lat": 1.3893,
+   "lon": 103.7529146,
+   "name": "Villa Verde Fitness Corner",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "688721",
+    "level": "1",
+    "description": "Outside of toilet",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5288339972",
-   "lat": 1.3914781,
-   "lon": 103.9906909,
-   "name": "Public drinking water point",
+   "id": "sheet/row-234",
+   "lat": 1.3898125,
+   "lon": 103.9879375,
+   "name": "Changi Village Hawker Centre (Blks 2/3, Changi Village Road)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9XQQ+W5 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "East Coast Town Council",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/6771061327",
-   "lat": 1.3927749,
-   "lon": 103.8938499,
-   "name": "Public drinking water point",
+   "id": "sheet/row-229",
+   "lat": 1.3905956,
+   "lon": 103.7480241,
+   "name": "Choa Chu Kang Stadium",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "689236",
+    "level": "1",
+    "description": "Next to toilets at the far end closest to Block 762 CCK North 5",
+    "temperature": "Cold",
+    "operator": "SportSG",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7884282342",
-   "lat": 1.3937021,
-   "lon": 103.9184221,
-   "name": "Public drinking water point",
+   "id": "sheet/row-161",
+   "lat": 1.391393,
+   "lon": 103.9861948,
+   "name": "Civil Service Club @ Changi",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "508503",
+    "level": "1",
+    "description": "Public toilets near swimming pool (public accessible area)",
+    "temperature": "Cold, Hot, Room Temperature",
+    "operator": "CSC Changi",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6758519365",
-   "lat": 1.3955014,
-   "lon": 103.8932602,
-   "name": "Public drinking water point",
+   "id": "sheet/row-235",
+   "lat": 1.391393,
+   "lon": 103.9861948,
+   "name": "Civil Service Club @ Changi",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "508503",
+    "level": "1",
+    "description": "Near swimming pool and washrooms",
+    "temperature": "Room Temperature",
+    "operator": "CSC Changi",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/7082575999",
-   "lat": 1.3971412,
-   "lon": 103.8030536,
-   "name": "Public drinking water point",
+   "id": "sheet/row-239",
+   "lat": 1.391393,
+   "lon": 103.9861948,
+   "name": "Civil Service Club @ Changi",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "508503",
+    "level": "1",
+    "description": "Washrooms near swimming pool",
+    "temperature": "Cold, Room Temperature",
+    "operator": "CSC Changi",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/6499063522",
-   "lat": 1.3983568,
-   "lon": 103.8839548,
-   "name": "Public drinking water point",
+   "id": "sheet/row-310",
+   "lat": 1.3913968,
+   "lon": 103.876237,
+   "name": "Seletar Mall",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "797653",
+    "level": "B2",
+    "description": "Outside public toilets, it is a pantry room with water dispenser",
+    "temperature": "Cold, Hot",
+    "operator": "Seletar Mall",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9603458235",
-   "lat": 1.4011695,
-   "lon": 103.8175092,
-   "name": "Public drinking water point",
+   "id": "sheet/row-283",
+   "lat": 1.3917221,
+   "lon": 103.8770391,
+   "name": "Fernvale Hawker Centre",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "797650",
+    "level": "3",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NEA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10060541854",
-   "lat": 1.402906,
-   "lon": 103.8719271,
-   "name": "Public drinking water point",
+   "id": "sheet/row-134",
+   "lat": 1.3920942,
+   "lon": 103.89498,
+   "name": "Compass One",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "545078",
+    "level": "1",
+    "description": "In the pantry near toilet",
+    "temperature": "Cold, Hot",
+    "operator": "Compass One",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10055556298",
-   "lat": 1.4029735,
-   "lon": 103.8719068,
-   "name": "Public drinking water point",
+   "id": "sheet/row-194",
+   "lat": 1.3927057,
+   "lon": 103.8940639,
+   "name": "Sengkang Community Club",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes",
-    "amenity": "toilets"
+    "postal_code": "545025",
+    "level": "1",
+    "description": "Next to West Wing lift lobby",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/11293429406",
-   "lat": 1.4039828,
-   "lon": 103.7887202,
-   "name": "Public drinking water point",
+   "id": "sheet/row-58",
+   "lat": 1.3937088,
+   "lon": 103.7524266,
+   "name": "Pang Sua Park Connector",
    "tags": {
-    "access": "customers",
-    "amenity": "drinking_water"
+    "postal_code": "9QV2+CW Singapore",
+    "level": "1",
+    "description": "Next to stairs",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11243615160",
-   "lat": 1.4041684,
-   "lon": 103.9022317,
-   "name": "Public drinking water point",
+   "id": "sheet/row-85",
+   "lat": 1.3937175,
+   "lon": 103.9183716,
+   "name": "Promenade Riverside Walk Toilet",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "9WV9+F8Q Singapore",
+    "level": "1",
+    "description": "Outside public toilets (Red building)",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10878772933",
-   "lat": 1.4047923,
-   "lon": 103.7803124,
-   "name": "Public drinking water point",
+   "id": "sheet/row-149",
+   "lat": 1.3948056,
+   "lon": 103.7449713,
+   "name": "Yew Tee Community Club",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "689286",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/5977457085",
-   "lat": 1.4052775,
-   "lon": 103.794157,
-   "name": "Public drinking water point",
+   "id": "sheet/row-165",
+   "lat": 1.3955625,
+   "lon": 103.9228125,
+   "name": "Lorong Halus Wetland",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "9WWF+64 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/12666383991",
-   "lat": 1.4059535,
-   "lon": 103.7944876,
-   "name": "Public drinking water point",
+   "id": "sheet/row-30",
+   "lat": 1.3970829,
+   "lon": 103.8032223,
+   "name": "Upper Seletar Reservoir Park Car Park C",
    "tags": {
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9RW3+R6 Singapore",
+    "level": "1",
+    "description": "Redhouses",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10878501692",
-   "lat": 1.4064536,
-   "lon": 103.7824362,
-   "name": "Public drinking water point",
+   "id": "sheet/row-303",
+   "lat": 1.3982903,
+   "lon": 103.8834947,
+   "name": "Sengkang Riverside Park Shelter: Opposite Tenderbest Makcik Tuckshop",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "544834",
+    "level": "1",
+    "description": "Next to Public Toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/10878772934",
-   "lat": 1.4073648,
-   "lon": 103.7821829,
-   "name": "Public drinking water point",
+   "id": "sheet/row-56",
+   "lat": 1.398805,
+   "lon": 103.920049,
+   "name": "Along Punggol Waterway Sunrise PCN",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9WXC+G2 Singapore",
+    "level": "1",
+    "description": "Beside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10102519909",
-   "lat": 1.4083704,
-   "lon": 103.9040371,
-   "name": "Public drinking water point",
+   "id": "sheet/row-50",
+   "lat": 1.3988204,
+   "lon": 103.9200217,
+   "name": "Punggol East Bridge: Waterway Sunrise PCN",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9WXC+F2 Singapore",
+    "level": "1",
+    "description": "Inside the toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10778560975",
-   "lat": 1.4085038,
-   "lon": 103.7807233,
-   "name": "Public drinking water point",
+   "id": "sheet/row-54",
+   "lat": 1.399347,
+   "lon": 103.8879549,
+   "name": "Riverside Park",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "544651",
+    "level": "1",
+    "description": "Infront of public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12630449669",
-   "lat": 1.408545,
-   "lon": 103.782203,
-   "name": "Public drinking water point",
+   "id": "sheet/row-118",
+   "lat": 1.39937,
+   "lon": 103.88792,
+   "name": "Sengkang Riverside Park",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "9VXQ+P5V Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/10108638784",
-   "lat": 1.4087349,
-   "lon": 103.9043083,
-   "name": "Public drinking water point",
+   "id": "sheet/row-130",
+   "lat": 1.401178,
+   "lon": 103.8176194,
+   "name": "Springleaf Nature Park",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "787129",
+    "level": "Ground",
+    "description": "Outside ladies toilets (Near to carpark)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12630449671",
-   "lat": 1.4091877,
-   "lon": 103.780728,
-   "name": "Public drinking water point",
+   "id": "sheet/row-35",
+   "lat": 1.4028848,
+   "lon": 103.8718865,
+   "name": "Jalan Kayu Node",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "CV3C+5Q2 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11259374338",
-   "lat": 1.409589,
-   "lon": 103.8981413,
-   "name": "Public drinking water point",
+   "id": "sheet/row-231",
+   "lat": 1.40416,
+   "lon": 103.90218,
+   "name": "Punggol Temporary Bus Interchange",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "CW32+MV7 Singapore",
+    "level": "1",
+    "description": "Wheelchair ramp next to OCBC ATM",
+    "temperature": "Cold",
+    "operator": "Go-Ahead Singapore",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12630449670",
-   "lat": 1.4098293,
-   "lon": 103.7803213,
-   "name": "Public drinking water point",
+   "id": "sheet/row-116",
+   "lat": 1.4083125,
+   "lon": 103.9050625,
+   "name": "One Punggol Hawker Centre",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "CW54+82 Singapore",
+    "level": "2",
+    "description": "Outside public toilets",
+    "temperature": "Unsure",
+    "operator": "Timbre+ Hawkers Pte Ltd",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/10033952737",
-   "lat": 1.4104751,
-   "lon": 103.8329825,
-   "name": "Public drinking water point",
+   "id": "sheet/row-83",
+   "lat": 1.408349,
+   "lon": 103.780777,
+   "name": "Bird Paradise: Entrance (Non-Ticketed)",
    "tags": {
-    "access": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "CQ5J+88J Singapore",
+    "level": "2",
+    "description": "Outside public toilets, next to escalator. Infront of Ephermeral Statue",
+    "temperature": "Room Temperature",
+    "operator": "Mandai Wildlife Reserve",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/4397143390",
-   "lat": 1.4112951,
-   "lon": 103.903948,
-   "name": "Public drinking water point",
+   "id": "sheet/row-114",
+   "lat": 1.408382,
+   "lon": 103.904039,
+   "name": "61 Punggol Field Playground",
    "tags": {
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "CW53+9J3 Singapore",
+    "level": "1",
+    "description": "Playground (in between One Punggol and Waterway Point)",
+    "temperature": "Unsure",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13616979948",
-   "lat": 1.4145299,
-   "lon": 103.8715771,
-   "name": "Public drinking water point",
+   "id": "sheet/row-55",
+   "lat": 1.4095793,
+   "lon": 103.8981102,
+   "name": "Along Punggol Park PCN",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "CV5X+R6 Singapore",
+    "level": "1",
+    "description": "Beside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13033870834",
-   "lat": 1.4145312,
-   "lon": 103.8997311,
-   "name": "Public drinking water point",
+   "id": "sheet/row-110",
+   "lat": 1.4113686,
+   "lon": 103.9039805,
+   "name": "Punggol Waterway Park",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "CW63+GH Singapore",
+    "level": "1",
+    "description": "Outside public toilets (In front of the Adventure Bridge)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7197718011",
-   "lat": 1.4196995,
-   "lon": 103.7204419,
-   "name": "Public drinking water point",
+   "id": "sheet/row-255",
+   "lat": 1.4149375,
+   "lon": 103.8709375,
+   "name": "Seletar Airport",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "CV7C+X9 Singapore",
+    "level": "1",
+    "description": "In between Mr Teh Tarik Express and Nursing Room near toilets",
+    "temperature": "Cold",
+    "operator": "Changi Airport Group",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/4197390016",
-   "lat": 1.4241451,
-   "lon": 103.6171425,
-   "name": "Public drinking water point",
+   "id": "sheet/row-259",
+   "lat": 1.4167863,
+   "lon": 103.8346416,
+   "name": "Khatib Indoor basketball court",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "760846",
+    "level": "1",
+    "description": "Infront of McDonalds",
+    "temperature": "Cold",
+    "operator": "Nee Soon Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13003719194",
-   "lat": 1.4250785,
-   "lon": 103.7621241,
-   "name": "Kunyit Kedai",
+   "id": "sheet/row-13",
+   "lat": 1.4209856,
+   "lon": 103.9109749,
+   "name": "Punggol Point Park",
    "tags": {
-    "name": "Kunyit Kedai",
-    "drinking_water": "yes",
-    "amenity": "fast_food"
+    "postal_code": "828694",
+    "level": "1",
+    "description": "In front of the toilets, facing the tortoise pond in Punggol Point Park",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/11992132306",
-   "lat": 1.4252337,
-   "lon": 103.7924435,
-   "name": "Public drinking water point",
+   "id": "sheet/row-146",
+   "lat": 1.42166,
+   "lon": 103.86345,
+   "name": "Yishun Dam: Rowers Bay Toilet 2",
    "tags": {
-    "access": "yes",
-    "drinking_water": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "CVC7+MC Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/13026717980",
-   "lat": 1.4293819,
-   "lon": 103.7812074,
-   "name": "Public drinking water point",
+   "id": "sheet/row-308",
+   "lat": 1.425278,
+   "lon": 103.790278,
+   "name": "Along Woodlands Park Connector, just to the east of the south-east corner of Singapore Sports School",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "CQGR+446 Singapore",
+    "level": "1",
+    "description": "Water dispenser is located in a public rest area / shelter / pavilion",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Google Street Images",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/12053289884",
-   "lat": 1.4402749,
-   "lon": 103.7356314,
-   "name": "Public drinking water point",
+   "id": "sheet/row-34",
+   "lat": 1.42737,
+   "lon": 103.83634,
+   "name": "Northpoint City",
    "tags": {
-    "access": "yes",
-    "fee": "no",
-    "amenity": "drinking_water"
+    "postal_code": "769098",
+    "level": "1",
+    "description": "Yishun Bus Interchange",
+    "temperature": "Unsure",
+    "operator": "SBS Transit",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9890930003",
-   "lat": 1.4403542,
-   "lon": 103.7352403,
-   "name": "Public drinking water point",
+   "id": "sheet/row-244",
+   "lat": 1.4287546,
+   "lon": 103.8363245,
+   "name": "Nee Soon Central Community Club",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "768019",
+    "level": "2",
+    "description": "Near toilets, along open-air corridor",
+    "temperature": "Cold",
+    "operator": "PA",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/13003600410",
-   "lat": 1.4434058,
-   "lon": 103.8301749,
-   "name": "Ananas",
+   "id": "sheet/row-180",
+   "lat": 1.4343125,
+   "lon": 103.8228125,
+   "name": "Sembawang Hot Spring Park",
    "tags": {
-    "name": "Ananas",
-    "description": "3.2, option 1",
-    "drinking_water": "yes",
-    "amenity": "fast_food"
+    "postal_code": "CRMF+P4 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "coord_source": "plus code decoded"
    }
   },
   {
-   "id": "node/9890950230",
-   "lat": 1.4460534,
-   "lon": 103.7287601,
-   "name": "Public drinking water point",
+   "id": "sheet/row-71",
+   "lat": 1.435057,
+   "lon": 103.7870043,
+   "name": "Woodlands Regional Library",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "730900",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Cold",
+    "operator": "NLB",
+    "source": "Google Forms",
+    "verified": "Verified: Ming Kang",
+    "coord_source": "postal code (OneMap building data)"
    }
   },
   {
-   "id": "node/9603054924",
-   "lat": 1.4509963,
-   "lon": 103.78018,
-   "name": "Public drinking water point",
+   "id": "sheet/row-147",
+   "lat": 1.43584,
+   "lon": 103.83746,
+   "name": "Nee Soon East Senior Hub",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "CRPP+8X Singapore",
+    "level": "1",
+    "description": "Next to Podium",
+    "temperature": "Unsure",
+    "operator": "Town Council",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/7684564989",
-   "lat": 1.4525153,
-   "lon": 103.7788239,
-   "name": "Public drinking water point",
+   "id": "sheet/row-39",
+   "lat": 1.4377988,
+   "lon": 103.7870661,
+   "name": "Woodlands Integrated Transport Hub",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "738343",
+    "level": "1",
+    "description": "Around alighting area",
+    "temperature": "Unsure",
+    "operator": "SMRT",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/11051427587",
-   "lat": 1.4589787,
-   "lon": 103.8438743,
-   "name": "Public drinking water point",
+   "id": "sheet/row-17",
+   "lat": 1.4379973,
+   "lon": 103.8343344,
+   "name": "Darul Makmur Mosque",
    "tags": {
-    "fee": "no",
-    "wheelchair": "yes",
-    "amenity": "drinking_water"
+    "postal_code": "769099",
+    "level": "1",
+    "description": "Outside north entrance facing Yishun Neighbourhood park",
+    "temperature": "Unsure",
+    "operator": "Darul Makmur Mosque",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9024162719",
-   "lat": 1.4613828,
-   "lon": 103.8366189,
-   "name": "Public drinking water point",
+   "id": "sheet/row-126",
+   "lat": 1.44246,
+   "lon": 103.7846,
+   "name": "Admiralty Park",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "CQRM+XRQ Singapore",
+    "level": "Ground",
+    "description": "Outside public toilets (Nearest to Republic Polytechnic)",
+    "temperature": "Cold",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/9196878000",
-   "lat": 1.4630048,
-   "lon": 103.8373829,
-   "name": "Public drinking water point",
+   "id": "sheet/row-280",
+   "lat": 1.44605,
+   "lon": 103.72875,
+   "name": "Sungei Buloh Wetland Reserve (Neo Tiew Crescent entrance)",
    "tags": {
-    "amenity": "drinking_water"
+    "postal_code": "718925",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   },
   {
-   "id": "node/5573609621",
-   "lat": 1.4663712,
-   "lon": 103.752742,
-   "name": "water dispenser",
+   "id": "sheet/row-299",
+   "lat": 1.4473456,
+   "lon": 103.8243637,
+   "name": "Bukit Canberra Lift Lobby G",
    "tags": {
-    "name": "water dispenser",
-    "amenity": "drinking_water"
+    "postal_code": "756973",
+    "level": "1",
+    "description": "Near Lift Lobby G",
+    "temperature": "Cold, Hot",
+    "operator": "ActiveSG",
+    "source": "Google Forms",
+    "coord_source": "name geocode (OpenStreetMap Nominatim)"
    }
   },
   {
-   "id": "node/5573591722",
-   "lat": 1.4718769,
-   "lon": 103.736603,
-   "name": "water dispenser",
+   "id": "sheet/row-22",
+   "lat": 1.4509438,
+   "lon": 103.8208805,
+   "name": "Bukit Canberra Hawker Centre",
    "tags": {
-    "name": "water dispenser",
-    "amenity": "drinking_water"
+    "postal_code": "752350",
+    "level": "1, 2",
+    "description": "Around the hawker centre",
+    "temperature": "Cold",
+    "operator": "Canopy Hawkers Group Pte Ltd",
+    "source": "Google Forms",
+    "coord_source": "sheet coordinates (combined column)"
    }
   },
   {
-   "id": "node/10829096561",
-   "lat": 1.4733227,
-   "lon": 103.6701882,
-   "name": "Water vending machine",
+   "id": "sheet/row-193",
+   "lat": 1.45105,
+   "lon": 103.78024,
+   "name": "Admiralty Park: Carpark North End",
    "tags": {
-    "name": "Water vending machine",
-    "amenity": "drinking_water"
+    "postal_code": "FQ2J+C39 Singapore",
+    "level": "1",
+    "description": "Outside public toilets",
+    "temperature": "Room Temperature",
+    "operator": "NParks",
+    "source": "Google Forms",
+    "verified": "Verified: Photo",
+    "coord_source": "sheet coordinates"
    }
   }
  ]

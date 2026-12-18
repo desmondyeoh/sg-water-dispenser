@@ -99,8 +99,9 @@ if (typeof document !== "undefined") {
     markers.clearLayers();
     points.forEach((point) => {
       const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
+      const detail = [point.tags.description, point.tags.temperature, point.tags.operator].filter(Boolean).join(" · ");
       L.marker([point.lat, point.lon]).addTo(markers)
-        .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
+        .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away${detail ? `<br>${escapeHtml(detail)}` : ""}<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
     });
   }
 
@@ -111,15 +112,15 @@ if (typeof document !== "undefined") {
       return;
     }
     resultsEl.innerHTML = points.map((point) => {
-      const useful = ["access", "fee", "opening_hours", "wheelchair", "description", "addr:street"]
+      const useful = ["description", "level", "temperature", "operator", "access", "fee", "opening_hours", "wheelchair", "verified"]
         .filter((key) => point.tags[key])
-        .map((key) => `${key.replace("addr:", "")}: ${point.tags[key]}`).join(" · ");
+        .map((key) => `${key}: ${point.tags[key]}`).join(" · ");
       const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
       const osm = `https://www.openstreetmap.org/${point.id}`;
       return `<li><h3>${escapeHtml(point.name)}</h3>
         <span class="distance">${formatDistance(point.distance)}</span> straight-line
         ${useful ? `<p class="tags">${escapeHtml(useful)}</p>` : ""}
-        <p><a target="_blank" rel="noopener" href="${directions}">Walking directions</a> · <a target="_blank" rel="noopener" href="${osm}">OpenStreetMap record</a></p></li>`;
+        <p><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>${/^(node|way)\//.test(point.id) ? ` · <a target="_blank" rel="noopener" href="${osm}">OpenStreetMap record</a>` : ""}</p></li>`;
     }).join("");
     if (note) setStatus(note);
   }
