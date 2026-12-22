@@ -80,13 +80,14 @@ if (typeof document !== "undefined") {
 
   if (window.L) {
     map = L.map("map").setView([SINGAPORE.lat, SINGAPORE.lon], 12);
-    // CARTO Voyager basemap: clean, Google-Maps-like styling. The official
-    // Google Maps JavaScript API needs a personal API key with billing, so
-    // it cannot be dropped in without Desmond's Google Cloud account.
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      maxZoom: 20,
-      subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    // Esri World Street Map basemap: clean, Google-Maps-like street styling,
+    // no API key needed. CARTO Voyager was tried on 22 Dec 2026 and its tiles
+    // render an "API KEY REQUIRED" watermark, so it was replaced. The official
+    // Google Maps JavaScript API also needs a personal API key with billing,
+    // so it cannot be dropped in without Desmond's Google Cloud account.
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
     }).addTo(map);
     markers = L.layerGroup().addTo(map);
   } else {
