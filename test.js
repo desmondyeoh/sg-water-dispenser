@@ -1,7 +1,11 @@
 "use strict";
 const assert = require("node:assert");
 const fs = require("node:fs");
-const { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise } = require("./app.js");
+const { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges } = require("./app.js");
+assert.deepStrictEqual(tempBadges("Cold, Hot"), ["❄️ Cold", "🔥 Hot"]);
+assert.deepStrictEqual(tempBadges("Room Temperature"), ["🌡️ Room temp"]);
+assert.deepStrictEqual(tempBadges("Unsure"), ["❓ Temp unsure"]);
+assert.deepStrictEqual(tempBadges(""), []);
 
 // City Hall to Bugis is roughly 1 km.
 const d = distanceMetres({ lat: 1.2903, lon: 103.8520 }, { lat: 1.3005, lon: 103.8559 });

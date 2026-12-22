@@ -13,42 +13,48 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>💧 SG Water Dispenser</h1>
-  <p>Nearest public drinking water in Singapore</p>
-</header>
+<div id="map" aria-label="Map of public drinking water points"></div>
+<p id="map-fallback" hidden>⚠️ Map could not load.</p>
 
-<main>
-  <section class="controls" aria-label="Search controls">
-    <button id="locate" type="button">Use my precise location</button>
-    <label>Radius
-      <select id="radius">
-        <option value="1000">1 km</option>
-        <option value="2000" selected>2 km</option>
-        <option value="5000">5 km</option>
-      </select>
-    </label>
-    <button id="search-centre" type="button" class="secondary">Search map centre</button>
-    <p id="status" role="status">Loading the full Singapore dispenser list… All points are pinned on the map below. Tap “Use my precise location” to re-sort nearest to you. Your coordinates are not stored by this app.</p>
-    <div class="areas" aria-label="Manual areas">
-      <span>No location?</span>
-      <button data-area="1.2903,103.8520" type="button">City Hall</button>
-      <button data-area="1.3521,103.8198" type="button">Central SG</button>
-      <button data-area="1.4382,103.7891" type="button">Woodlands</button>
-      <button data-area="1.3329,103.7436" type="button">Jurong East</button>
-      <button data-area="1.3526,103.9447" type="button">Tampines</button>
-    </div>
-  </section>
+<div class="topbar">
+  <span class="title">💧 SG Water Dispenser</span>
+  <span id="count" aria-live="polite"></span>
+</div>
 
-  <div id="map" aria-label="Map of public drinking water points"></div>
-  <p id="map-fallback" hidden>Map library could not load. The nearest list below still works.</p>
+<div class="controls" aria-label="Search controls">
+  <button id="locate" type="button">📍 Near me</button>
+  <label class="pill">🎯
+    <select id="radius" aria-label="Radius">
+      <option value="1000">1 km</option>
+      <option value="2000" selected>2 km</option>
+      <option value="5000">5 km</option>
+      <option value="999999">All</option>
+    </select>
+  </label>
+  <button id="search-centre" type="button" class="secondary">🔍 Centre</button>
+  <button id="list-toggle" type="button" class="secondary">📋 List</button>
+</div>
 
-  <section>
-    <h2 id="results-heading">Nearest points</h2>
-    <p class="source">Source: the “Watercooler Datapoint” Google Sheet (311 points, read 18 Dec 2026), snapshot in <code>dispensers.json</code>. Coordinates come from the sheet where present; the rest were decoded from its plus codes or geocoded from its postal codes using OneMap building data, and are marked per point. A point may be removed, closed or access-restricted.</p>
-    <ol id="results"></ol>
-  </section>
-</main>
+<div class="areas" aria-label="Manual areas">
+  <button data-area="1.2903,103.8520" type="button">City Hall</button>
+  <button data-area="1.3521,103.8198" type="button">Central SG</button>
+  <button data-area="1.4382,103.7891" type="button">Woodlands</button>
+  <button data-area="1.3329,103.7436" type="button">Jurong East</button>
+  <button data-area="1.3526,103.9447" type="button">Tampines</button>
+</div>
+
+<p id="status" role="status">⏳ Loading…</p>
+
+<section id="card" hidden aria-label="Dispenser details"></section>
+
+<section id="list-panel" hidden aria-label="Nearest points">
+  <div class="panel-head">
+    <h2>📋 Nearest</h2>
+    <button id="list-close" type="button" aria-label="Close list">✕</button>
+  </div>
+  <ol id="results"></ol>
+  <p class="source">📄 “Watercooler Datapoint” sheet · 311 points · some pins mark the building, not the exact dispenser.</p>
+</section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>

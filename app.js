@@ -54,8 +54,20 @@ function normalise(elements, origin) {
   }).sort((a, b) => a.distance - b.distance);
 }
 
+function tempBadges(temperature) {
+  if (!temperature) return [];
+  return String(temperature).split(",").map((part) => {
+    const t = part.trim().toLowerCase();
+    if (t === "cold") return "❄️ Cold";
+    if (t === "hot") return "🔥 Hot";
+    if (t.startsWith("room")) return "🌡️ Room temp";
+    if (t === "unsure") return "❓ Temp unsure";
+    return `🌡️ ${part.trim()}`;
+  }).filter(Boolean);
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise };
+  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges };
 }
 
 if (typeof document !== "undefined") {
@@ -79,7 +91,8 @@ if (typeof document !== "undefined") {
   }) : null;
 
   if (window.L) {
-    map = L.map("map").setView([SINGAPORE.lat, SINGAPORE.lon], 12);
+    map = L.map("map", { zoomControl: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
     // Esri World Street Map basemap: clean, Google-Maps-like street styling,
     // no API key needed. CARTO Voyager was tried on 22 Dec 2026 and its tiles
     // render an "API KEY REQUIRED" watermark, so it was replaced. The official
@@ -87,7 +100,7 @@ if (typeof document !== "undefined") {
     // so it cannot be dropped in without Desmond's Google Cloud account.
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, 2012'
     }).addTo(map);
     markers = L.layerGroup().addTo(map);
   } else {
@@ -109,34 +122,61 @@ if (typeof document !== "undefined") {
   }
 
   let allPoints = [];
+  const cardEl = document.querySelector("#card");
+  const countEl = document.querySelector("#count");
+
+  function directionsUrl(point) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
+  }
+
+  function showCard(point) {
+    const tags = point.tags || {};
+    const rows = [];
+    if (tags.description) rows.push(`<p>📍 ${escapeHtml(tags.description)}</p>`);
+    const badges = tempBadges(tags.temperature);
+    if (badges.length) rows.push(`<p>${badges.join(" · ")}</p>`);
+    if (tags.level) rows.push(`<p>🏢 Level ${escapeHtml(tags.level)}</p>`);
+    if (tags.operator) rows.push(`<p>🛠️ ${escapeHtml(tags.operator)}</p>`);
+    if (tags.verified) rows.push(`<p>✅ ${escapeHtml(tags.verified.replace(/^Verified:\s*/i, ""))}</p>`);
+    cardEl.innerHTML = `
+      <button id="card-close" type="button" aria-label="Close">✕</button>
+      <h3>💧 ${escapeHtml(point.name)}</h3>
+      <p class="card-distance">🚶 ${formatDistance(point.distance)} away</p>
+      ${rows.join("")}
+      <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">🧭 Walking directions</a>`;
+    cardEl.hidden = false;
+    document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; });
+  }
 
   function drawPins(points) {
     if (!markers) return;
     markers.clearLayers();
     points.forEach((point) => {
-      const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
-      const detail = [point.tags.description, point.tags.temperature, point.tags.operator].filter(Boolean).join(" · ");
       L.marker([point.lat, point.lon], { icon: pinIcon }).addTo(markers)
-        .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away${detail ? `<br>${escapeHtml(detail)}` : ""}<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
+        .on("click", () => showCard(point));
     });
   }
 
   function render(points, note = "") {
     drawPins(allPoints.length ? allPoints : points);
+    if (countEl && allPoints.length) countEl.textContent = `💧 ${allPoints.length} points`;
     if (!points.length) {
-      resultsEl.innerHTML = `<li>No mapped drinking-water points found in this radius. Try 5 km. OpenStreetMap coverage is incomplete, so this does not mean none exists.</li>`;
+      resultsEl.innerHTML = `<li>🚫 None in this radius. Try 🎯 All.</li>`;
       return;
     }
     resultsEl.innerHTML = points.map((point) => {
-      const useful = ["description", "level", "temperature", "operator", "access", "fee", "opening_hours", "wheelchair", "verified"]
-        .filter((key) => point.tags[key])
-        .map((key) => `${key}: ${point.tags[key]}`).join(" · ");
-      const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
-      const osm = `https://www.openstreetmap.org/${point.id}`;
-      return `<li><h3>${escapeHtml(point.name)}</h3>
-        <span class="distance">${formatDistance(point.distance)}</span> straight-line
-        ${useful ? `<p class="tags">${escapeHtml(useful)}</p>` : ""}
-        <p><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>${/^(node|way)\//.test(point.id) ? ` · <a target="_blank" rel="noopener" href="${osm}">OpenStreetMap record</a>` : ""}</p></li>`;
+      const tags = point.tags || {};
+      const chips = [
+        ...tempBadges(tags.temperature),
+        tags.level ? `🏢 L${tags.level}` : "",
+        tags.operator ? `🛠️ ${tags.operator}` : "",
+        tags.verified ? "✅" : ""
+      ].filter(Boolean).join(" · ");
+      return `<li><h3>💧 ${escapeHtml(point.name)}</h3>
+        <span class="distance">🚶 ${formatDistance(point.distance)}</span>
+        ${tags.description ? `<p class="tags">📍 ${escapeHtml(tags.description)}</p>` : ""}
+        ${chips ? `<p class="tags">${escapeHtml(chips)}</p>` : ""}
+        <p><a target="_blank" rel="noopener" href="${directionsUrl(point)}">🧭 Directions</a></p></li>`;
     }).join("");
     if (note) setStatus(note);
   }
@@ -155,11 +195,11 @@ if (typeof document !== "undefined") {
     // Keep every pin on the map, with distances from this origin.
     allPoints = sorted;
     const within = sorted.filter((point) => point.distance <= radius);
-    render(within, `${within.length} point(s) within ${radius / 1000} km of ${label}, nearest first. All ${sorted.length} Singapore points stay pinned on the map. Coverage is incomplete and unverified.`);
+    render(within, radius > 100000 ? `💧 ${sorted.length} points · nearest to ${label} first` : `💧 ${within.length} within ${radius / 1000} km of ${label} · nearest first`);
   }
 
   async function loadDataset() {
-    setStatus("Loading the full Singapore dispenser list…");
+    setStatus("⏳ Loading…");
     try {
       const response = await fetch("dispensers.json");
       if (!response.ok) throw new Error(`dispensers.json returned HTTP ${response.status}`);
@@ -167,28 +207,28 @@ if (typeof document !== "undefined") {
       allPoints = (data.points || [])
         .map((point) => ({ ...point, distance: distanceMetres(currentOrigin, point) }))
         .sort((a, b) => a.distance - b.distance);
-      render(allPoints, `${allPoints.length} public drinking-water points across Singapore (OpenStreetMap, retrieved ${data.retrieved || "earlier"}). All are pinned on the map, nearest to central Singapore first. Tap “Use my precise location” to re-sort from you.`);
+      render(allPoints, `💧 ${allPoints.length} points · 📄 Watercooler Datapoint sheet · tap a pin or 📍 Near me`);
     } catch (error) {
       resultsEl.innerHTML = `<li class="error"><strong>List failed to load.</strong> ${escapeHtml(error.message)}. Check your connection and reload. No locations have been invented.</li>`;
-      setStatus("Could not load the dispenser list. Please reload.");
+      setStatus("⚠️ List failed to load. Reload.");
     }
   }
 
   locateBtn.addEventListener("click", () => {
     if (!navigator.geolocation) {
-      setStatus("This browser has no geolocation. Pick a manual area or search the map centre.");
+      setStatus("⚠️ No geolocation. Pick an area chip.");
       return;
     }
-    setStatus("Asking for precise location…");
+    setStatus("📍 Locating…");
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const origin = { lat: coords.latitude, lon: coords.longitude };
         showOrigin(origin, coords.accuracy);
-        setStatus(`Location found, accuracy about ${Math.round(coords.accuracy)} m.`);
+        setStatus(`📍 You · ±${Math.round(coords.accuracy)} m`);
         search(origin, `you (accuracy about ${Math.round(coords.accuracy)} m)`);
       },
       (error) => {
-        setStatus(`Location unavailable: ${error.message}. Pick a manual area below, move the map, or search the map centre.`);
+        setStatus(`⚠️ Location unavailable. Pick an area chip.`);
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
@@ -208,6 +248,10 @@ if (typeof document !== "undefined") {
       search({ lat, lon }, button.textContent);
     });
   });
+
+  const listPanel = document.querySelector("#list-panel");
+  document.querySelector("#list-toggle").addEventListener("click", () => { listPanel.hidden = !listPanel.hidden; });
+  document.querySelector("#list-close").addEventListener("click", () => { listPanel.hidden = true; });
 
   loadDataset();
 
