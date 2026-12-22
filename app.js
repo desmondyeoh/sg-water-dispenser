@@ -67,11 +67,26 @@ if (typeof document !== "undefined") {
   let originMarker = null;
   let currentOrigin = { ...SINGAPORE };
 
+  // Custom droplet pin built from inline SVG. The old code used Leaflet's
+  // default marker PNGs, which fail to render when their image files do not
+  // load, leaving an apparently empty map. A divIcon has no image dependency.
+  const pinIcon = window.L ? L.divIcon({
+    className: "water-pin",
+    html: '<svg viewBox="0 0 24 32" width="26" height="34" aria-hidden="true"><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="#0b6e99" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#dff3fb"/></svg>',
+    iconSize: [26, 34],
+    iconAnchor: [13, 34],
+    popupAnchor: [0, -32]
+  }) : null;
+
   if (window.L) {
     map = L.map("map").setView([SINGAPORE.lat, SINGAPORE.lon], 12);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    // CARTO Voyager basemap: clean, Google-Maps-like styling. The official
+    // Google Maps JavaScript API needs a personal API key with billing, so
+    // it cannot be dropped in without Desmond's Google Cloud account.
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 20,
+      subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
     markers = L.layerGroup().addTo(map);
   } else {
@@ -100,7 +115,7 @@ if (typeof document !== "undefined") {
     points.forEach((point) => {
       const directions = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
       const detail = [point.tags.description, point.tags.temperature, point.tags.operator].filter(Boolean).join(" · ");
-      L.marker([point.lat, point.lon]).addTo(markers)
+      L.marker([point.lat, point.lon], { icon: pinIcon }).addTo(markers)
         .bindPopup(`<strong>${escapeHtml(point.name)}</strong><br>${formatDistance(point.distance)} away${detail ? `<br>${escapeHtml(detail)}` : ""}<br><a target="_blank" rel="noopener" href="${directions}">Walking directions</a>`);
     });
   }
