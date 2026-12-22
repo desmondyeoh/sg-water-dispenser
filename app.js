@@ -136,7 +136,7 @@ if (typeof document !== "undefined") {
     const badges = tempBadges(tags.temperature);
     if (badges.length) rows.push(`<p>${badges.join(" · ")}</p>`);
     if (tags.level) rows.push(`<p>🏢 Level ${escapeHtml(tags.level)}</p>`);
-    if (tags.operator) rows.push(`<p>🛠️ ${escapeHtml(tags.operator)}</p>`);
+    if (tags.operator) rows.push(`<p>🏛️ ${escapeHtml(tags.operator)}</p>`);
     if (tags.verified) rows.push(`<p>✅ ${escapeHtml(tags.verified.replace(/^Verified:\s*/i, ""))}</p>`);
     cardEl.innerHTML = `
       <button id="card-close" type="button" aria-label="Close">✕</button>
@@ -169,7 +169,7 @@ if (typeof document !== "undefined") {
       const chips = [
         ...tempBadges(tags.temperature),
         tags.level ? `🏢 L${tags.level}` : "",
-        tags.operator ? `🛠️ ${tags.operator}` : "",
+        tags.operator ? `🏛️ ${tags.operator}` : "",
         tags.verified ? "✅" : ""
       ].filter(Boolean).join(" · ");
       return `<li><h3>💧 ${escapeHtml(point.name)}</h3>
@@ -207,7 +207,7 @@ if (typeof document !== "undefined") {
       allPoints = (data.points || [])
         .map((point) => ({ ...point, distance: distanceMetres(currentOrigin, point) }))
         .sort((a, b) => a.distance - b.distance);
-      render(allPoints, `💧 ${allPoints.length} points · 📄 Watercooler Datapoint sheet · tap a pin or 📍 Near me`);
+      render(allPoints, `💧 ${allPoints.length} points · 📄 Watercooler Datapoint sheet · tap 📍 bottom-right for your location`);
     } catch (error) {
       resultsEl.innerHTML = `<li class="error"><strong>List failed to load.</strong> ${escapeHtml(error.message)}. Check your connection and reload. No locations have been invented.</li>`;
       setStatus("⚠️ List failed to load. Reload.");
