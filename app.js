@@ -66,8 +66,15 @@ function tempBadges(temperature) {
   }).filter(Boolean);
 }
 
+function badgeKind(label) {
+  if (label.includes("Cold")) return "badge-cold";
+  if (label.includes("Hot")) return "badge-hot";
+  if (label.includes("Room")) return "badge-room";
+  return "badge-unsure";
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges };
+  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges, badgeKind };
 }
 
 if (typeof document !== "undefined") {
@@ -84,7 +91,7 @@ if (typeof document !== "undefined") {
   // load, leaving an apparently empty map. A divIcon has no image dependency.
   const pinIcon = window.L ? L.divIcon({
     className: "water-pin",
-    html: '<svg viewBox="0 0 24 32" width="26" height="34" aria-hidden="true"><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="#0b6e99" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#dff3fb"/></svg>',
+    html: '<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true"><defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4ee"/><stop offset="1" stop-color="#0096e6"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad)" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>',
     iconSize: [26, 34],
     iconAnchor: [13, 34],
     popupAnchor: [0, -32]
@@ -98,10 +105,19 @@ if (typeof document !== "undefined") {
     // render an "API KEY REQUIRED" watermark, so it was replaced. The official
     // Google Maps JavaScript API also needs a personal API key with billing,
     // so it cannot be dropped in without Desmond's Google Cloud account.
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, 2012'
-    }).addTo(map);
+    const darkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (darkMode) {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 16,
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+      }).addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+    } else {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, 2012'
+      }).addTo(map);
+    }
     markers = L.layerGroup().addTo(map);
   } else {
     document.querySelector("#map-fallback").hidden = false;
@@ -115,8 +131,8 @@ if (typeof document !== "undefined") {
     if (!map) return;
     if (originMarker) originMarker.remove();
     originMarker = L.layerGroup([
-      L.circleMarker([origin.lat, origin.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#1677ff", fillOpacity: 1 }),
-      ...(accuracy ? [L.circle([origin.lat, origin.lon], { radius: accuracy, color: "#1677ff", weight: 1, fillOpacity: 0.12 })] : [])
+      L.circleMarker([origin.lat, origin.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
+      ...(accuracy ? [L.circle([origin.lat, origin.lon], { radius: accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
     ]).addTo(map);
     map.setView([origin.lat, origin.lon], 15);
   }
@@ -131,19 +147,21 @@ if (typeof document !== "undefined") {
 
   function showCard(point) {
     const tags = point.tags || {};
+    const badges = tempBadges(tags.temperature)
+      .map((label) => `<span class="badge ${badgeKind(label)}">${escapeHtml(label)}</span>`).join("");
     const rows = [];
     if (tags.description) rows.push(`<p>📍 ${escapeHtml(tags.description)}</p>`);
-    const badges = tempBadges(tags.temperature);
-    if (badges.length) rows.push(`<p>${badges.join(" · ")}</p>`);
     if (tags.level) rows.push(`<p>🏢 Level ${escapeHtml(tags.level)}</p>`);
     if (tags.operator) rows.push(`<p>🏛️ ${escapeHtml(tags.operator)}</p>`);
     if (tags.verified) rows.push(`<p>✅ ${escapeHtml(tags.verified.replace(/^Verified:\s*/i, ""))}</p>`);
     cardEl.innerHTML = `
+      <div class="sheet-handle" aria-hidden="true"></div>
       <button id="card-close" type="button" aria-label="Close">✕</button>
-      <h3>💧 ${escapeHtml(point.name)}</h3>
-      <p class="card-distance">🚶 ${formatDistance(point.distance)} away</p>
+      <h3>${escapeHtml(point.name)}</h3>
+      <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">🚶 away</span></div>
+      ${badges ? `<p class="badges">${badges}</p>` : ""}
       ${rows.join("")}
-      <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">🧭 Walking directions</a>`;
+      <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>`;
     cardEl.hidden = false;
     document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; });
   }
@@ -166,17 +184,19 @@ if (typeof document !== "undefined") {
     }
     resultsEl.innerHTML = points.map((point) => {
       const tags = point.tags || {};
-      const chips = [
-        ...tempBadges(tags.temperature),
+      const badges = tempBadges(tags.temperature)
+        .map((label) => `<span class="badge ${badgeKind(label)}">${escapeHtml(label)}</span>`).join("");
+      const meta = [
         tags.level ? `🏢 L${tags.level}` : "",
         tags.operator ? `🏛️ ${tags.operator}` : "",
         tags.verified ? "✅" : ""
       ].filter(Boolean).join(" · ");
-      return `<li><h3>💧 ${escapeHtml(point.name)}</h3>
-        <span class="distance">🚶 ${formatDistance(point.distance)}</span>
+      return `<li><h3>${escapeHtml(point.name)}</h3>
+        <span class="distance">${formatDistance(point.distance)}</span><span class="away"> 🚶 away</span>
         ${tags.description ? `<p class="tags">📍 ${escapeHtml(tags.description)}</p>` : ""}
-        ${chips ? `<p class="tags">${escapeHtml(chips)}</p>` : ""}
-        <p><a target="_blank" rel="noopener" href="${directionsUrl(point)}">🧭 Directions</a></p></li>`;
+        ${badges ? `<p class="badges">${badges}</p>` : ""}
+        ${meta ? `<p class="tags">${escapeHtml(meta)}</p>` : ""}
+        <p><a target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a></p></li>`;
     }).join("");
     if (note) setStatus(note);
   }

@@ -1,4 +1,4 @@
-const CACHE = "sg-water-dispenser-v7";
+const CACHE = "sg-water-dispenser-v8";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "dispensers.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg"];
 
 self.addEventListener("install", (event) => {
