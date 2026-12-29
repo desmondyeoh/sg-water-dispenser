@@ -171,17 +171,41 @@ if (typeof document !== "undefined") {
           // First in the array: label layout is first-come-first-served, and
           // at the end our labels lost every collision (e.g. The Woodleigh
           // Mall was crowded out by the Woodleigh neighbourhood label).
-          rules.unshift({
-            dataLayer: "pois",
-            symbolizer: new protomapsL.CenteredTextSymbolizer({
-              labelProps: ["name:en", "name"],
-              fill: darkMode ? "#e8eef2" : "#3d5a68",
-              stroke: darkMode ? "#16232b" : "#ffffff",
-              width: 2, lineHeight: 1.3, font: "600 12px sans-serif"
-            }),
-            minzoom: 15,
-            filter: (z, f) => !!(f.props && ["mall", "station", "hospital", "school"].includes(f.props.kind))
+          const poiText = (font) => new protomapsL.CenteredTextSymbolizer({
+            labelProps: ["name:en", "name"],
+            fill: darkMode ? "#e8eef2" : "#3d5a68",
+            stroke: darkMode ? "#16232b" : "#ffffff",
+            width: 2, lineHeight: 1.3, font
           });
+          rules.unshift(
+            {
+              dataLayer: "pois",
+              symbolizer: poiText("600 12px sans-serif"),
+              minzoom: 15,
+              filter: (z, f) => !!(f.props && ["mall", "station", "hospital", "school"].includes(f.props.kind))
+            },
+            {
+              // Estate and condo names (Alkaff Lakeview and friends) are
+              // residential POIs; numerous, so keep them to closer zooms.
+              dataLayer: "pois",
+              symbolizer: poiText("500 11px sans-serif"),
+              minzoom: 16,
+              filter: (z, f) => !!(f.props && f.props.kind === "residential")
+            },
+            {
+              // HDB block numbers live on building footprints as
+              // addr_housenumber; label them only at the deepest zooms.
+              dataLayer: "buildings",
+              symbolizer: new protomapsL.CenteredTextSymbolizer({
+                labelProps: ["addr_housenumber"],
+                fill: darkMode ? "#c8d6de" : "#5b7a88",
+                stroke: darkMode ? "#16232b" : "#ffffff",
+                width: 2, lineHeight: 1.2, font: "400 11px sans-serif"
+              }),
+              minzoom: 17,
+              filter: (z, f) => !!(f.props && f.props.addr_housenumber)
+            }
+          );
           if (pmLayer.clearLayout) pmLayer.clearLayout();
         }
       } catch (e) { /* stock labels still work without the POI rule */ }
