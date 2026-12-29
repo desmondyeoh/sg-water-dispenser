@@ -168,6 +168,11 @@ if (typeof document !== "undefined") {
   let backendLive = false; // true when points came from Supabase
   let myVotes = new Map(); // dispenser_id -> +1 / -1
   let selectedPoint = null;
+  // Pin taps defer their card by a beat: if the tap turns out to be the
+  // first half of a double-tap-drag zoom, the gesture cancels the card
+  // (the gesture takes precedence over the pin tap).
+  let pendingCardTimer = null;
+  let lastPinTapAt = 0;
   let cardOpenedAt = 0; // guards the map click that opens a card from closing it
   let lastHoldZoomAt = 0; // guards the click a hold-zoom gesture ends with
 
@@ -261,13 +266,14 @@ if (typeof document !== "undefined") {
 
     // One-handed tap-and-drag zoom: the gesture BusRouter SG (MapLibre's
     // TapDragZoom) and Google Maps have and Leaflet lacks. DOUBLE-TAP and,
-    // keeping the finger down on the second tap, drag: up zooms in, down
-    // zooms out, around the tapped point (like scrolling: up = in). Two
-    // earlier attempts implemented press-and-hold instead, which is a
-    // different gesture and never engaged the way users actually perform
-    // this one. A plain double-tap still zooms one level (handled below,
-    // since Leaflet's own doubleClickZoom is disabled so a drag-zoom is
-    // not followed by an extra step zoom on release).
+    // keeping the finger down on the second tap, drag: DOWN zooms in, UP
+    // zooms out, around the tapped point (Desmond confirmed the direction
+    // on device: pull down = in). Two earlier attempts implemented
+    // press-and-hold instead, which is a different gesture and never
+    // engaged the way users actually perform this one. A plain double-tap
+    // still zooms one level (handled below, since Leaflet's own
+    // doubleClickZoom is disabled so a drag-zoom is not followed by an
+    // extra step zoom on release).
     const hzContainer = map.getContainer();
     let hz = null; // { id, y, zoom, latlng, moved }
     let lastTap = null; // { time, x, y, downAt }
@@ -287,6 +293,9 @@ if (typeof document !== "undefined") {
       if (lastTap && lastTap.downAt && now - lastTap.downAt < HZ_DOUBLE_TAP_MS &&
           Math.abs(e.clientX - lastTap.x) + Math.abs(e.clientY - lastTap.y) < HZ_TAP_SLOP) {
         // Second tap of a double-tap: zoom mode starts immediately, no hold.
+        // The gesture takes precedence over a pin tap: cancel the card the
+        // first tap was about to open.
+        if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
         hz = { id: e.pointerId, y: e.clientY, zoom: map.getZoom(), latlng: hzLatLng(e), moved: false };
         lastTap = null;
         map.dragging.disable();
@@ -297,7 +306,7 @@ if (typeof document !== "undefined") {
     function hzMove(e) {
       if (!hz || e.pointerId !== hz.id) return;
       if (e.cancelable) e.preventDefault();
-      const dy = hz.y - e.clientY; // drag up = zoom in
+      const dy = e.clientY - hz.y; // drag down = zoom in
       if (Math.abs(dy) > 4) hz.moved = true;
       const zoom = hz.zoom + dy / HZ_PX_PER_ZOOM;
       const clamped = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
@@ -448,6 +457,7 @@ if (typeof document !== "undefined") {
 
   // ------------------------------------------------------------- detail card
   async function showCard(point) {
+    if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
     selectedPoint = point;
     cardOpenedAt = Date.now();
     const tags = point.tags || {};
@@ -589,7 +599,16 @@ if (typeof document !== "undefined") {
     points.forEach((point) => {
       const icon = point.status === "unverified" ? pinIconUnverified : pinIcon;
       L.marker([point.lat, point.lon], { icon }).addTo(markers)
-        .on("click", () => showCard(point));
+        .on("click", () => {
+          // A tap-drag zoom that just happened must not open the card.
+          if (Date.now() - lastHoldZoomAt < 400) return;
+          lastPinTapAt = Date.now();
+          if (pendingCardTimer) clearTimeout(pendingCardTimer);
+          pendingCardTimer = setTimeout(() => {
+            pendingCardTimer = null;
+            showCard(point);
+          }, 220);
+        });
     });
   }
 
@@ -1183,7 +1202,10 @@ if (typeof document !== "undefined") {
   document.querySelector("#pick-cancel").addEventListener("click", () => exitPickMode(false));
   if (map) {
     map.on("click", (event) => {
-      if (Date.now() - lastHoldZoomAt < 400) return; // a hold-zoom just ended
+      if (Date.now() - lastHoldZoomAt < 400) return; // a tap-drag zoom just ended
+      if (Date.now() - lastPinTapAt < 100) return; // this click belongs to a pin tap
+      // A genuine empty-map tap also cancels a card a pin tap was deferring.
+      if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
       if (!formEl.hidden) {
         setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
         return;
