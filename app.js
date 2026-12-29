@@ -271,7 +271,7 @@ if (typeof document !== "undefined") {
     const hzContainer = map.getContainer();
     let hz = null; // { id, y, zoom, latlng, moved }
     let lastTap = null; // { time, x, y, downAt }
-    const HZ_PX_PER_ZOOM = 120, HZ_DOUBLE_TAP_MS = 350, HZ_TAP_SLOP = 40;
+    const HZ_PX_PER_ZOOM = 120, HZ_DOUBLE_TAP_MS = 500, HZ_TAP_SLOP = 40;
     function hzLatLng(e) {
       const rect = hzContainer.getBoundingClientRect();
       return map.containerPointToLatLng([e.clientX - rect.left, e.clientY - rect.top]);
@@ -280,7 +280,11 @@ if (typeof document !== "undefined") {
       if (e.isPrimary === false) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const now = Date.now();
-      if (lastTap && now - lastTap.time < HZ_DOUBLE_TAP_MS &&
+      // Pairing window is measured from the first tap's press (downAt), not
+      // its release: release-to-press timing varies a lot between people
+      // (and test rigs), and a too-tight window silently degrades the
+      // gesture into a pan.
+      if (lastTap && lastTap.downAt && now - lastTap.downAt < HZ_DOUBLE_TAP_MS &&
           Math.abs(e.clientX - lastTap.x) + Math.abs(e.clientY - lastTap.y) < HZ_TAP_SLOP) {
         // Second tap of a double-tap: zoom mode starts immediately, no hold.
         hz = { id: e.pointerId, y: e.clientY, zoom: map.getZoom(), latlng: hzLatLng(e), moved: false };
