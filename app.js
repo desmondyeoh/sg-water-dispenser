@@ -533,6 +533,46 @@ if (typeof document !== "undefined") {
     formPin = null;
   }
 
+  // ---------------------------------------------------------- map pick mode
+  // The form collapses, the user drags the pin on the full map, then
+  // confirms (or cancels back to the previous spot).
+  const pickBar = document.querySelector("#pick-bar");
+  const pickState = { active: false, prevLat: null, prevLon: null };
+
+  function enterPickMode(keepPrev = false) {
+    if (!map) return setFormError("Map not loaded.");
+    if (!keepPrev) {
+      pickState.prevLat = formState.lat;
+      pickState.prevLon = formState.lon;
+    }
+    if (formState.lat == null) {
+      const c = map.getCenter();
+      setFormCoords(c.lat, c.lng, "🗺️ Pick from map");
+    }
+    pickState.active = true;
+    formEl.classList.add("picking");
+    pickBar.hidden = false;
+    map.setView([formState.lat, formState.lon], Math.max(map.getZoom(), 16));
+    map.invalidateSize();
+  }
+
+  function exitPickMode(confirmed) {
+    if (!confirmed) {
+      if (pickState.prevLat == null) {
+        clearFormPin();
+        setFormCoords(null, null, "");
+        formState.lat = null; formState.lon = null;
+        document.querySelector("#form-coords").textContent = "No location picked yet";
+      } else {
+        setFormCoords(pickState.prevLat, pickState.prevLon, "Previous spot");
+      }
+    }
+    pickState.active = false;
+    formEl.classList.remove("picking");
+    pickBar.hidden = true;
+    if (map) map.invalidateSize();
+  }
+
   function openForm(mode, point = null) {
     if (!backendLive) { setStatus("⚠️ Community features need the live backend."); return; }
     formState.mode = mode;
@@ -556,10 +596,8 @@ if (typeof document !== "undefined") {
         .forEach((t) => { if (TEMP_CHIPS.includes(t)) formState.temps.add(t); });
       setFormCoords(point.lat, point.lon, "Current spot");
       if (map) map.setView([point.lat, point.lon], Math.max(map.getZoom(), 16));
-    } else if (map) {
-      const c = map.getCenter();
-      setFormCoords(c.lat, c.lng, "Map centre · drag the pin to the exact spot");
     } else {
+      clearFormPin();
       setFormCoords(null, null, "");
     }
     setFormError("");
@@ -568,7 +606,13 @@ if (typeof document !== "undefined") {
     if (mode === "add") newCaptcha("form");
   }
 
-  function closeForm() { formEl.hidden = true; clearFormPin(); }
+  function closeForm() {
+    formEl.hidden = true;
+    formEl.classList.remove("picking");
+    pickBar.hidden = true;
+    pickState.active = false;
+    clearFormPin();
+  }
 
   async function submitForm() {
     const name = document.querySelector("#form-name").value.trim();
@@ -578,7 +622,7 @@ if (typeof document !== "undefined") {
     const displayName = document.querySelector("#form-displayname").value.trim();
     setFormError("");
     if (!name) return setFormError("Give the point a name.");
-    if (formState.lat == null) return setFormError("Pick a location: use 📍 My location or 🎯 Map centre.");
+    if (formState.lat == null) return setFormError("Pick a location: use 📍 Use my location or 🗺️ Pick from map.");
     if (password.length < 6) return setFormError("Set an edit password of at least 6 characters. You need it to edit or delete this point later. There is no reset.");
     const payload = {
       p_name: name, p_description: desc, p_level: formState.level,
@@ -677,17 +721,22 @@ if (typeof document !== "undefined") {
   document.querySelector("#form-delete").addEventListener("click", deleteFromForm);
   document.querySelector("#form-use-gps").addEventListener("click", () => {
     if (!navigator.geolocation) return setFormError("No geolocation on this device.");
+    setFormError("");
+    pickState.prevLat = formState.lat;
+    pickState.prevLon = formState.lon;
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => setFormCoords(coords.latitude, coords.longitude, "📍 My location"),
-      () => setFormError("Location unavailable. Try 🎯 Map centre."),
+      ({ coords }) => {
+        setFormCoords(coords.latitude, coords.longitude, "📍 My location");
+        enterPickMode(true); // show the spot on the map so the user can check and fine-tune it
+        if (map) map.setView([coords.latitude, coords.longitude], 17);
+      },
+      () => setFormError("Location unavailable. Try 🗺️ Pick from map."),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   });
-  document.querySelector("#form-use-centre").addEventListener("click", () => {
-    if (!map) return setFormError("Map not loaded.");
-    const c = map.getCenter();
-    setFormCoords(c.lat, c.lng, "🎯 Map centre");
-  });
+  document.querySelector("#form-use-centre").addEventListener("click", () => enterPickMode());
+  document.querySelector("#pick-confirm").addEventListener("click", () => exitPickMode(true));
+  document.querySelector("#pick-cancel").addEventListener("click", () => exitPickMode(false));
   if (map) {
     map.on("click", (event) => {
       if (!formEl.hidden) setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
