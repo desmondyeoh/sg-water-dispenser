@@ -185,7 +185,7 @@ if (typeof document !== "undefined") {
   }) : null;
 
   if (window.L) {
-    map = L.map("map", { zoomControl: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
+    map = L.map("map", { zoomControl: false, zoomSnap: 0, tapHold: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
     L.control.zoom({ position: "bottomright" }).addTo(map);
     // Protomaps basemap: the same map system busrouter.sg uses (Protomaps
     // vector tiles with the standard light/dark flavours), rendered inside
@@ -263,9 +263,14 @@ if (typeof document !== "undefined") {
     // Maps have and Leaflet lacks. Press and hold without moving, then drag
     // down to zoom in or up to zoom out, around the held point. A moving
     // touch still pans; a second finger cancels into pinch zoom.
+    // Built on Pointer Events, the same event system Leaflet 1.9 itself
+    // uses: the first version listened to touch + mouse events separately,
+    // and on a real phone the parallel emulated events kept resetting the
+    // hold timer, so the gesture never engaged (it worked with a desktop
+    // mouse, which is how it slipped through testing).
     const hzContainer = map.getContainer();
-    let hz = null; // { x, y, zoom, latlng, active, timer }
-    const HZ_HOLD_MS = 250, HZ_SLOP = 10, HZ_PX_PER_ZOOM = 140;
+    let hz = null; // { id, x, y, zoom, latlng, active, timer }
+    const HZ_HOLD_MS = 220, HZ_SLOP = 12, HZ_PX_PER_ZOOM = 140;
     function hzReset() {
       if (hz && hz.timer) clearTimeout(hz.timer);
       if (hz && hz.active) {
@@ -274,19 +279,14 @@ if (typeof document !== "undefined") {
       }
       hz = null;
     }
-    function hzPoint(e) {
-      const t = e.touches ? e.touches[0] : e;
-      return t ? { x: t.clientX, y: t.clientY } : null;
-    }
     function hzStart(e) {
-      if (e.touches && e.touches.length !== 1) { hzReset(); return; }
-      const p = hzPoint(e);
-      if (!p) return;
+      if (e.isPrimary === false) { hzReset(); return; } // second finger: pinch takes over
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       hzReset();
       const rect = hzContainer.getBoundingClientRect();
       hz = {
-        x: p.x, y: p.y, active: false, timer: null,
-        latlng: map.containerPointToLatLng([p.x - rect.left, p.y - rect.top])
+        id: e.pointerId, x: e.clientX, y: e.clientY, active: false, timer: null,
+        latlng: map.containerPointToLatLng([e.clientX - rect.left, e.clientY - rect.top])
       };
       hz.timer = setTimeout(() => {
         if (!hz) return;
@@ -296,25 +296,23 @@ if (typeof document !== "undefined") {
       }, HZ_HOLD_MS);
     }
     function hzMove(e) {
-      if (!hz) return;
-      const p = hzPoint(e);
-      if (!p) return;
+      if (!hz || e.pointerId !== hz.id) return;
       if (!hz.active) {
-        if (Math.abs(p.x - hz.x) + Math.abs(p.y - hz.y) > HZ_SLOP) hzReset(); // it is a pan
+        if (Math.abs(e.clientX - hz.x) + Math.abs(e.clientY - hz.y) > HZ_SLOP) hzReset(); // it is a pan
         return;
       }
       if (e.cancelable) e.preventDefault();
-      const zoom = hz.zoom + (p.y - hz.y) / HZ_PX_PER_ZOOM; // drag down = zoom in
+      const zoom = hz.zoom + (e.clientY - hz.y) / HZ_PX_PER_ZOOM; // drag down = zoom in
       const clamped = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
       map.setZoomAround(hz.latlng, clamped, { animate: false });
     }
-    hzContainer.addEventListener("touchstart", hzStart, { passive: true });
-    hzContainer.addEventListener("touchmove", hzMove, { passive: false });
-    hzContainer.addEventListener("touchend", hzReset);
-    hzContainer.addEventListener("touchcancel", hzReset);
-    hzContainer.addEventListener("mousedown", hzStart);
-    window.addEventListener("mousemove", hzMove);
-    window.addEventListener("mouseup", hzReset);
+    function hzEnd(e) {
+      if (hz && e.pointerId === hz.id) hzReset();
+    }
+    hzContainer.addEventListener("pointerdown", hzStart);
+    window.addEventListener("pointermove", hzMove, { passive: false });
+    window.addEventListener("pointerup", hzEnd);
+    window.addEventListener("pointercancel", hzEnd);
   } else {
     document.querySelector("#map-fallback").hidden = false;
     document.querySelector("#map").hidden = true;
