@@ -20,38 +20,65 @@
 <p id="map-fallback" hidden>⚠️ Map could not load.</p>
 
 <div class="topbar">
-  <span class="title">💧 SG Water Dispenser</span>
+  <span class="title"><svg viewBox="0 0 24 32" width="11" height="15" aria-hidden="true"><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="#2dd4ee"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg> SG Water Dispenser</span>
   <span id="count" aria-live="polite"></span>
 </div>
 
-<button id="locate" type="button" class="locate-fab" aria-label="Use my precise location" title="My precise location">📍</button>
-<button id="add-fab" type="button" class="add-fab" aria-label="Add a water point" title="Add a water point">➕</button>
-
-<div class="controls" aria-label="Search controls">
-  <label class="pill">🎯
-    <select id="radius" aria-label="Radius">
-      <option value="1000">1 km</option>
-      <option value="2000">2 km</option>
-      <option value="5000">5 km</option>
-      <option value="999999" selected>All</option>
-    </select>
-  </label>
-  <button id="search-centre" type="button" class="secondary">🔍 Centre</button>
-  <button id="list-toggle" type="button" class="secondary">📋 List</button>
-  <input id="search-box" type="search" placeholder="🔍 Search name or area" aria-label="Search by name or area">
-  <button type="button" class="filter-chip" data-temp="" aria-pressed="true">All temps</button>
-  <button type="button" class="filter-chip" data-temp="Cold" aria-pressed="false">❄️ Cold</button>
-  <button type="button" class="filter-chip" data-temp="Hot" aria-pressed="false">🔥 Hot</button>
-  <button type="button" class="filter-chip" data-temp="Room Temperature" aria-pressed="false">🌡️ Room</button>
+<div class="searchbar">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.3 15.3 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="search-box" type="search" placeholder="Search for a place or dispenser…" aria-label="Search for a place or water dispenser" autocomplete="off">
+    <button id="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div id="suggest" hidden></div>
+  </div>
+  <button id="filters-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Filters">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 5h18l-7 8v5.5L10 21v-8L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span class="filters-label">Filters</span>
+    <span id="filters-badge" hidden>0</span>
+  </button>
 </div>
 
-<div class="areas" aria-label="Manual areas">
-  <button data-area="1.2903,103.8520" type="button">City Hall</button>
-  <button data-area="1.3521,103.8198" type="button">Central SG</button>
-  <button data-area="1.4382,103.7891" type="button">Woodlands</button>
-  <button data-area="1.3329,103.7436" type="button">Jurong East</button>
-  <button data-area="1.3526,103.9447" type="button">Tampines</button>
+<div id="context-row" hidden>
+  <span id="origin-chip"></span>
+  <span id="active-pills"></span>
+  <button id="search-area" type="button" hidden>Search this area</button>
 </div>
+
+<button id="list-toggle" type="button" class="fab list-fab" aria-label="Toggle list view">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="3.5" cy="6" r="1.6" fill="currentColor"/><circle cx="3.5" cy="12" r="1.6" fill="currentColor"/><circle cx="3.5" cy="18" r="1.6" fill="currentColor"/></svg>
+  <span id="list-toggle-label">List</span>
+</button>
+<button id="locate" type="button" class="fab locate-fab" aria-label="Use my precise location" title="Near me">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<button id="add-fab" type="button" class="fab add-fab" aria-label="Add a water point" title="Add a water point">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button>
+
+<section id="filter-sheet" hidden aria-label="Filters">
+  <div class="panel-head">
+    <h2>Filters</h2>
+    <button id="filters-close" type="button" aria-label="Close filters">✕</button>
+  </div>
+  <p class="form-label">Distance from <span id="filters-origin-label">map centre</span></p>
+  <div class="chip-row" id="radius-chips">
+    <button type="button" class="chip" data-radius="1000">1 km</button>
+    <button type="button" class="chip" data-radius="2000">2 km</button>
+    <button type="button" class="chip" data-radius="5000">5 km</button>
+    <button type="button" class="chip chip-on" data-radius="999999">All</button>
+  </div>
+  <p class="form-label">Temperature</p>
+  <div class="chip-row" id="temp-chips">
+    <button type="button" class="chip chip-on" data-temp="">All temps</button>
+    <button type="button" class="chip" data-temp="Cold">Cold</button>
+    <button type="button" class="chip" data-temp="Hot">Hot</button>
+    <button type="button" class="chip" data-temp="Room Temperature">Room temp</button>
+  </div>
+  <p class="form-row">
+    <button id="filters-reset" type="button" class="secondary">Reset filters</button>
+    <button id="filters-done" type="button" class="card-go">Done</button>
+  </p>
+</section>
 
 <div id="pick-bar" hidden>
   <span class="pick-bar-text" id="pick-bar-text">📌 Drag the pin or tap the map</span>
@@ -65,7 +92,7 @@
 
 <section id="list-panel" hidden aria-label="Nearest points">
   <div class="panel-head">
-    <h2>📋 Nearest</h2>
+    <h2>Nearest <span id="list-origin" class="list-origin"></span></h2>
     <button id="list-close" type="button" aria-label="Close list">✕</button>
   </div>
   <ol id="results"></ol>
@@ -112,6 +139,7 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/protomaps-leaflet@5/dist/protomaps-leaflet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
