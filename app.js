@@ -152,11 +152,13 @@ if (typeof document !== "undefined") {
   if (window.L) {
     map = L.map("map", { zoomControl: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    // Esri World Street Map basemap: clean, Google-Maps-like street styling,
-    // no API key needed. CARTO Voyager was tried on 22 Dec 2026 and its tiles
-    // render an "API KEY REQUIRED" watermark, so it was replaced. The official
-    // Google Maps JavaScript API also needs a personal API key with billing,
-    // so it cannot be dropped in without Desmond's Google Cloud account.
+    // Esri World Topo Map basemap (light mode): softer, more polished than
+    // World Street Map, still fully legible outdoors; no API key needed.
+    // CARTO basemaps were re-checked 29 Dec 2026 and their tiles still render
+    // an "API KEY REQUIRED" watermark, and Esri Light Gray Canvas was too
+    // low-contrast in sunlight. The official Google Maps JavaScript API needs
+    // a personal API key with billing, so it cannot be dropped in without
+    // Desmond's Google Cloud account.
     const darkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (darkMode) {
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -165,9 +167,9 @@ if (typeof document !== "undefined") {
       }).addTo(map);
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
     } else {
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 19,
-        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, 2012'
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, Garmin, FAO, NOAA, USGS'
       }).addTo(map);
     }
     markers = L.layerGroup().addTo(map);
