@@ -19,7 +19,7 @@
   try {
     const rules = pmLayer.labelRules || (pmLayer.painter && pmLayer.painter.labelRules);
     if (rules && protomapsL.CenteredTextSymbolizer) {
-      rules.push({
+      rules.unshift({
         dataLayer: "pois",
         symbolizer: new protomapsL.CenteredTextSymbolizer({
           labelProps: ["name:en", "name"],

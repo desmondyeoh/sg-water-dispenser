@@ -168,7 +168,10 @@ if (typeof document !== "undefined") {
       try {
         const rules = pmLayer.labelRules || (pmLayer.painter && pmLayer.painter.labelRules);
         if (rules && protomapsL.CenteredTextSymbolizer) {
-          rules.push({
+          // First in the array: label layout is first-come-first-served, and
+          // at the end our labels lost every collision (e.g. The Woodleigh
+          // Mall was crowded out by the Woodleigh neighbourhood label).
+          rules.unshift({
             dataLayer: "pois",
             symbolizer: new protomapsL.CenteredTextSymbolizer({
               labelProps: ["name:en", "name"],
