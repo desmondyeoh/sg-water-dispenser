@@ -31,13 +31,18 @@
   <label class="pill">🎯
     <select id="radius" aria-label="Radius">
       <option value="1000">1 km</option>
-      <option value="2000" selected>2 km</option>
+      <option value="2000">2 km</option>
       <option value="5000">5 km</option>
-      <option value="999999">All</option>
+      <option value="999999" selected>All</option>
     </select>
   </label>
   <button id="search-centre" type="button" class="secondary">🔍 Centre</button>
   <button id="list-toggle" type="button" class="secondary">📋 List</button>
+  <input id="search-box" type="search" placeholder="🔍 Search name or area" aria-label="Search by name or area">
+  <button type="button" class="filter-chip" data-temp="" aria-pressed="true">All temps</button>
+  <button type="button" class="filter-chip" data-temp="Cold" aria-pressed="false">❄️ Cold</button>
+  <button type="button" class="filter-chip" data-temp="Hot" aria-pressed="false">🔥 Hot</button>
+  <button type="button" class="filter-chip" data-temp="Room Temperature" aria-pressed="false">🌡️ Room</button>
 </div>
 
 <div class="areas" aria-label="Manual areas">
@@ -49,7 +54,7 @@
 </div>
 
 <div id="pick-bar" hidden>
-  <span class="pick-bar-text">📌 Drag the pin or tap the map</span>
+  <span class="pick-bar-text" id="pick-bar-text">📌 Drag the pin or tap the map</span>
   <button id="pick-cancel" type="button" class="secondary">✖ Cancel</button>
   <button id="pick-confirm" type="button">✅ Confirm</button>
 </div>

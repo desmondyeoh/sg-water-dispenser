@@ -225,6 +225,7 @@ if (typeof document !== "undefined") {
         <button type="button" class="vote-btn ${mine === -1 ? "vote-on" : ""}" data-vote="-1" aria-label="Downvote">👎</button>
         <span class="vote-hint">Is this point accurate?</span>
       </div>
+      <p class="form-error" id="vote-error" hidden></p>
       ${point.origin === "user" ? `<p class="edit-row"><button type="button" id="card-edit" class="secondary">✏️ Edit / Delete</button></p>` : ""}
       <div class="comments">
         <h4>💬 Comments</h4>
@@ -233,8 +234,8 @@ if (typeof document !== "undefined") {
         <textarea id="comment-body" maxlength="500" rows="2" placeholder="Add a comment…"></textarea>
         <p class="captcha-row">🤖 <span id="comment-captcha-q">…</span>
           <input id="comment-captcha-a" type="text" inputmode="numeric" autocomplete="off" placeholder="Answer"></p>
-        <button type="button" id="comment-post" class="secondary">Post comment</button>
         <p class="form-error" id="comment-error" hidden></p>
+        <button type="button" id="comment-post" class="secondary">Post comment</button>
       </div>`;
     }
 
@@ -262,6 +263,8 @@ if (typeof document !== "undefined") {
   }
 
   async function castVote(point, vote) {
+    const voteErr = document.querySelector("#vote-error");
+    if (voteErr) voteErr.hidden = true;
     try {
       const score = await sbRpc("cast_vote", {
         p_dispenser_id: point.id, p_voter_key: MY_KEY, p_vote: vote
@@ -276,7 +279,7 @@ if (typeof document !== "undefined") {
       });
       renderListOnly();
     } catch (error) {
-      setStatus(`⚠️ Vote failed: ${error.message}`);
+      if (voteErr) { voteErr.textContent = `⚠️ Vote failed: ${error.message}`; voteErr.hidden = false; }
     }
   }
 
@@ -299,7 +302,7 @@ if (typeof document !== "undefined") {
     const listEl = document.querySelector("#comment-list");
     if (!listEl) return;
     try {
-      const rows = await sbFetch(`comments?select=id,author_name,body,created_at&dispenser_id=eq.${point.id}&order=created_at.asc`);
+      const rows = await sbFetch(`comments?select=id,author_name,body,created_at&dispenser_id=eq.${point.id}&order=created_at.desc`);
       listEl.innerHTML = rows.length
         ? rows.map((c) => `<p class="comment"><strong>${escapeHtml(c.author_name || "Guest")}</strong> · ${new Date(c.created_at).toLocaleDateString("en-SG", { day: "numeric", month: "short" })}<br>${escapeHtml(c.body)}</p>`).join("")
         : `<p class="tags">No comments yet.</p>`;
@@ -344,18 +347,36 @@ if (typeof document !== "undefined") {
     });
   }
 
-  function renderListOnly() {
+  // One filter set drives pins, list and count together, so the three can
+  // never disagree (design review fix).
+  const filters = { temp: "", query: "" };
+  function applyFilters(points) {
+    return points.filter((point) => {
+      if (filters.temp) {
+        const temps = String((point.tags || {}).temperature || "").split(",").map((s) => s.trim());
+        if (!temps.includes(filters.temp)) return false;
+      }
+      if (filters.query) {
+        const hay = `${point.name} ${(point.tags || {}).description || ""} ${(point.tags || {}).operator || ""}`.toLowerCase();
+        if (!hay.includes(filters.query)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderListOnly(note = "") {
     const radius = Number(document.querySelector("#radius").value);
     const sorted = withDistances(currentOrigin);
-    const within = sorted.filter((point) => point.distance <= radius);
-    render(within);
+    const within = applyFilters(sorted).filter((point) => point.distance <= radius);
+    render(within, note);
   }
 
   function render(points, note = "") {
-    drawPins(allPoints.length ? allPoints : points);
-    if (countEl && allPoints.length) countEl.textContent = `💧 ${allPoints.length} points`;
+    drawPins(points);
+    if (countEl) countEl.textContent = `💧 ${points.length} points`;
     if (!points.length) {
-      resultsEl.innerHTML = `<li>🚫 None in this radius. Try 🎯 All.</li>`;
+      resultsEl.innerHTML = `<li>🚫 No points match. Try 🎯 All, or clear the search and filters.</li>`;
+      if (note) setStatus(note);
       return;
     }
     resultsEl.innerHTML = points.map((point) => {
@@ -380,6 +401,7 @@ if (typeof document !== "undefined") {
         if (event.target.closest("a")) return;
         const found = allPoints.find((p) => String(p.id) === li.dataset.pointId);
         if (found) {
+          listPanel.hidden = true; // the card opens under the panel otherwise
           if (map) map.setView([found.lat, found.lon], Math.max(map.getZoom(), 16));
           showCard(found);
         }
@@ -397,11 +419,11 @@ if (typeof document !== "undefined") {
   async function search(origin, label) {
     if (!allPoints.length) await loadDataset();
     if (!allPoints.length) return;
+    allPoints = withDistances(origin);
     const radius = Number(document.querySelector("#radius").value);
-    const sorted = withDistances(origin);
-    allPoints = sorted;
-    const within = sorted.filter((point) => point.distance <= radius);
-    render(within, radius > 100000 ? `💧 ${sorted.length} points · nearest to ${label} first` : `💧 ${within.length} within ${radius / 1000} km of ${label} · nearest first`);
+    renderListOnly(radius > 100000
+      ? `💧 Points sorted by distance to ${label}`
+      : `💧 Points within ${radius / 1000} km of ${label} · nearest first`);
   }
 
   // ------------------------------------------------------------- data loading
@@ -528,6 +550,7 @@ if (typeof document !== "undefined") {
         formPin.setLatLng([lat, lon]);
       }
     }
+    updatePickBar();
   }
 
   function clearFormPin() {
@@ -539,7 +562,23 @@ if (typeof document !== "undefined") {
   // The form collapses, the user drags the pin on the full map, then
   // confirms (or cancels back to the previous spot).
   const pickBar = document.querySelector("#pick-bar");
-  const pickState = { active: false, prevLat: null, prevLon: null };
+  const pickBarText = document.querySelector("#pick-bar-text");
+  const pickState = { active: false, prevLat: null, prevLon: null, accuracy: null };
+  let pickCircle = null;
+
+  function updatePickBar() {
+    if (!pickState.active || formState.lat == null) return;
+    let text = `📌 ${formState.lat.toFixed(5)}, ${formState.lon.toFixed(5)}`;
+    if (pickState.accuracy) text += ` · GPS ±${Math.round(pickState.accuracy)} m`;
+    if (pickState.prevLat != null) {
+      const moved = Math.round(distanceMetres(
+        { lat: pickState.prevLat, lon: pickState.prevLon },
+        { lat: formState.lat, lon: formState.lon }));
+      if (moved >= 1) text += ` · moved ${moved} m`;
+    }
+    pickBarText.textContent = `${text} · drag to adjust`;
+    if (pickCircle && formPin) pickCircle.setLatLng(formPin.getLatLng());
+  }
 
   function enterPickMode(keepPrev = false) {
     if (!map) return setFormError("Map not loaded.");
@@ -554,6 +593,12 @@ if (typeof document !== "undefined") {
     pickState.active = true;
     formEl.classList.add("picking");
     pickBar.hidden = false;
+    if (pickState.accuracy && formPin && !pickCircle) {
+      pickCircle = L.circle(formPin.getLatLng(), {
+        radius: pickState.accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12
+      }).addTo(map);
+    }
+    updatePickBar();
     map.setView([formState.lat, formState.lon], Math.max(map.getZoom(), 16));
     map.invalidateSize();
   }
@@ -572,6 +617,8 @@ if (typeof document !== "undefined") {
     pickState.active = false;
     formEl.classList.remove("picking");
     pickBar.hidden = true;
+    if (pickCircle && map) { map.removeLayer(pickCircle); }
+    pickCircle = null;
     if (map) map.invalidateSize();
   }
 
@@ -613,6 +660,9 @@ if (typeof document !== "undefined") {
     formEl.classList.remove("picking");
     pickBar.hidden = true;
     pickState.active = false;
+    pickState.accuracy = null;
+    if (pickCircle && map) { map.removeLayer(pickCircle); }
+    pickCircle = null;
     clearFormPin();
   }
 
@@ -715,7 +765,19 @@ if (typeof document !== "undefined") {
   const listPanel = document.querySelector("#list-panel");
   document.querySelector("#list-toggle").addEventListener("click", () => { listPanel.hidden = !listPanel.hidden; });
   document.querySelector("#list-close").addEventListener("click", () => { listPanel.hidden = true; });
-  document.querySelector("#radius").addEventListener("change", renderListOnly);
+  document.querySelector("#radius").addEventListener("change", () => renderListOnly());
+  document.querySelector("#search-box").addEventListener("input", (event) => {
+    filters.query = event.target.value.trim().toLowerCase();
+    renderListOnly();
+  });
+  document.querySelectorAll(".filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      filters.temp = chip.dataset.temp || "";
+      document.querySelectorAll(".filter-chip").forEach((c) =>
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
+      renderListOnly();
+    });
+  });
 
   document.querySelector("#add-fab").addEventListener("click", () => openForm("add"));
   document.querySelector("#form-close").addEventListener("click", closeForm);
@@ -728,6 +790,7 @@ if (typeof document !== "undefined") {
     pickState.prevLon = formState.lon;
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
+        pickState.accuracy = coords.accuracy;
         setFormCoords(coords.latitude, coords.longitude, "📍 My location");
         enterPickMode(true); // show the spot on the map so the user can check and fine-tune it
         if (map) map.setView([coords.latitude, coords.longitude], 17);
