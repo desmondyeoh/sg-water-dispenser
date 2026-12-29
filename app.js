@@ -650,7 +650,7 @@ if (typeof document !== "undefined") {
   document.querySelector("#list-close").addEventListener("click", () => { listPanel.hidden = true; });
   document.querySelector("#radius").addEventListener("change", renderListOnly);
 
-  document.querySelector("#add-toggle").addEventListener("click", () => openForm("add"));
+  document.querySelector("#add-fab").addEventListener("click", () => openForm("add"));
   document.querySelector("#form-close").addEventListener("click", closeForm);
   document.querySelector("#form-submit").addEventListener("click", submitForm);
   document.querySelector("#form-delete").addEventListener("click", deleteFromForm);
