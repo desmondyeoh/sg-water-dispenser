@@ -152,15 +152,17 @@ if (typeof document !== "undefined") {
   if (window.L) {
     map = L.map("map", { zoomControl: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    // Esri World Topo Map basemap (light mode): softer, more polished than
-    // World Street Map, still fully legible outdoors; no API key needed.
-    // CARTO basemaps were re-checked 29 Dec 2026 and their tiles still render
-    // an "API KEY REQUIRED" watermark, and Esri Light Gray Canvas was too
-    // low-contrast in sunlight. The official Google Maps JavaScript API needs
-    // a personal API key with billing, so it cannot be dropped in without
-    // Desmond's Google Cloud account.
+    // Protomaps basemap: the same map system busrouter.sg uses (Protomaps
+    // vector tiles with the standard light/dark flavours), rendered inside
+    // Leaflet by protomaps-leaflet. The key is a client-side tile key,
+    // public by design like the Supabase anon key. Falls back to Esri raster
+    // tiles if the library fails to load. (CARTO tiles render an "API KEY
+    // REQUIRED" watermark, re-checked 29 Dec 2026.)
     const darkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (darkMode) {
+    const pmUrl = "https://api.protomaps.com/tiles/v4/{z}/{x}/{y}.mvt?key=33d1ef9df56ee5ad";
+    if (window.protomapsL) {
+      protomapsL.leafletLayer({ url: pmUrl, theme: darkMode ? "dark" : "light", maxDataZoom: 15 }).addTo(map);
+    } else if (darkMode) {
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 16,
         attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
