@@ -185,7 +185,7 @@ if (typeof document !== "undefined") {
   }) : null;
 
   if (window.L) {
-    map = L.map("map", { zoomControl: false, zoomSnap: 0, tapHold: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
+    map = L.map("map", { zoomControl: false, zoomSnap: 0, tapHold: false, doubleClickZoom: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
     L.control.zoom({ position: "bottomright" }).addTo(map);
     // Protomaps basemap: the same map system busrouter.sg uses (Protomaps
     // vector tiles with the standard light/dark flavours), rendered inside
@@ -259,60 +259,71 @@ if (typeof document !== "undefined") {
     }
     markers = L.layerGroup().addTo(map);
 
-    // One-finger hold-zoom: the gesture BusRouter SG (MapLibre) and Google
-    // Maps have and Leaflet lacks. Press and hold without moving, then drag
-    // down to zoom in or up to zoom out, around the held point. A moving
-    // touch still pans; a second finger cancels into pinch zoom.
-    // Built on Pointer Events, the same event system Leaflet 1.9 itself
-    // uses: the first version listened to touch + mouse events separately,
-    // and on a real phone the parallel emulated events kept resetting the
-    // hold timer, so the gesture never engaged (it worked with a desktop
-    // mouse, which is how it slipped through testing).
+    // One-handed tap-and-drag zoom: the gesture BusRouter SG (MapLibre's
+    // TapDragZoom) and Google Maps have and Leaflet lacks. DOUBLE-TAP and,
+    // keeping the finger down on the second tap, drag: up zooms in, down
+    // zooms out, around the tapped point (like scrolling: up = in). Two
+    // earlier attempts implemented press-and-hold instead, which is a
+    // different gesture and never engaged the way users actually perform
+    // this one. A plain double-tap still zooms one level (handled below,
+    // since Leaflet's own doubleClickZoom is disabled so a drag-zoom is
+    // not followed by an extra step zoom on release).
     const hzContainer = map.getContainer();
-    let hz = null; // { id, x, y, zoom, latlng, active, timer }
-    const HZ_HOLD_MS = 220, HZ_SLOP = 12, HZ_PX_PER_ZOOM = 140;
-    function hzReset() {
-      if (hz && hz.timer) clearTimeout(hz.timer);
-      if (hz && hz.active) {
-        map.dragging.enable();
-        lastHoldZoomAt = Date.now();
-      }
-      hz = null;
+    let hz = null; // { id, y, zoom, latlng, moved }
+    let lastTap = null; // { time, x, y, downAt }
+    const HZ_PX_PER_ZOOM = 120, HZ_DOUBLE_TAP_MS = 350, HZ_TAP_SLOP = 40;
+    function hzLatLng(e) {
+      const rect = hzContainer.getBoundingClientRect();
+      return map.containerPointToLatLng([e.clientX - rect.left, e.clientY - rect.top]);
     }
     function hzStart(e) {
-      if (e.isPrimary === false) { hzReset(); return; } // second finger: pinch takes over
+      if (e.isPrimary === false) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      hzReset();
-      const rect = hzContainer.getBoundingClientRect();
-      hz = {
-        id: e.pointerId, x: e.clientX, y: e.clientY, active: false, timer: null,
-        latlng: map.containerPointToLatLng([e.clientX - rect.left, e.clientY - rect.top])
-      };
-      hz.timer = setTimeout(() => {
-        if (!hz) return;
-        hz.active = true;
-        hz.zoom = map.getZoom();
+      const now = Date.now();
+      if (lastTap && now - lastTap.time < HZ_DOUBLE_TAP_MS &&
+          Math.abs(e.clientX - lastTap.x) + Math.abs(e.clientY - lastTap.y) < HZ_TAP_SLOP) {
+        // Second tap of a double-tap: zoom mode starts immediately, no hold.
+        hz = { id: e.pointerId, y: e.clientY, zoom: map.getZoom(), latlng: hzLatLng(e), moved: false };
+        lastTap = null;
         map.dragging.disable();
-      }, HZ_HOLD_MS);
+      } else {
+        lastTap = { time: 0, x: e.clientX, y: e.clientY, downAt: now };
+      }
     }
     function hzMove(e) {
       if (!hz || e.pointerId !== hz.id) return;
-      if (!hz.active) {
-        if (Math.abs(e.clientX - hz.x) + Math.abs(e.clientY - hz.y) > HZ_SLOP) hzReset(); // it is a pan
-        return;
-      }
       if (e.cancelable) e.preventDefault();
-      const zoom = hz.zoom + (e.clientY - hz.y) / HZ_PX_PER_ZOOM; // drag down = zoom in
+      const dy = hz.y - e.clientY; // drag up = zoom in
+      if (Math.abs(dy) > 4) hz.moved = true;
+      const zoom = hz.zoom + dy / HZ_PX_PER_ZOOM;
       const clamped = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
       map.setZoomAround(hz.latlng, clamped, { animate: false });
     }
     function hzEnd(e) {
-      if (hz && e.pointerId === hz.id) hzReset();
+      if (hz && e.pointerId === hz.id) {
+        if (hz.moved) lastHoldZoomAt = Date.now(); // swallow the dblclick + click that follow
+        map.dragging.enable();
+        hz = null;
+        return;
+      }
+      // Record a completed quick tap so the next press can pair with it.
+      if (e.isPrimary !== false && lastTap && lastTap.downAt &&
+          Date.now() - lastTap.downAt < 300) {
+        lastTap.time = Date.now();
+        lastTap.x = e.clientX; lastTap.y = e.clientY;
+      } else if (e.isPrimary !== false) {
+        lastTap = null;
+      }
     }
     hzContainer.addEventListener("pointerdown", hzStart);
     window.addEventListener("pointermove", hzMove, { passive: false });
     window.addEventListener("pointerup", hzEnd);
     window.addEventListener("pointercancel", hzEnd);
+    map.on("dblclick", (e) => {
+      if (Date.now() - lastHoldZoomAt < 400) return; // it was a tap-drag zoom
+      const delta = e.originalEvent && e.originalEvent.shiftKey ? -1 : 1;
+      map.setZoomAround(e.latlng, map.getZoom() + delta);
+    });
   } else {
     document.querySelector("#map-fallback").hidden = false;
     document.querySelector("#map").hidden = true;
