@@ -4,6 +4,52 @@ const SINGAPORE = { lat: 1.3521, lon: 103.8198 };
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 const CACHE_KEY = "sg-water-last-results-v1"; // pins only, never the user's location
 
+// ------------------------------------------------------------ Supabase backend
+// One shared backend for every visitor (dyeoh.com + Supabase). The anon key is
+// public by design: row-level security blocks direct writes, and every write
+// goes through a checked server function (CAPTCHA, bounds, duplicate rule,
+// daily limit, password lockout).
+const SUPABASE_URL = "https://nnkpcacurvdccfqetblv.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ua3BjYWN1cnZkY2NmcWV0Ymx2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0ODcwODEsImV4cCI6MjExNDA2MzA4MX0.kQnkvqdtTOYqNpxkL2IWcPRgDqodsUBvLOC-yMIX_-8";
+
+function deviceKey() {
+  let key = null;
+  try {
+    key = localStorage.getItem("sgwd_device_key");
+    if (!key) {
+      key = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `dev-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+      localStorage.setItem("sgwd_device_key", key);
+    }
+  } catch (error) { key = "ephemeral-device"; }
+  return key;
+}
+
+async function sbFetch(path, options = {}) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (error) { /* keep null */ }
+  if (!response.ok) {
+    const message = (data && data.message) || `HTTP ${response.status}`;
+    throw new Error(message);
+  }
+  return data;
+}
+
+function sbRpc(name, body) {
+  return sbFetch(`rpc/${name}`, { method: "POST", body: JSON.stringify(body || {}) });
+}
+
 function distanceMetres(a, b) {
   const R = 6371000;
   const rad = (degrees) => (degrees * Math.PI) / 180;
@@ -81,20 +127,26 @@ if (typeof document !== "undefined") {
   const statusEl = document.querySelector("#status");
   const resultsEl = document.querySelector("#results");
   const locateBtn = document.querySelector("#locate");
+  const MY_KEY = deviceKey();
   let map = null;
   let markers = null;
   let originMarker = null;
   let currentOrigin = { ...SINGAPORE };
+  let backendLive = false; // true when points came from Supabase
+  let myVotes = new Map(); // dispenser_id -> +1 / -1
+  let selectedPoint = null;
 
-  // Custom droplet pin built from inline SVG. The old code used Leaflet's
-  // default marker PNGs, which fail to render when their image files do not
-  // load, leaving an apparently empty map. A divIcon has no image dependency.
+  const pinSvg = (fill1, fill2, opacity) => `<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true" opacity="${opacity}"><defs><linearGradient id="pinGrad${fill1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fill1}"/><stop offset="1" stop-color="${fill2}"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad${fill1})" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>`;
   const pinIcon = window.L ? L.divIcon({
     className: "water-pin",
-    html: '<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true"><defs><linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4ee"/><stop offset="1" stop-color="#0096e6"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad)" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>',
-    iconSize: [26, 34],
-    iconAnchor: [13, 34],
-    popupAnchor: [0, -32]
+    html: pinSvg("#2dd4ee", "#0096e6", 1),
+    iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -32]
+  }) : null;
+  // Paler pin for community points still inside their 3-day unverified window.
+  const pinIconUnverified = window.L ? L.divIcon({
+    className: "water-pin water-pin-unverified",
+    html: pinSvg("#a8c8d8", "#7fa8bd", 0.55),
+    iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -32]
   }) : null;
 
   if (window.L) {
@@ -145,15 +197,45 @@ if (typeof document !== "undefined") {
     return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
   }
 
-  function showCard(point) {
+  function isCommunity(point) { return backendLive && typeof point.id === "number"; }
+
+  // ------------------------------------------------------------- detail card
+  async function showCard(point) {
+    selectedPoint = point;
     const tags = point.tags || {};
     const badges = tempBadges(tags.temperature)
       .map((label) => `<span class="badge ${badgeKind(label)}">${escapeHtml(label)}</span>`).join("");
     const rows = [];
+    if (point.status === "unverified") rows.push(`<p class="unverified-note">🕓 Unverified · added by the community, still in its 3-day check window</p>`);
     if (tags.description) rows.push(`<p>📍 ${escapeHtml(tags.description)}</p>`);
     if (tags.level) rows.push(`<p>🏢 Level ${escapeHtml(tags.level)}</p>`);
     if (tags.operator) rows.push(`<p>🏛️ ${escapeHtml(tags.operator)}</p>`);
-    if (tags.verified) rows.push(`<p>✅ ${escapeHtml(tags.verified.replace(/^Verified:\s*/i, ""))}</p>`);
+    if (point.origin === "sheet") rows.push(`<p>✅ From the “Watercooler Datapoint” sheet</p>`);
+    if (point.displayName) rows.push(`<p>🙋 Added by ${escapeHtml(point.displayName)}</p>`);
+
+    let community = "";
+    if (isCommunity(point)) {
+      const mine = myVotes.get(point.id) || 0;
+      community = `
+      <div class="vote-row" role="group" aria-label="Vote on this point">
+        <button type="button" class="vote-btn ${mine === 1 ? "vote-on" : ""}" data-vote="1" aria-label="Upvote">👍</button>
+        <span class="score" id="card-score">${point.score > 0 ? "+" : ""}${point.score}</span>
+        <button type="button" class="vote-btn ${mine === -1 ? "vote-on" : ""}" data-vote="-1" aria-label="Downvote">👎</button>
+        <span class="vote-hint">Is this point accurate?</span>
+      </div>
+      ${point.origin === "user" ? `<p class="edit-row"><button type="button" id="card-edit" class="secondary">✏️ Edit / Delete</button></p>` : ""}
+      <div class="comments">
+        <h4>💬 Comments</h4>
+        <div id="comment-list"><p class="tags">⏳ Loading…</p></div>
+        <input id="comment-name" type="text" maxlength="40" placeholder="Your name (optional)" autocomplete="off">
+        <textarea id="comment-body" maxlength="500" rows="2" placeholder="Add a comment…"></textarea>
+        <p class="captcha-row">🤖 <span id="comment-captcha-q">…</span>
+          <input id="comment-captcha-a" type="text" inputmode="numeric" autocomplete="off" placeholder="Answer"></p>
+        <button type="button" id="comment-post" class="secondary">Post comment</button>
+        <p class="form-error" id="comment-error" hidden></p>
+      </div>`;
+    }
+
     cardEl.innerHTML = `
       <div class="sheet-handle" aria-hidden="true"></div>
       <button id="card-close" type="button" aria-label="Close">✕</button>
@@ -161,18 +243,110 @@ if (typeof document !== "undefined") {
       <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">🚶 away</span></div>
       ${badges ? `<p class="badges">${badges}</p>` : ""}
       ${rows.join("")}
-      <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>`;
+      <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
+      ${community}`;
     cardEl.hidden = false;
-    document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; });
+    document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; selectedPoint = null; });
+
+    if (isCommunity(point)) {
+      cardEl.querySelectorAll("[data-vote]").forEach((btn) => {
+        btn.addEventListener("click", () => castVote(point, Number(btn.dataset.vote)));
+      });
+      const editBtn = document.querySelector("#card-edit");
+      if (editBtn) editBtn.addEventListener("click", () => openForm("edit", point));
+      loadComments(point);
+      newCaptcha("comment");
+    }
   }
 
+  async function castVote(point, vote) {
+    try {
+      const score = await sbRpc("cast_vote", {
+        p_dispenser_id: point.id, p_voter_key: MY_KEY, p_vote: vote
+      });
+      const mine = myVotes.get(point.id) || 0;
+      if (mine === vote) myVotes.delete(point.id); else myVotes.set(point.id, vote);
+      point.score = score;
+      const scoreEl = document.querySelector("#card-score");
+      if (scoreEl) scoreEl.textContent = `${score > 0 ? "+" : ""}${score}`;
+      cardEl.querySelectorAll("[data-vote]").forEach((btn) => {
+        btn.classList.toggle("vote-on", (myVotes.get(point.id) || 0) === Number(btn.dataset.vote));
+      });
+      renderListOnly();
+    } catch (error) {
+      setStatus(`⚠️ Vote failed: ${error.message}`);
+    }
+  }
+
+  // --------------------------------------------------------------- comments
+  const captchaState = { comment: null, form: null };
+  async function newCaptcha(which) {
+    const qEl = document.querySelector(which === "comment" ? "#comment-captcha-q" : "#form-captcha-q");
+    if (qEl) qEl.textContent = "…";
+    try {
+      const rows = await sbRpc("captcha_new", {});
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      captchaState[which] = row.challenge_id;
+      if (qEl) qEl.textContent = `What is ${row.question.replace(/\s*=\s*\?*$/, "")}?`;
+    } catch (error) {
+      if (qEl) qEl.textContent = "CAPTCHA unavailable";
+    }
+  }
+
+  async function loadComments(point) {
+    const listEl = document.querySelector("#comment-list");
+    if (!listEl) return;
+    try {
+      const rows = await sbFetch(`comments?select=id,author_name,body,created_at&dispenser_id=eq.${point.id}&order=created_at.asc`);
+      listEl.innerHTML = rows.length
+        ? rows.map((c) => `<p class="comment"><strong>${escapeHtml(c.author_name || "Guest")}</strong> · ${new Date(c.created_at).toLocaleDateString("en-SG", { day: "numeric", month: "short" })}<br>${escapeHtml(c.body)}</p>`).join("")
+        : `<p class="tags">No comments yet.</p>`;
+    } catch (error) {
+      listEl.innerHTML = `<p class="tags">⚠️ Comments failed to load.</p>`;
+    }
+  }
+
+  async function postComment(point) {
+    const errEl = document.querySelector("#comment-error");
+    const body = document.querySelector("#comment-body").value.trim();
+    const name = document.querySelector("#comment-name").value.trim();
+    const answer = document.querySelector("#comment-captcha-a").value.trim();
+    const showErr = (msg) => { errEl.textContent = msg; errEl.hidden = false; };
+    errEl.hidden = true;
+    if (!body) return showErr("Write a comment first.");
+    if (!captchaState.comment) return showErr("CAPTCHA not ready yet.");
+    try {
+      await sbRpc("add_comment", {
+        p_dispenser_id: point.id, p_author_key: MY_KEY, p_author_name: name,
+        p_body: body, p_challenge: captchaState.comment, p_captcha_answer: answer
+      });
+      if (name) { try { localStorage.setItem("sgwd_display_name", name); } catch (e) {} }
+      document.querySelector("#comment-body").value = "";
+      document.querySelector("#comment-captcha-a").value = "";
+      loadComments(point);
+      newCaptcha("comment");
+    } catch (error) {
+      showErr(`⚠️ ${error.message}`);
+      newCaptcha("comment");
+    }
+  }
+
+  // ------------------------------------------------------------------- pins
   function drawPins(points) {
     if (!markers) return;
     markers.clearLayers();
     points.forEach((point) => {
-      L.marker([point.lat, point.lon], { icon: pinIcon }).addTo(markers)
+      const icon = point.status === "unverified" ? pinIconUnverified : pinIcon;
+      L.marker([point.lat, point.lon], { icon }).addTo(markers)
         .on("click", () => showCard(point));
     });
+  }
+
+  function renderListOnly() {
+    const radius = Number(document.querySelector("#radius").value);
+    const sorted = withDistances(currentOrigin);
+    const within = sorted.filter((point) => point.distance <= radius);
+    render(within);
   }
 
   function render(points, note = "") {
@@ -189,15 +363,26 @@ if (typeof document !== "undefined") {
       const meta = [
         tags.level ? `🏢 L${tags.level}` : "",
         tags.operator ? `🏛️ ${tags.operator}` : "",
-        tags.verified ? "✅" : ""
+        point.status === "unverified" ? "🕓 Unverified" : "",
+        isCommunity(point) && point.score ? `👍 ${point.score > 0 ? "+" : ""}${point.score}` : ""
       ].filter(Boolean).join(" · ");
-      return `<li><h3>${escapeHtml(point.name)}</h3>
+      return `<li data-point-id="${escapeHtml(String(point.id))}"><h3>${escapeHtml(point.name)}</h3>
         <span class="distance">${formatDistance(point.distance)}</span><span class="away"> 🚶 away</span>
         ${tags.description ? `<p class="tags">📍 ${escapeHtml(tags.description)}</p>` : ""}
         ${badges ? `<p class="badges">${badges}</p>` : ""}
         ${meta ? `<p class="tags">${escapeHtml(meta)}</p>` : ""}
         <p><a target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a></p></li>`;
     }).join("");
+    resultsEl.querySelectorAll("li[data-point-id]").forEach((li) => {
+      li.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        const found = allPoints.find((p) => String(p.id) === li.dataset.pointId);
+        if (found) {
+          if (map) map.setView([found.lat, found.lon], Math.max(map.getZoom(), 16));
+          showCard(found);
+        }
+      });
+    });
     if (note) setStatus(note);
   }
 
@@ -212,14 +397,47 @@ if (typeof document !== "undefined") {
     if (!allPoints.length) return;
     const radius = Number(document.querySelector("#radius").value);
     const sorted = withDistances(origin);
-    // Keep every pin on the map, with distances from this origin.
     allPoints = sorted;
     const within = sorted.filter((point) => point.distance <= radius);
     render(within, radius > 100000 ? `💧 ${sorted.length} points · nearest to ${label} first` : `💧 ${within.length} within ${radius / 1000} km of ${label} · nearest first`);
   }
 
+  // ------------------------------------------------------------- data loading
+  function rowToPoint(row) {
+    return {
+      id: row.id, lat: row.lat, lon: row.lon, name: row.name,
+      status: row.status, origin: row.origin, score: row.score || 0,
+      displayName: row.display_name || "",
+      tags: {
+        description: row.description || "",
+        level: row.level || "",
+        temperature: (row.temperature || []).join(", "),
+        operator: row.operator || ""
+      },
+      distance: distanceMetres(currentOrigin, row)
+    };
+  }
+
   async function loadDataset() {
     setStatus("⏳ Loading…");
+    try {
+      // Graduation sweep first: unverified points older than 3 days at +3
+      // votes become verified. Fire and forget; the read below is what shows.
+      try { await sbRpc("refresh_verification", {}); } catch (error) { /* non-fatal */ }
+      const rows = await sbFetch("dispensers_public?select=*&order=id.asc");
+      if (!rows || !rows.length) throw new Error("Backend returned no points");
+      backendLive = true;
+      allPoints = rows.map(rowToPoint).sort((a, b) => a.distance - b.distance);
+      try {
+        const votes = await sbFetch(`votes?select=dispenser_id,vote&voter_key=eq.${encodeURIComponent(MY_KEY)}`);
+        myVotes = new Map((votes || []).map((v) => [v.dispenser_id, v.vote]));
+      } catch (error) { /* votes are optional decoration */ }
+      render(allPoints, `💧 ${allPoints.length} points · tap 📍 bottom-right for your location`);
+      return;
+    } catch (error) {
+      backendLive = false;
+    }
+    // Fallback: the bundled sheet snapshot, so the map still works offline.
     try {
       const response = await fetch("dispensers.json");
       if (!response.ok) throw new Error(`dispensers.json returned HTTP ${response.status}`);
@@ -227,13 +445,173 @@ if (typeof document !== "undefined") {
       allPoints = (data.points || [])
         .map((point) => ({ ...point, distance: distanceMetres(currentOrigin, point) }))
         .sort((a, b) => a.distance - b.distance);
-      render(allPoints, `💧 ${allPoints.length} points · 📄 Watercooler Datapoint sheet · tap 📍 bottom-right for your location`);
+      render(allPoints, `💧 ${allPoints.length} points · 📄 offline sheet snapshot (community features unavailable)`);
     } catch (error) {
       resultsEl.innerHTML = `<li class="error"><strong>List failed to load.</strong> ${escapeHtml(error.message)}. Check your connection and reload. No locations have been invented.</li>`;
       setStatus("⚠️ List failed to load. Reload.");
     }
   }
 
+  async function reloadPoints(keepId) {
+    try {
+      const rows = await sbFetch("dispensers_public?select=*&order=id.asc");
+      allPoints = rows.map(rowToPoint).sort((a, b) => a.distance - b.distance);
+      renderListOnly();
+      if (keepId != null) {
+        const found = allPoints.find((p) => p.id === keepId);
+        if (found) showCard(found);
+      }
+    } catch (error) {
+      setStatus(`⚠️ Refresh failed: ${error.message}`);
+    }
+  }
+
+  // ------------------------------------------------------------ add/edit form
+  const formEl = document.querySelector("#point-form");
+  const formState = {
+    mode: "add", pointId: null, lat: null, lon: null,
+    level: "", temps: new Set(), operator: ""
+  };
+  const LEVEL_CHIPS = ["B2", "B1", "1", "2", "3", "4", "5+", "Not sure"];
+  const TEMP_CHIPS = ["Cold", "Hot", "Room Temperature"];
+  const OPERATOR_CHIPS = ["NParks", "PA", "NLB", "SportSG", "NEA", "Town Council", "Other"];
+
+  function chipRow(el, values, selected, onPick, multi = false) {
+    el.innerHTML = values.map((v) =>
+      `<button type="button" class="chip ${selected.has(v) ? "chip-on" : ""}" data-chip="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join("");
+    el.querySelectorAll("[data-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => onPick(btn.dataset.chip));
+    });
+  }
+
+  function paintChips() {
+    chipRow(document.querySelector("#form-levels"), LEVEL_CHIPS,
+      new Set(formState.level ? [formState.level] : []),
+      (v) => { formState.level = formState.level === v ? "" : v; paintChips(); });
+    chipRow(document.querySelector("#form-temps"), TEMP_CHIPS, formState.temps,
+      (v) => {
+        if (formState.temps.has(v)) formState.temps.delete(v);
+        else if (formState.temps.size >= 2) { setFormError("Pick at most 2 temperatures."); return; }
+        else formState.temps.add(v);
+        paintChips();
+      }, true);
+    chipRow(document.querySelector("#form-operators"), OPERATOR_CHIPS,
+      new Set(formState.operator ? [formState.operator] : []),
+      (v) => {
+        formState.operator = v;
+        document.querySelector("#form-operator-text").value = v === "Other" ? "" : v;
+        paintChips();
+      });
+  }
+
+  function setFormError(msg) {
+    const el = document.querySelector("#form-error");
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+
+  function setFormCoords(lat, lon, label) {
+    formState.lat = lat; formState.lon = lon;
+    document.querySelector("#form-coords").textContent =
+      lat == null ? "No location picked yet" : `📌 ${label}: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  }
+
+  function openForm(mode, point = null) {
+    if (!backendLive) { setStatus("⚠️ Community features need the live backend."); return; }
+    formState.mode = mode;
+    formState.pointId = point ? point.id : null;
+    formState.temps = new Set();
+    formState.level = ""; formState.operator = "";
+    document.querySelector("#form-title").textContent = mode === "add" ? "➕ Add a water point" : "✏️ Edit water point";
+    document.querySelector("#form-name").value = point ? point.name : "";
+    document.querySelector("#form-desc").value = point ? (point.tags.description || "") : "";
+    document.querySelector("#form-operator-text").value = point ? (point.tags.operator || "") : "";
+    document.querySelector("#form-password").value = "";
+    document.querySelector("#form-displayname").value = (() => { try { return localStorage.getItem("sgwd_display_name") || ""; } catch (e) { return ""; } })();
+    document.querySelector("#form-displayname-row").hidden = mode !== "add";
+    document.querySelector("#form-captcha-row").hidden = mode !== "add";
+    document.querySelector("#form-delete").hidden = mode !== "edit";
+    document.querySelector("#form-submit").textContent = mode === "add" ? "Add point" : "Save changes";
+    if (point) {
+      formState.level = point.tags.level || "";
+      formState.operator = point.tags.operator || "";
+      (point.tags.temperature || "").split(",").map((s) => s.trim()).filter(Boolean)
+        .forEach((t) => { if (TEMP_CHIPS.includes(t)) formState.temps.add(t); });
+      setFormCoords(point.lat, point.lon, "Current spot");
+    } else {
+      setFormCoords(null, null, "");
+    }
+    setFormError("");
+    paintChips();
+    formEl.hidden = false;
+    if (mode === "add") newCaptcha("form");
+  }
+
+  function closeForm() { formEl.hidden = true; }
+
+  async function submitForm() {
+    const name = document.querySelector("#form-name").value.trim();
+    const desc = document.querySelector("#form-desc").value.trim();
+    const operator = document.querySelector("#form-operator-text").value.trim() || formState.operator;
+    const password = document.querySelector("#form-password").value;
+    const displayName = document.querySelector("#form-displayname").value.trim();
+    setFormError("");
+    if (!name) return setFormError("Give the point a name.");
+    if (formState.lat == null) return setFormError("Pick a location: use 📍 My location or 🎯 Map centre.");
+    if (password.length < 6) return setFormError("Set an edit password of at least 6 characters. You need it to edit or delete this point later. There is no reset.");
+    const payload = {
+      p_name: name, p_description: desc, p_level: formState.level,
+      p_temperature: [...formState.temps], p_operator: operator,
+      p_lat: formState.lat, p_lon: formState.lon
+    };
+    try {
+      if (formState.mode === "add") {
+        if (!captchaState.form) return setFormError("CAPTCHA not ready yet.");
+        const answer = document.querySelector("#form-captcha-a").value.trim();
+        const newId = await sbRpc("add_dispenser", {
+          ...payload, p_password: password, p_device_key: MY_KEY,
+          p_display_name: displayName,
+          p_challenge: captchaState.form, p_captcha_answer: answer
+        });
+        if (displayName) { try { localStorage.setItem("sgwd_display_name", displayName); } catch (e) {} }
+        closeForm();
+        setStatus("✅ Point added. It stays 🕓 unverified for at least 3 days, then needs +3 votes to graduate.");
+        await reloadPoints(newId);
+      } else {
+        const rows = await sbRpc("edit_dispenser", { ...payload, p_id: formState.pointId, p_password: password });
+        const row = Array.isArray(rows) ? rows[0] : rows;
+        if (!row || !row.saved) return setFormError(`⚠️ ${(row && row.error) || "Save failed"}`);
+        closeForm();
+        setStatus(row.reset_to_unverified
+          ? "✅ Saved. Name or location changed, so the point is 🕓 unverified again for 3 days."
+          : "✅ Saved.");
+        await reloadPoints(formState.pointId);
+      }
+    } catch (error) {
+      setFormError(`⚠️ ${error.message}`);
+      if (formState.mode === "add") newCaptcha("form");
+    }
+  }
+
+  async function deleteFromForm() {
+    const password = document.querySelector("#form-password").value;
+    if (password.length < 6) return setFormError("Enter the point's edit password to delete it.");
+    if (!window.confirm("Delete this point? It will be removed from the map.")) return;
+    try {
+      const rows = await sbRpc("delete_dispenser", { p_id: formState.pointId, p_password: password });
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (!row || !row.saved) return setFormError(`⚠️ ${(row && row.error) || "Delete failed"}`);
+      closeForm();
+      cardEl.hidden = true;
+      selectedPoint = null;
+      setStatus("🗑️ Point deleted.");
+      await reloadPoints(null);
+    } catch (error) {
+      setFormError(`⚠️ ${error.message}`);
+    }
+  }
+
+  // ------------------------------------------------------------------ wiring
   locateBtn.addEventListener("click", () => {
     if (!navigator.geolocation) {
       setStatus("⚠️ No geolocation. Pick an area chip.");
@@ -247,9 +625,7 @@ if (typeof document !== "undefined") {
         setStatus(`📍 You · ±${Math.round(coords.accuracy)} m`);
         search(origin, `you (accuracy about ${Math.round(coords.accuracy)} m)`);
       },
-      (error) => {
-        setStatus(`⚠️ Location unavailable. Pick an area chip.`);
-      },
+      () => { setStatus("⚠️ Location unavailable. Pick an area chip."); },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   });
@@ -272,6 +648,28 @@ if (typeof document !== "undefined") {
   const listPanel = document.querySelector("#list-panel");
   document.querySelector("#list-toggle").addEventListener("click", () => { listPanel.hidden = !listPanel.hidden; });
   document.querySelector("#list-close").addEventListener("click", () => { listPanel.hidden = true; });
+  document.querySelector("#radius").addEventListener("change", renderListOnly);
+
+  document.querySelector("#add-toggle").addEventListener("click", () => openForm("add"));
+  document.querySelector("#form-close").addEventListener("click", closeForm);
+  document.querySelector("#form-submit").addEventListener("click", submitForm);
+  document.querySelector("#form-delete").addEventListener("click", deleteFromForm);
+  document.querySelector("#form-use-gps").addEventListener("click", () => {
+    if (!navigator.geolocation) return setFormError("No geolocation on this device.");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => setFormCoords(coords.latitude, coords.longitude, "📍 My location"),
+      () => setFormError("Location unavailable. Try 🎯 Map centre."),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  });
+  document.querySelector("#form-use-centre").addEventListener("click", () => {
+    if (!map) return setFormError("Map not loaded.");
+    const c = map.getCenter();
+    setFormCoords(c.lat, c.lng, "🎯 Map centre");
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target && event.target.id === "comment-post" && selectedPoint) postComment(selectedPoint);
+  });
 
   loadDataset();
 
