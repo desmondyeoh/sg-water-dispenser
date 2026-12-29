@@ -168,6 +168,7 @@ if (typeof document !== "undefined") {
   let backendLive = false; // true when points came from Supabase
   let myVotes = new Map(); // dispenser_id -> +1 / -1
   let selectedPoint = null;
+  let cardOpenedAt = 0; // guards the map click that opens a card from closing it
 
   const pinSvg = (fill1, fill2, opacity) => `<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true" opacity="${opacity}"><defs><linearGradient id="pinGrad${fill1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fill1}"/><stop offset="1" stop-color="${fill2}"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad${fill1})" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>`;
   const pinIcon = window.L ? L.divIcon({
@@ -377,6 +378,7 @@ if (typeof document !== "undefined") {
   // ------------------------------------------------------------- detail card
   async function showCard(point) {
     selectedPoint = point;
+    cardOpenedAt = Date.now();
     const tags = point.tags || {};
     const badges = tempBadges(tags.temperature)
       .map((label) => `<span class="badge ${badgeKind(label)}">${escapeHtml(label)}</span>`).join("");
@@ -1110,7 +1112,16 @@ if (typeof document !== "undefined") {
   document.querySelector("#pick-cancel").addEventListener("click", () => exitPickMode(false));
   if (map) {
     map.on("click", (event) => {
-      if (!formEl.hidden) setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
+      if (!formEl.hidden) {
+        setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
+        return;
+      }
+      // Tapping the map outside the detail card closes it. A pin tap also
+      // reaches this handler, so ignore the click that just opened the card.
+      if (!cardEl.hidden && Date.now() - cardOpenedAt > 350) {
+        cardEl.hidden = true;
+        selectedPoint = null;
+      }
     });
   }
   document.addEventListener("click", (event) => {
