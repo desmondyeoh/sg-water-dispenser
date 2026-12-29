@@ -61,8 +61,32 @@ function distanceMetres(a, b) {
 }
 
 function formatDistance(metres) {
-  return metres < 1000 ? `${Math.round(metres)} m` : `${(metres / 1000).toFixed(1)} km`;
+  // Distances are straight-line, so they are always shown as approximate.
+  return metres < 1000 ? `~${Math.round(metres)} m` : `~${(metres / 1000).toFixed(1)} km`;
 }
+
+// The search origin is a single object: { type: "gps" | "place" | "centre",
+// lat, lon, name?, accuracy? }. Its label is what the UI shows in the origin
+// chip and the list header, so distances are never silently attributed to
+// the user's real location.
+function originLabel(origin) {
+  if (!origin) return "From map centre";
+  if (origin.type === "gps") return "Near you";
+  if (origin.type === "place") return `Near ${origin.name || "selected place"}`;
+  return "From map centre";
+}
+
+function countActiveFilters(f) {
+  return (f.temp ? 1 : 0) + (f.radius < 999999 ? 1 : 0);
+}
+
+const AREAS = [
+  { name: "City Hall", lat: 1.2903, lon: 103.8520 },
+  { name: "Central SG", lat: 1.3521, lon: 103.8198 },
+  { name: "Woodlands", lat: 1.4382, lon: 103.7891 },
+  { name: "Jurong East", lat: 1.3329, lon: 103.7436 },
+  { name: "Tampines", lat: 1.3526, lon: 103.9447 }
+];
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({
@@ -120,7 +144,7 @@ function badgeKind(label) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges, badgeKind };
+  module.exports = { distanceMetres, formatDistance, escapeHtml, overpassQuery, normalise, tempBadges, badgeKind, originLabel, countActiveFilters, AREAS };
 }
 
 if (typeof document !== "undefined") {
@@ -131,7 +155,11 @@ if (typeof document !== "undefined") {
   let map = null;
   let markers = null;
   let originMarker = null;
-  let currentOrigin = { ...SINGAPORE };
+  // Single source of truth for where distances are measured from. Starts as
+  // the map centre and is labelled as such; it is never silently the user's
+  // location. previousOrigin powers "clear search returns to previous".
+  let currentOrigin = { type: "centre", lat: SINGAPORE.lat, lon: SINGAPORE.lon };
+  let previousOrigin = null;
   let backendLive = false; // true when points came from Supabase
   let myVotes = new Map(); // dispenser_id -> +1 / -1
   let selectedPoint = null;
@@ -230,15 +258,91 @@ if (typeof document !== "undefined") {
 
   function setStatus(text) { statusEl.textContent = text; }
 
-  function showOrigin(origin, accuracy) {
-    currentOrigin = origin;
+  const originChipEl = document.querySelector("#origin-chip");
+  const listOriginEl = document.querySelector("#list-origin");
+  const contextRowEl = document.querySelector("#context-row");
+  const searchAreaBtn = document.querySelector("#search-area");
+
+  function drawOriginMarker() {
     if (!map) return;
-    if (originMarker) originMarker.remove();
-    originMarker = L.layerGroup([
-      L.circleMarker([origin.lat, origin.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
-      ...(accuracy ? [L.circle([origin.lat, origin.lon], { radius: accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
-    ]).addTo(map);
-    map.setView([origin.lat, origin.lon], 15);
+    if (originMarker) { originMarker.remove(); originMarker = null; }
+    if (currentOrigin.type === "gps") {
+      originMarker = L.layerGroup([
+        L.circleMarker([currentOrigin.lat, currentOrigin.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
+        ...(currentOrigin.accuracy ? [L.circle([currentOrigin.lat, currentOrigin.lon], { radius: currentOrigin.accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
+      ]).addTo(map);
+    } else {
+      // Place and centre origins get a quiet target ring, not a "you" dot.
+      originMarker = L.circleMarker([currentOrigin.lat, currentOrigin.lon], {
+        radius: 9, color: "#0b86c4", weight: 2.5, fillColor: "#2dd4ee", fillOpacity: 0.35
+      }).addTo(map);
+    }
+  }
+
+  function originShortLabel() {
+    if (currentOrigin.type === "gps") return "you";
+    if (currentOrigin.type === "place") return currentOrigin.name || "selected place";
+    return "map centre";
+  }
+
+  function updateOriginUI() {
+    const label = originLabel(currentOrigin);
+    if (listOriginEl) listOriginEl.textContent = `· ${label}`;
+    const filtersOrigin = document.querySelector("#filters-origin-label");
+    if (filtersOrigin) filtersOrigin.textContent = originShortLabel();
+    if (originChipEl) {
+      const clearable = currentOrigin.type !== "centre" || !!previousOrigin;
+      originChipEl.innerHTML = `${escapeHtml(label)}${clearable ? ` <button type="button" id="origin-clear" aria-label="Clear origin">✕</button>` : ""}`;
+      const clearBtn = document.querySelector("#origin-clear");
+      if (clearBtn) clearBtn.addEventListener("click", clearOriginToPrevious);
+    }
+    updateContextRow();
+  }
+
+  function updateContextRow() {
+    if (!contextRowEl) return;
+    const pillsEl = document.querySelector("#active-pills");
+    const pills = [];
+    if (filters.radius < 999999) pills.push({ kind: "radius", text: `Within ${filters.radius / 1000} km` });
+    if (filters.temp) pills.push({ kind: "temp", text: filters.temp === "Room Temperature" ? "Room temp" : filters.temp });
+    if (pillsEl) {
+      pillsEl.innerHTML = pills.map((p) =>
+        `<span class="active-pill">${escapeHtml(p.text)} <button type="button" data-clear-filter="${p.kind}" aria-label="Remove filter">✕</button></span>`).join("");
+      pillsEl.querySelectorAll("[data-clear-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.clearFilter === "radius") setRadius(999999); else setTemp("");
+        });
+      });
+    }
+    const showArea = !!(searchAreaBtn && !searchAreaBtn.hidden);
+    const originWorthShowing = currentOrigin.type !== "centre" || !!previousOrigin;
+    contextRowEl.hidden = !(originWorthShowing || pills.length || showArea);
+    if (originChipEl) originChipEl.style.display = originWorthShowing ? "" : "none";
+  }
+
+  // Set a new origin, remember the old one, refresh marker, chip and list.
+  function applyOrigin(next, { moveMap = true, zoom = null, note = "" } = {}) {
+    previousOrigin = currentOrigin;
+    currentOrigin = next;
+    drawOriginMarker();
+    updateOriginUI();
+    if (moveMap && map) map.setView([next.lat, next.lon], zoom ?? Math.max(map.getZoom(), next.type === "gps" ? 15 : 13));
+    renderListOnly(note);
+  }
+
+  function clearOriginToPrevious() {
+    const target = previousOrigin || { type: "centre", lat: SINGAPORE.lat, lon: SINGAPORE.lon };
+    previousOrigin = null;
+    currentOrigin = target;
+    const input = document.querySelector("#search-box");
+    if (input) input.value = "";
+    const clearBtn = document.querySelector("#search-clear");
+    if (clearBtn) clearBtn.hidden = true;
+    hideSuggestions();
+    drawOriginMarker();
+    updateOriginUI();
+    if (map) map.setView([target.lat, target.lon], Math.max(map.getZoom(), 12));
+    renderListOnly();
   }
 
   let allPoints = [];
@@ -293,7 +397,7 @@ if (typeof document !== "undefined") {
       <div class="sheet-handle" aria-hidden="true"></div>
       <button id="card-close" type="button" aria-label="Close">✕</button>
       <h3>${escapeHtml(point.name)}</h3>
-      <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">🚶 away</span></div>
+      <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
       ${badges ? `<p class="badges">${badges}</p>` : ""}
       ${rows.join("")}
       <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
@@ -398,34 +502,32 @@ if (typeof document !== "undefined") {
   }
 
   // One filter set drives pins, list and count together, so the three can
-  // never disagree (design review fix).
-  const filters = { temp: "", query: "" };
+  // never disagree (design review fix). Search text is NOT a filter: it
+  // drives the suggestions dropdown (areas change the origin, dispensers
+  // open their card), which keeps "search a place" and "filter by name"
+  // from being confused.
+  const filters = { temp: "", radius: 999999 };
   function applyFilters(points) {
     return points.filter((point) => {
       if (filters.temp) {
         const temps = String((point.tags || {}).temperature || "").split(",").map((s) => s.trim());
         if (!temps.includes(filters.temp)) return false;
       }
-      if (filters.query) {
-        const hay = `${point.name} ${(point.tags || {}).description || ""} ${(point.tags || {}).operator || ""}`.toLowerCase();
-        if (!hay.includes(filters.query)) return false;
-      }
       return true;
     });
   }
 
   function renderListOnly(note = "") {
-    const radius = Number(document.querySelector("#radius").value);
     const sorted = withDistances(currentOrigin);
-    const within = applyFilters(sorted).filter((point) => point.distance <= radius);
+    const within = applyFilters(sorted).filter((point) => point.distance <= filters.radius);
     render(within, note);
   }
 
   function render(points, note = "") {
     drawPins(points);
-    if (countEl) countEl.textContent = `💧 ${points.length} points`;
+    if (countEl) countEl.textContent = `${points.length} points`;
     if (!points.length) {
-      resultsEl.innerHTML = `<li>🚫 No points match. Try 🎯 All, or clear the search and filters.</li>`;
+      resultsEl.innerHTML = `<li>No points match. Try a wider radius, or clear the filters.</li>`;
       if (note) setStatus(note);
       return;
     }
@@ -440,7 +542,7 @@ if (typeof document !== "undefined") {
         isCommunity(point) && point.score ? `👍 ${point.score > 0 ? "+" : ""}${point.score}` : ""
       ].filter(Boolean).join(" · ");
       return `<li data-point-id="${escapeHtml(String(point.id))}"><h3>${escapeHtml(point.name)}</h3>
-        <span class="distance">${formatDistance(point.distance)}</span><span class="away"> 🚶 away</span>
+        <span class="distance">${formatDistance(point.distance)}</span><span class="away"> away</span>
         ${tags.description ? `<p class="tags">📍 ${escapeHtml(tags.description)}</p>` : ""}
         ${badges ? `<p class="badges">${badges}</p>` : ""}
         ${meta ? `<p class="tags">${escapeHtml(meta)}</p>` : ""}
@@ -449,9 +551,12 @@ if (typeof document !== "undefined") {
     resultsEl.querySelectorAll("li[data-point-id]").forEach((li) => {
       li.addEventListener("click", (event) => {
         if (event.target.closest("a")) return;
-        const found = allPoints.find((p) => String(p.id) === li.dataset.pointId);
-        if (found) {
+        const base = allPoints.find((p) => String(p.id) === li.dataset.pointId);
+        if (base) {
+          const found = { ...base, distance: distanceMetres(currentOrigin, base) };
           listPanel.hidden = true; // the card opens under the panel otherwise
+          const lt = document.querySelector("#list-toggle-label");
+          if (lt) lt.textContent = "List";
           if (map) map.setView([found.lat, found.lon], Math.max(map.getZoom(), 16));
           showCard(found);
         }
@@ -464,16 +569,6 @@ if (typeof document !== "undefined") {
     return allPoints
       .map((point) => ({ ...point, distance: distanceMetres(origin, point) }))
       .sort((a, b) => a.distance - b.distance);
-  }
-
-  async function search(origin, label) {
-    if (!allPoints.length) await loadDataset();
-    if (!allPoints.length) return;
-    allPoints = withDistances(origin);
-    const radius = Number(document.querySelector("#radius").value);
-    renderListOnly(radius > 100000
-      ? `💧 Points sorted by distance to ${label}`
-      : `💧 Points within ${radius / 1000} km of ${label} · nearest first`);
   }
 
   // ------------------------------------------------------------- data loading
@@ -506,7 +601,7 @@ if (typeof document !== "undefined") {
         const votes = await sbFetch(`votes?select=dispenser_id,vote&voter_key=eq.${encodeURIComponent(MY_KEY)}`);
         myVotes = new Map((votes || []).map((v) => [v.dispenser_id, v.vote]));
       } catch (error) { /* votes are optional decoration */ }
-      render(allPoints, `💧 ${allPoints.length} points · tap 📍 bottom-right for your location`);
+      render(allPoints, `${allPoints.length} points · distances from map centre · use Near me or search for a place`);
       return;
     } catch (error) {
       backendLive = false;
@@ -519,7 +614,7 @@ if (typeof document !== "undefined") {
       allPoints = (data.points || [])
         .map((point) => ({ ...point, distance: distanceMetres(currentOrigin, point) }))
         .sort((a, b) => a.distance - b.distance);
-      render(allPoints, `💧 ${allPoints.length} points · 📄 offline sheet snapshot (community features unavailable)`);
+      render(allPoints, `${allPoints.length} points · offline sheet snapshot (community features unavailable)`);
     } catch (error) {
       resultsEl.innerHTML = `<li class="error"><strong>List failed to load.</strong> ${escapeHtml(error.message)}. Check your connection and reload. No locations have been invented.</li>`;
       setStatus("⚠️ List failed to load. Reload.");
@@ -779,55 +874,196 @@ if (typeof document !== "undefined") {
   }
 
   // ------------------------------------------------------------------ wiring
+  // Near me: GPS becomes the origin, labelled "Near you". Denial is handled
+  // gracefully: the previous origin stays and the status explains the options.
   locateBtn.addEventListener("click", () => {
     if (!navigator.geolocation) {
-      setStatus("⚠️ No geolocation. Pick an area chip.");
+      setStatus("Location is not available on this device. Search for a place instead.");
       return;
     }
-    setStatus("📍 Locating…");
+    setStatus("Locating…");
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        const origin = { lat: coords.latitude, lon: coords.longitude };
-        showOrigin(origin, coords.accuracy);
-        setStatus(`📍 You · ±${Math.round(coords.accuracy)} m`);
-        search(origin, `you (accuracy about ${Math.round(coords.accuracy)} m)`);
+        applyOrigin(
+          { type: "gps", lat: coords.latitude, lon: coords.longitude, accuracy: coords.accuracy },
+          { note: `Near you · GPS ±${Math.round(coords.accuracy)} m · nearest first` });
       },
-      () => { setStatus("⚠️ Location unavailable. Pick an area chip."); },
+      () => { setStatus("Location unavailable. Permission may be off. Search for a place, or pan the map and tap Search this area."); },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   });
 
-  document.querySelector("#search-centre").addEventListener("click", () => {
-    const centre = map ? map.getCenter() : currentOrigin;
-    const origin = { lat: centre.lat, lon: centre.lng ?? centre.lon };
-    showOrigin(origin);
-    search(origin, "the map centre");
-  });
+  // ------------------------------------------------------- unified search
+  // One search box, two kinds of result: Areas (change the origin, the same
+  // code path the old area shortcut buttons used, so results are identical)
+  // and Water dispensers (focus the point and open its card).
+  const searchInput = document.querySelector("#search-box");
+  const searchClearBtn = document.querySelector("#search-clear");
+  const suggestEl = document.querySelector("#suggest");
 
-  document.querySelectorAll("[data-area]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const [lat, lon] = button.dataset.area.split(",").map(Number);
-      showOrigin({ lat, lon });
-      search({ lat, lon }, button.textContent);
+  function hideSuggestions() { if (suggestEl) suggestEl.hidden = true; }
+
+  function buildSuggestions() {
+    if (!suggestEl) return;
+    const q = searchInput.value.trim().toLowerCase();
+    const areas = AREAS.filter((a) => !q || a.name.toLowerCase().includes(q));
+    const points = q
+      ? withDistances(currentOrigin).filter((p) => {
+          const hay = `${p.name} ${(p.tags || {}).description || ""} ${(p.tags || {}).operator || ""}`.toLowerCase();
+          return hay.includes(q);
+        }).slice(0, 8)
+      : [];
+    let html = "";
+    if (areas.length) {
+      html += `<p class="suggest-head">Areas</p>` + areas.map((a) =>
+        `<button type="button" class="suggest-item" data-kind="area" data-name="${escapeHtml(a.name)}">
+           <span class="suggest-name">${escapeHtml(a.name)}</span><span class="suggest-sub">Area · set as origin</span>
+         </button>`).join("");
+    }
+    if (points.length) {
+      html += `<p class="suggest-head">Water dispensers</p>` + points.map((p) =>
+        `<button type="button" class="suggest-item" data-kind="point" data-id="${escapeHtml(String(p.id))}">
+           <span class="suggest-name">${escapeHtml(p.name)}</span><span class="suggest-sub">${formatDistance(p.distance)} · ${escapeHtml((p.tags || {}).operator || "Water point")}</span>
+         </button>`).join("");
+    }
+    if (!html) html = `<p class="suggest-empty">No matches. Try a town name (e.g. Tampines) or a dispenser name.</p>`;
+    suggestEl.innerHTML = html;
+    suggestEl.hidden = false;
+  }
+
+  function selectArea(name) {
+    const area = AREAS.find((a) => a.name === name);
+    if (!area) return;
+    searchInput.value = area.name;
+    searchClearBtn.hidden = false;
+    hideSuggestions();
+    applyOrigin(
+      { type: "place", name: area.name, lat: area.lat, lon: area.lon },
+      { zoom: 13, note: `Near ${area.name} · nearest first` });
+  }
+
+  function selectPoint(id) {
+    const fresh = withDistances(currentOrigin).find((p) => String(p.id) === String(id));
+    if (!fresh) return;
+    hideSuggestions();
+    listPanel.hidden = true;
+    const lt = document.querySelector("#list-toggle-label");
+    if (lt) lt.textContent = "List";
+    if (map) map.setView([fresh.lat, fresh.lon], Math.max(map.getZoom(), 16));
+    showCard(fresh);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("focus", buildSuggestions);
+    searchInput.addEventListener("input", () => {
+      searchClearBtn.hidden = !searchInput.value;
+      buildSuggestions();
     });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { hideSuggestions(); searchInput.blur(); }
+    });
+  }
+  if (suggestEl) {
+    suggestEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-kind]");
+      if (!btn) return;
+      if (btn.dataset.kind === "area") selectArea(btn.dataset.name);
+      else selectPoint(btn.dataset.id);
+    });
+  }
+  if (searchClearBtn) {
+    searchClearBtn.addEventListener("click", () => {
+      if (currentOrigin.type === "place") clearOriginToPrevious();
+      else { searchInput.value = ""; searchClearBtn.hidden = true; hideSuggestions(); }
+    });
+  }
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".search-wrap")) hideSuggestions();
   });
 
-  const listPanel = document.querySelector("#list-panel");
-  document.querySelector("#list-toggle").addEventListener("click", () => { listPanel.hidden = !listPanel.hidden; });
-  document.querySelector("#list-close").addEventListener("click", () => { listPanel.hidden = true; });
-  document.querySelector("#radius").addEventListener("change", () => renderListOnly());
-  document.querySelector("#search-box").addEventListener("input", (event) => {
-    filters.query = event.target.value.trim().toLowerCase();
+  // ------------------------------------------------------------ filters
+  const filterSheet = document.querySelector("#filter-sheet");
+  const filtersBtn = document.querySelector("#filters-btn");
+  const filtersBadge = document.querySelector("#filters-badge");
+
+  function paintFilterChips() {
+    document.querySelectorAll("[data-radius]").forEach((chip) =>
+      chip.classList.toggle("chip-on", Number(chip.dataset.radius) === filters.radius));
+    document.querySelectorAll("#temp-chips [data-temp]").forEach((chip) =>
+      chip.classList.toggle("chip-on", (chip.dataset.temp || "") === filters.temp));
+  }
+
+  function updateFilterBadge() {
+    const n = countActiveFilters(filters);
+    if (filtersBadge) { filtersBadge.hidden = n === 0; filtersBadge.textContent = String(n); }
+    updateContextRow();
+  }
+
+  function setRadius(value) {
+    filters.radius = value;
+    paintFilterChips();
+    updateFilterBadge();
     renderListOnly();
+  }
+
+  function setTemp(value) {
+    filters.temp = value;
+    paintFilterChips();
+    updateFilterBadge();
+    renderListOnly();
+  }
+
+  function openFilters() {
+    if (filterSheet) filterSheet.hidden = false;
+    if (filtersBtn) filtersBtn.setAttribute("aria-expanded", "true");
+  }
+  function closeFilters() {
+    if (filterSheet) filterSheet.hidden = true;
+    if (filtersBtn) filtersBtn.setAttribute("aria-expanded", "false");
+  }
+  if (filtersBtn) filtersBtn.addEventListener("click", () => {
+    if (filterSheet && filterSheet.hidden) openFilters(); else closeFilters();
   });
-  document.querySelectorAll(".filter-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      filters.temp = chip.dataset.temp || "";
-      document.querySelectorAll(".filter-chip").forEach((c) =>
-        c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
-      renderListOnly();
+  const filtersCloseBtn = document.querySelector("#filters-close");
+  if (filtersCloseBtn) filtersCloseBtn.addEventListener("click", closeFilters);
+  const filtersDoneBtn = document.querySelector("#filters-done");
+  if (filtersDoneBtn) filtersDoneBtn.addEventListener("click", closeFilters);
+  document.querySelectorAll("[data-radius]").forEach((chip) =>
+    chip.addEventListener("click", () => setRadius(Number(chip.dataset.radius))));
+  document.querySelectorAll("#temp-chips [data-temp]").forEach((chip) =>
+    chip.addEventListener("click", () => setTemp(chip.dataset.temp || "")));
+  const filtersResetBtn = document.querySelector("#filters-reset");
+  if (filtersResetBtn) filtersResetBtn.addEventListener("click", () => { setRadius(999999); setTemp(""); });
+
+  // ------------------------------------------------------------ list toggle
+  const listPanel = document.querySelector("#list-panel");
+  const listToggleLabel = document.querySelector("#list-toggle-label");
+  document.querySelector("#list-toggle").addEventListener("click", () => {
+    listPanel.hidden = !listPanel.hidden;
+    if (listToggleLabel) listToggleLabel.textContent = listPanel.hidden ? "List" : "Map";
+  });
+  document.querySelector("#list-close").addEventListener("click", () => {
+    listPanel.hidden = true;
+    if (listToggleLabel) listToggleLabel.textContent = "List";
+  });
+
+  // -------------------------------------------- "Search this area" on pan
+  if (map) {
+    map.on("moveend", () => {
+      const c = map.getCenter();
+      searchAreaBtn.hidden = distanceMetres(currentOrigin, { lat: c.lat, lon: c.lng }) <= 300;
+      updateContextRow();
     });
-  });
+  }
+  if (searchAreaBtn) {
+    searchAreaBtn.addEventListener("click", () => {
+      if (!map) return;
+      const c = map.getCenter();
+      searchAreaBtn.hidden = true;
+      applyOrigin({ type: "centre", lat: c.lat, lon: c.lng },
+        { moveMap: false, note: "From map centre · nearest first" });
+    });
+  }
 
   document.querySelector("#add-fab").addEventListener("click", () => openForm("add"));
   document.querySelector("#form-close").addEventListener("click", closeForm);
@@ -861,6 +1097,10 @@ if (typeof document !== "undefined") {
     if (event.target && event.target.id === "comment-post" && selectedPoint) postComment(selectedPoint);
   });
 
+  drawOriginMarker();
+  updateOriginUI();
+  paintFilterChips();
+  updateFilterBadge();
   loadDataset();
 
   if ("serviceWorker" in navigator) {
