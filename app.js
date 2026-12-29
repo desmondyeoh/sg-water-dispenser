@@ -510,10 +510,27 @@ if (typeof document !== "undefined") {
     el.hidden = !msg;
   }
 
+  let formPin = null;
   function setFormCoords(lat, lon, label) {
     formState.lat = lat; formState.lon = lon;
     document.querySelector("#form-coords").textContent =
       lat == null ? "No location picked yet" : `📌 ${label}: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    if (map && lat != null) {
+      if (!formPin) {
+        formPin = L.marker([lat, lon], { icon: pinIcon, draggable: true, zIndexOffset: 1000 }).addTo(map);
+        formPin.on("dragend", () => {
+          const p = formPin.getLatLng();
+          setFormCoords(p.lat, p.lng, "Pin moved");
+        });
+      } else {
+        formPin.setLatLng([lat, lon]);
+      }
+    }
+  }
+
+  function clearFormPin() {
+    if (formPin && map) { map.removeLayer(formPin); }
+    formPin = null;
   }
 
   function openForm(mode, point = null) {
@@ -538,6 +555,10 @@ if (typeof document !== "undefined") {
       (point.tags.temperature || "").split(",").map((s) => s.trim()).filter(Boolean)
         .forEach((t) => { if (TEMP_CHIPS.includes(t)) formState.temps.add(t); });
       setFormCoords(point.lat, point.lon, "Current spot");
+      if (map) map.setView([point.lat, point.lon], Math.max(map.getZoom(), 16));
+    } else if (map) {
+      const c = map.getCenter();
+      setFormCoords(c.lat, c.lng, "Map centre · drag the pin to the exact spot");
     } else {
       setFormCoords(null, null, "");
     }
@@ -547,7 +568,7 @@ if (typeof document !== "undefined") {
     if (mode === "add") newCaptcha("form");
   }
 
-  function closeForm() { formEl.hidden = true; }
+  function closeForm() { formEl.hidden = true; clearFormPin(); }
 
   async function submitForm() {
     const name = document.querySelector("#form-name").value.trim();
@@ -667,6 +688,11 @@ if (typeof document !== "undefined") {
     const c = map.getCenter();
     setFormCoords(c.lat, c.lng, "🎯 Map centre");
   });
+  if (map) {
+    map.on("click", (event) => {
+      if (!formEl.hidden) setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
+    });
+  }
   document.addEventListener("click", (event) => {
     if (event.target && event.target.id === "comment-post" && selectedPoint) postComment(selectedPoint);
   });
