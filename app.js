@@ -161,7 +161,28 @@ if (typeof document !== "undefined") {
     const darkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const pmUrl = "https://api.protomaps.com/tiles/v4/{z}/{x}/{y}.mvt?key=33d1ef9df56ee5ad";
     if (window.protomapsL) {
-      protomapsL.leafletLayer({ url: pmUrl, flavor: darkMode ? "dark" : "light", lang: "en" }).addTo(map);
+      const pmLayer = protomapsL.leafletLayer({ url: pmUrl, flavor: darkMode ? "dark" : "light", lang: "en" });
+      // The stock Protomaps flavours have no POI label rules at all, so mall
+      // names that exist in the tile data (e.g. The Woodleigh Mall) never
+      // show. Add a rule for major POIs: malls, stations, hospitals, schools.
+      try {
+        const rules = pmLayer.labelRules || (pmLayer.painter && pmLayer.painter.labelRules);
+        if (rules && protomapsL.CenteredTextSymbolizer) {
+          rules.push({
+            dataLayer: "pois",
+            symbolizer: new protomapsL.CenteredTextSymbolizer({
+              labelProps: ["name:en", "name"],
+              fill: darkMode ? "#e8eef2" : "#3d5a68",
+              stroke: darkMode ? "#16232b" : "#ffffff",
+              width: 2, lineHeight: 1.3, font: "600 12px sans-serif"
+            }),
+            minzoom: 15,
+            filter: (z, f) => !!(f.props && ["mall", "station", "hospital", "school"].includes(f.props.kind))
+          });
+          if (pmLayer.clearLayout) pmLayer.clearLayout();
+        }
+      } catch (e) { /* stock labels still work without the POI rule */ }
+      pmLayer.addTo(map);
     } else if (darkMode) {
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 16,
