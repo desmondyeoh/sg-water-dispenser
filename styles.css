@@ -13,9 +13,10 @@
   --shadow:0 8px 28px rgba(11,59,77,.18);
   --radius:24px;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--surface)}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--surface);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #map{position:fixed;inset:0;height:100dvh;width:100%;z-index:0;background:#dfeef4;-webkit-touch-callout:none}
 .water-pin{background:none;border:none}
 .water-pin svg{display:block;filter:drop-shadow(0 3px 6px rgba(11,59,77,.35))}
@@ -42,7 +43,12 @@ body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,s
 .searchbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 34px);left:12px;right:12px;z-index:1100;display:flex;gap:8px;align-items:flex-start}
 .search-wrap{position:relative;flex:1 1 auto;min-width:0}
 .search-wrap .search-icon{position:absolute;left:15px;top:15px;color:var(--muted);pointer-events:none}
-#search-box{width:100%;background:var(--glass);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);color:var(--ink);border:1px solid var(--glass-border);font:inherit;font-weight:600;font-size:.98rem;padding:13px 42px 13px 42px;border-radius:999px;box-shadow:var(--shadow);min-height:50px;-webkit-appearance:none;appearance:none}
+#search-box{width:100%;background:var(--glass);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);color:var(--ink);border:1px solid var(--glass-border);font:inherit;font-weight:600;font-size:.95rem;padding:13px 40px 13px 41px;border-radius:999px;box-shadow:var(--shadow);min-height:50px;-webkit-appearance:none;appearance:none}
+@media (max-width:430px){
+  /* Icon-only Filters on narrow phones so the search placeholder fits. */
+  #filters-btn{padding:13px 14px}
+  #filters-btn .filters-label{display:none}
+}
 #search-box::placeholder{color:var(--muted)}
 #search-clear{position:absolute;right:6px;top:6px;width:38px;height:38px;border-radius:50%;border:none;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
 #search-clear[hidden]{display:none}

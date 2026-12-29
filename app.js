@@ -1221,6 +1221,12 @@ if (typeof document !== "undefined") {
   document.addEventListener("click", (event) => {
     if (event.target && event.target.id === "comment-post" && selectedPoint) postComment(selectedPoint);
   });
+  // No text selection anywhere outside form fields: on iOS a double-tap
+  // was selecting the zoom control's "+" and popping the Copy callout
+  // mid-gesture (reported on device with a screenshot, 29 Dec).
+  document.addEventListener("selectstart", (event) => {
+    if (!event.target.closest || !event.target.closest("input, textarea")) event.preventDefault();
+  });
 
   drawOriginMarker();
   updateOriginUI();
