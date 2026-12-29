@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--surface)}
-#map{position:fixed;inset:0;height:100dvh;width:100%;z-index:0;background:#dfeef4}
+#map{position:fixed;inset:0;height:100dvh;width:100%;z-index:0;background:#dfeef4;-webkit-touch-callout:none}
 .water-pin{background:none;border:none}
 .water-pin svg{display:block;filter:drop-shadow(0 3px 6px rgba(11,59,77,.35))}
 .leaflet-control-attribution{font-size:9px!important;max-width:62vw;background:rgba(255,255,255,.7)!important}

@@ -169,6 +169,7 @@ if (typeof document !== "undefined") {
   let myVotes = new Map(); // dispenser_id -> +1 / -1
   let selectedPoint = null;
   let cardOpenedAt = 0; // guards the map click that opens a card from closing it
+  let lastHoldZoomAt = 0; // guards the click a hold-zoom gesture ends with
 
   const pinSvg = (fill1, fill2, opacity) => `<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true" opacity="${opacity}"><defs><linearGradient id="pinGrad${fill1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fill1}"/><stop offset="1" stop-color="${fill2}"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad${fill1})" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>`;
   const pinIcon = window.L ? L.divIcon({
@@ -257,6 +258,63 @@ if (typeof document !== "undefined") {
       }).addTo(map);
     }
     markers = L.layerGroup().addTo(map);
+
+    // One-finger hold-zoom: the gesture BusRouter SG (MapLibre) and Google
+    // Maps have and Leaflet lacks. Press and hold without moving, then drag
+    // down to zoom in or up to zoom out, around the held point. A moving
+    // touch still pans; a second finger cancels into pinch zoom.
+    const hzContainer = map.getContainer();
+    let hz = null; // { x, y, zoom, latlng, active, timer }
+    const HZ_HOLD_MS = 250, HZ_SLOP = 10, HZ_PX_PER_ZOOM = 140;
+    function hzReset() {
+      if (hz && hz.timer) clearTimeout(hz.timer);
+      if (hz && hz.active) {
+        map.dragging.enable();
+        lastHoldZoomAt = Date.now();
+      }
+      hz = null;
+    }
+    function hzPoint(e) {
+      const t = e.touches ? e.touches[0] : e;
+      return t ? { x: t.clientX, y: t.clientY } : null;
+    }
+    function hzStart(e) {
+      if (e.touches && e.touches.length !== 1) { hzReset(); return; }
+      const p = hzPoint(e);
+      if (!p) return;
+      hzReset();
+      const rect = hzContainer.getBoundingClientRect();
+      hz = {
+        x: p.x, y: p.y, active: false, timer: null,
+        latlng: map.containerPointToLatLng([p.x - rect.left, p.y - rect.top])
+      };
+      hz.timer = setTimeout(() => {
+        if (!hz) return;
+        hz.active = true;
+        hz.zoom = map.getZoom();
+        map.dragging.disable();
+      }, HZ_HOLD_MS);
+    }
+    function hzMove(e) {
+      if (!hz) return;
+      const p = hzPoint(e);
+      if (!p) return;
+      if (!hz.active) {
+        if (Math.abs(p.x - hz.x) + Math.abs(p.y - hz.y) > HZ_SLOP) hzReset(); // it is a pan
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      const zoom = hz.zoom + (p.y - hz.y) / HZ_PX_PER_ZOOM; // drag down = zoom in
+      const clamped = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
+      map.setZoomAround(hz.latlng, clamped, { animate: false });
+    }
+    hzContainer.addEventListener("touchstart", hzStart, { passive: true });
+    hzContainer.addEventListener("touchmove", hzMove, { passive: false });
+    hzContainer.addEventListener("touchend", hzReset);
+    hzContainer.addEventListener("touchcancel", hzReset);
+    hzContainer.addEventListener("mousedown", hzStart);
+    window.addEventListener("mousemove", hzMove);
+    window.addEventListener("mouseup", hzReset);
   } else {
     document.querySelector("#map-fallback").hidden = false;
     document.querySelector("#map").hidden = true;
@@ -1112,6 +1170,7 @@ if (typeof document !== "undefined") {
   document.querySelector("#pick-cancel").addEventListener("click", () => exitPickMode(false));
   if (map) {
     map.on("click", (event) => {
+      if (Date.now() - lastHoldZoomAt < 400) return; // a hold-zoom just ended
       if (!formEl.hidden) {
         setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
         return;
