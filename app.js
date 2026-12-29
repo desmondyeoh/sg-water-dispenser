@@ -160,6 +160,11 @@ if (typeof document !== "undefined") {
   // location. previousOrigin powers "clear search returns to previous".
   let currentOrigin = { type: "centre", lat: SINGAPORE.lat, lon: SINGAPORE.lon };
   let previousOrigin = null;
+  // The user's real GPS position, once known. It stays on the map as the
+  // blue dot even when the search origin moves elsewhere (place or map
+  // centre), so they never lose sight of where they actually are.
+  let myLocation = null;
+  let myLocationMarker = null;
   let backendLive = false; // true when points came from Supabase
   let myVotes = new Map(); // dispenser_id -> +1 / -1
   let selectedPoint = null;
@@ -263,20 +268,34 @@ if (typeof document !== "undefined") {
   const contextRowEl = document.querySelector("#context-row");
   const searchAreaBtn = document.querySelector("#search-area");
 
+  function blueDot(lat, lon, accuracy) {
+    return L.layerGroup([
+      L.circleMarker([lat, lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
+      ...(accuracy ? [L.circle([lat, lon], { radius: accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
+    ]);
+  }
+
+  function drawMyLocationMarker() {
+    if (!map) return;
+    if (myLocationMarker) { myLocationMarker.remove(); myLocationMarker = null; }
+    // When the origin IS the GPS fix, the origin marker already is the dot.
+    if (myLocation && currentOrigin.type !== "gps") {
+      myLocationMarker = blueDot(myLocation.lat, myLocation.lon, myLocation.accuracy).addTo(map);
+    }
+  }
+
   function drawOriginMarker() {
     if (!map) return;
     if (originMarker) { originMarker.remove(); originMarker = null; }
     if (currentOrigin.type === "gps") {
-      originMarker = L.layerGroup([
-        L.circleMarker([currentOrigin.lat, currentOrigin.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
-        ...(currentOrigin.accuracy ? [L.circle([currentOrigin.lat, currentOrigin.lon], { radius: currentOrigin.accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
-      ]).addTo(map);
+      originMarker = blueDot(currentOrigin.lat, currentOrigin.lon, currentOrigin.accuracy).addTo(map);
     } else {
       // Place and centre origins get a quiet target ring, not a "you" dot.
       originMarker = L.circleMarker([currentOrigin.lat, currentOrigin.lon], {
         radius: 9, color: "#0b86c4", weight: 2.5, fillColor: "#2dd4ee", fillOpacity: 0.35
       }).addTo(map);
     }
+    drawMyLocationMarker();
   }
 
   function originShortLabel() {
@@ -884,6 +903,7 @@ if (typeof document !== "undefined") {
     setStatus("Locating…");
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
+        myLocation = { lat: coords.latitude, lon: coords.longitude, accuracy: coords.accuracy };
         applyOrigin(
           { type: "gps", lat: coords.latitude, lon: coords.longitude, accuracy: coords.accuracy },
           { note: `Near you · GPS ±${Math.round(coords.accuracy)} m · nearest first` });
