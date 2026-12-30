@@ -408,7 +408,11 @@ if (typeof document !== "undefined") {
 
   let allPoints = [];
   const cardEl = document.querySelector("#card");
+  const wrapEl = document.querySelector("#card-wrap");
+  const miniEl = document.querySelector("#card-mini");
   const countEl = document.querySelector("#count");
+  function setCardHidden(v) { wrapEl.hidden = v; cardEl.hidden = v; }
+  miniEl.addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
 
   function directionsUrl(point) {
     return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
@@ -457,8 +461,8 @@ if (typeof document !== "undefined") {
     }
 
     const miniTemps = tempBadges(tags.temperature).map((label) => label.split(" ")[0]).join("");
+    miniEl.innerHTML = `<div class="card-mini-row">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>`;
     cardEl.innerHTML = `
-      <div class="mini-anchor"><div class="card-mini" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div></div>
       <div class="sheet-handle" aria-hidden="true"></div>
       <button id="card-close" type="button" aria-label="Close">✕</button>
       <h3>${escapeHtml(point.name)}</h3>
@@ -467,12 +471,16 @@ if (typeof document !== "undefined") {
       ${rows.join("")}
       <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
       ${community}`;
-    cardEl.hidden = false;
+    setCardHidden(false);
     cardEl.scrollTop = 0;
-    cardEl.classList.remove("mini-on");
-    cardEl.onscroll = () => { cardEl.classList.toggle("mini-on", cardEl.scrollTop > 150); };
-    cardEl.querySelector(".card-mini").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
-    document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; selectedPoint = null; });
+    wrapEl.style.setProperty("--p", "0");
+    wrapEl.classList.remove("mini-on");
+    cardEl.onscroll = () => {
+      const p = Math.min(1, Math.max(0, cardEl.scrollTop / 170));
+      wrapEl.style.setProperty("--p", p.toFixed(3));
+      wrapEl.classList.toggle("mini-on", p >= 1);
+    };
+    document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
 
     if (isCommunity(point)) {
       cardEl.querySelectorAll("[data-vote]").forEach((btn) => {
@@ -954,7 +962,7 @@ if (typeof document !== "undefined") {
       const row = Array.isArray(rows) ? rows[0] : rows;
       if (!row || !row.saved) return setFormError(`⚠️ ${(row && row.error) || "Delete failed"}`);
       closeForm();
-      cardEl.hidden = true;
+      setCardHidden(true);
       selectedPoint = null;
       setStatus("🗑️ Point deleted.");
       await reloadPoints(null);
@@ -1201,7 +1209,7 @@ if (typeof document !== "undefined") {
       // Tapping the map outside the detail card closes it. A pin tap also
       // reaches this handler, so ignore the click that just opened the card.
       if (!cardEl.hidden && Date.now() - cardOpenedAt > 350) {
-        cardEl.hidden = true;
+        setCardHidden(true);
         selectedPoint = null;
       }
     });
