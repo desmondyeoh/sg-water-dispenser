@@ -97,8 +97,8 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #card h3{margin:0 28px 2px 0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
 #card p{margin:5px 0;line-height:1.45;color:var(--muted);font-weight:600}
 .card-hero{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
-.card-big{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--deep)}
-.card-away{color:var(--muted);font-weight:700}
+.card-big{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--deep);white-space:nowrap;flex:0 0 auto}
+.card-away{color:var(--muted);font-weight:700;min-width:0}
 #card-close{position:absolute;top:10px;right:12px;background:var(--surface);border:none;border-radius:50%;width:44px;height:44px;font-size:1.05rem;color:var(--deep);cursor:pointer}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .badge{font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px}
@@ -116,7 +116,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #results li{background:var(--card);border:none;border-radius:20px;padding:14px 16px;box-shadow:0 4px 16px rgba(11,59,77,.08)}
 #results h3{margin:0 0 3px;font-size:1rem;font-weight:800}
 #results p{margin:4px 0}
-#results .distance{font-size:1.25rem;font-weight:800;color:var(--deep)}
+#results .distance{font-size:1.25rem;font-weight:800;color:var(--deep);white-space:nowrap}
 #results .away{color:var(--muted);font-weight:700}
 .tags{color:var(--muted);font-size:.9rem;font-weight:600}
 #results a{color:var(--cta);font-weight:800;text-decoration:none}
