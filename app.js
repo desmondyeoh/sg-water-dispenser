@@ -153,7 +153,7 @@ if (typeof document !== "undefined") {
   const locateBtn = document.querySelector("#locate");
   const MY_KEY = deviceKey();
   let map = null;
-  let markers = null;
+  let pinMarkers = [];
   let originMarker = null;
   // Single source of truth for where distances are measured from. Starts as
   // the map centre and is labelled as such; it is never silently the user's
@@ -177,165 +177,113 @@ if (typeof document !== "undefined") {
   let lastHoldZoomAt = 0; // guards the click a hold-zoom gesture ends with
 
   const pinSvg = (fill1, fill2, opacity) => `<svg viewBox="0 0 24 32" width="28" height="36" aria-hidden="true" opacity="${opacity}"><defs><linearGradient id="pinGrad${fill1}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fill1}"/><stop offset="1" stop-color="${fill2}"/></linearGradient></defs><path d="M12 0C6.5 0 2 4.6 2 10.2 2 17.5 12 32 12 32s10-14.5 10-21.8C22 4.6 17.5 0 12 0z" fill="url(#pinGrad${fill1})" stroke="#fff" stroke-width="1.6"/><path d="M12 6.2c-2 2.7-3.4 4.9-3.4 6.9a3.4 3.4 0 1 0 6.8 0c0-2-1.4-4.2-3.4-6.9z" fill="#ffffff"/></svg>`;
-  const pinIcon = window.L ? L.divIcon({
-    className: "water-pin",
-    html: pinSvg("#2dd4ee", "#0096e6", 1),
-    iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -32]
-  }) : null;
-  // Paler pin for community points still inside their 3-day unverified window.
-  const pinIconUnverified = window.L ? L.divIcon({
-    className: "water-pin water-pin-unverified",
-    html: pinSvg("#a8c8d8", "#7fa8bd", 0.55),
-    iconSize: [26, 34], iconAnchor: [13, 34], popupAnchor: [0, -32]
-  }) : null;
+  function makePinElement(unverified) {
+    const el = document.createElement("div");
+    el.className = unverified ? "water-pin water-pin-unverified" : "water-pin";
+    el.innerHTML = unverified
+      ? pinSvg("#a8c8d8", "#7fa8bd", 0.55) // paler pin inside the 3-day unverified window
+      : pinSvg("#2dd4ee", "#0096e6", 1);
+    return el;
+  }
 
-  if (window.L) {
-    map = L.map("map", { zoomControl: false, zoomSnap: 0, tapHold: false, doubleClickZoom: false }).setView([SINGAPORE.lat, SINGAPORE.lon], 12);
-    L.control.zoom({ position: "bottomright" }).addTo(map);
-    // Protomaps basemap: the same map system busrouter.sg uses (Protomaps
-    // vector tiles with the standard light/dark flavours), rendered inside
-    // Leaflet by protomaps-leaflet. The key is a client-side tile key,
-    // public by design like the Supabase anon key. Falls back to Esri raster
-    // tiles if the library fails to load. (CARTO tiles render an "API KEY
-    // REQUIRED" watermark, re-checked 29 Dec 2026.)
+  // Accuracy rings (GPS blue dot, pick-mode circle) are DOM divs whose pixel
+  // size depends on zoom, so they are registered here and resized on move.
+  const ringMarkers = []; // { el, getPos, metres }
+  function ringElement() {
+    const el = document.createElement("div");
+    el.className = "acc-ring";
+    return el;
+  }
+  function sizeRings() {
+    if (!map) return;
+    ringMarkers.forEach((r) => {
+      const pos = r.getPos();
+      if (!pos || pos.lat == null) return;
+      const c = map.project([pos.lon, pos.lat]);
+      const east = map.project([pos.lon + r.metres / (111320 * Math.cos(pos.lat * Math.PI / 180)), pos.lat]);
+      const d = Math.max(12, Math.abs(east.x - c.x) * 2);
+      r.el.style.width = `${d}px`;
+      r.el.style.height = `${d}px`;
+    });
+  }
+  function removeMarker(marker) {
+    if (!marker) return;
+    if (marker.__ringEntry) {
+      const i = ringMarkers.indexOf(marker.__ringEntry);
+      if (i >= 0) ringMarkers.splice(i, 1);
+    }
+    marker.remove();
+  }
+
+  // The stock Protomaps style has no labels for the POIs people navigate by
+  // (malls, stations), estate names or HDB block numbers, even though the
+  // tile data carries them. Add them as extra symbol layers.
+  function addCustomLabelLayers() {
+    if (!map || map.getLayer("sgwd-pois-major")) return;
+    const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const poiPaint = {
+      "text-color": dark ? "#e8eef2" : "#3d5a68",
+      "text-halo-color": dark ? "#16232b" : "#ffffff",
+      "text-halo-width": 1.6
+    };
+    try {
+      // Add order matters: MapLibre places later layers first, so the last
+      // added wins label collisions. Block numbers go first (lowest
+      // priority): there are hundreds of them and they crowded out estate
+      // names (Alkaff Lakeview never placed). Major POIs go last.
+      map.addLayer({
+        id: "sgwd-block-numbers", type: "symbol", source: "protomaps", "source-layer": "buildings", minzoom: 16,
+        filter: ["has", "addr_housenumber"],
+        layout: { "text-field": ["get", "addr_housenumber"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-padding": 2 },
+        paint: { "text-color": dark ? "#c8d6de" : "#5b7a88", "text-halo-color": dark ? "#16232b" : "#ffffff", "text-halo-width": 1.4 }
+      });
+      map.addLayer({
+        id: "sgwd-pois-residential", type: "symbol", source: "protomaps", "source-layer": "pois", minzoom: 15,
+        filter: ["==", ["get", "kind"], "residential"],
+        layout: { "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-max-width": 9, "text-padding": 2 },
+        paint: poiPaint
+      });
+      map.addLayer({
+        id: "sgwd-pois-major", type: "symbol", source: "protomaps", "source-layer": "pois", minzoom: 14,
+        filter: ["in", ["get", "kind"], ["literal", ["mall", "station", "hospital", "school"]]],
+        layout: { "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 12, "text-max-width": 9, "text-padding": 2 },
+        paint: poiPaint
+      });
+    } catch (e) { /* stock labels still work without ours */ }
+  }
+
+  if (window.maplibregl) {
     const darkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const pmUrl = "https://api.protomaps.com/tiles/v4/{z}/{x}/{y}.mvt?key=33d1ef9df56ee5ad";
-    if (window.protomapsL) {
-      const pmLayer = protomapsL.leafletLayer({ url: pmUrl, flavor: darkMode ? "dark" : "light", lang: "en" });
-      // The stock Protomaps flavours have no POI label rules at all, so mall
-      // names that exist in the tile data (e.g. The Woodleigh Mall) never
-      // show. Add a rule for major POIs: malls, stations, hospitals, schools.
-      try {
-        const rules = pmLayer.labelRules || (pmLayer.painter && pmLayer.painter.labelRules);
-        if (rules && protomapsL.CenteredTextSymbolizer) {
-          // First in the array: label layout is first-come-first-served, and
-          // at the end our labels lost every collision (e.g. The Woodleigh
-          // Mall was crowded out by the Woodleigh neighbourhood label).
-          const poiText = (font) => new protomapsL.CenteredTextSymbolizer({
-            labelProps: ["name:en", "name"],
-            fill: darkMode ? "#e8eef2" : "#3d5a68",
-            stroke: darkMode ? "#16232b" : "#ffffff",
-            width: 2, lineHeight: 1.3, font
-          });
-          rules.unshift(
-            {
-              dataLayer: "pois",
-              symbolizer: poiText("600 12px sans-serif"),
-              minzoom: 15,
-              filter: (z, f) => !!(f.props && ["mall", "station", "hospital", "school"].includes(f.props.kind))
-            },
-            {
-              // Estate and condo names (Alkaff Lakeview and friends) are
-              // residential POIs; numerous, so keep them to closer zooms.
-              dataLayer: "pois",
-              symbolizer: poiText("500 11px sans-serif"),
-              minzoom: 16,
-              filter: (z, f) => !!(f.props && f.props.kind === "residential")
-            },
-            {
-              // HDB block numbers live on building footprints as
-              // addr_housenumber; label them only at the deepest zooms.
-              dataLayer: "buildings",
-              symbolizer: new protomapsL.CenteredTextSymbolizer({
-                labelProps: ["addr_housenumber"],
-                fill: darkMode ? "#c8d6de" : "#5b7a88",
-                stroke: darkMode ? "#16232b" : "#ffffff",
-                width: 2, lineHeight: 1.2, font: "400 11px sans-serif"
-              }),
-              minzoom: 17,
-              filter: (z, f) => !!(f.props && f.props.addr_housenumber)
-            }
-          );
-          if (pmLayer.clearLayout) pmLayer.clearLayout();
-        }
-      } catch (e) { /* stock labels still work without the POI rule */ }
-      pmLayer.addTo(map);
-    } else if (darkMode) {
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 16,
-        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
-      }).addTo(map);
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
-    } else {
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 19,
-        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, Garmin, FAO, NOAA, USGS'
-      }).addTo(map);
-    }
-    markers = L.layerGroup().addTo(map);
-
-    // One-handed tap-and-drag zoom: the gesture BusRouter SG (MapLibre's
-    // TapDragZoom) and Google Maps have and Leaflet lacks. DOUBLE-TAP and,
-    // keeping the finger down on the second tap, drag: DOWN zooms in, UP
-    // zooms out, around the tapped point (Desmond confirmed the direction
-    // on device: pull down = in). Two earlier attempts implemented
-    // press-and-hold instead, which is a different gesture and never
-    // engaged the way users actually perform this one. A plain double-tap
-    // still zooms one level (handled below, since Leaflet's own
-    // doubleClickZoom is disabled so a drag-zoom is not followed by an
-    // extra step zoom on release).
-    const hzContainer = map.getContainer();
-    let hz = null; // { id, y, zoom, latlng, moved }
-    let lastTap = null; // { time, x, y, downAt }
-    const HZ_PX_PER_ZOOM = 120, HZ_DOUBLE_TAP_MS = 500, HZ_TAP_SLOP = 40;
-    function hzLatLng(e) {
-      const rect = hzContainer.getBoundingClientRect();
-      return map.containerPointToLatLng([e.clientX - rect.left, e.clientY - rect.top]);
-    }
-    function hzStart(e) {
-      if (e.isPrimary === false) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      const now = Date.now();
-      // Pairing window is measured from the first tap's press (downAt), not
-      // its release: release-to-press timing varies a lot between people
-      // (and test rigs), and a too-tight window silently degrades the
-      // gesture into a pan.
-      if (lastTap && lastTap.downAt && now - lastTap.downAt < HZ_DOUBLE_TAP_MS &&
-          Math.abs(e.clientX - lastTap.x) + Math.abs(e.clientY - lastTap.y) < HZ_TAP_SLOP) {
-        // Second tap of a double-tap: zoom mode starts immediately, no hold.
-        // The gesture takes precedence over a pin tap: cancel the card the
-        // first tap was about to open.
-        if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
-        hz = { id: e.pointerId, y: e.clientY, zoom: map.getZoom(), latlng: hzLatLng(e), moved: false };
-        lastTap = null;
-        map.dragging.disable();
-      } else {
-        lastTap = { time: 0, x: e.clientX, y: e.clientY, downAt: now };
-      }
-    }
-    function hzMove(e) {
-      if (!hz || e.pointerId !== hz.id) return;
-      if (e.cancelable) e.preventDefault();
-      const dy = e.clientY - hz.y; // drag down = zoom in
-      if (Math.abs(dy) > 4) hz.moved = true;
-      const zoom = hz.zoom + dy / HZ_PX_PER_ZOOM;
-      const clamped = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
-      map.setZoomAround(hz.latlng, clamped, { animate: false });
-    }
-    function hzEnd(e) {
-      if (hz && e.pointerId === hz.id) {
-        if (hz.moved) lastHoldZoomAt = Date.now(); // swallow the dblclick + click that follow
-        map.dragging.enable();
-        hz = null;
-        return;
-      }
-      // Record a completed quick tap so the next press can pair with it.
-      if (e.isPrimary !== false && lastTap && lastTap.downAt &&
-          Date.now() - lastTap.downAt < 300) {
-        lastTap.time = Date.now();
-        lastTap.x = e.clientX; lastTap.y = e.clientY;
-      } else if (e.isPrimary !== false) {
-        lastTap = null;
-      }
-    }
-    hzContainer.addEventListener("pointerdown", hzStart);
-    window.addEventListener("pointermove", hzMove, { passive: false });
-    window.addEventListener("pointerup", hzEnd);
-    window.addEventListener("pointercancel", hzEnd);
-    map.on("dblclick", (e) => {
-      if (Date.now() - lastHoldZoomAt < 400) return; // it was a tap-drag zoom
-      const delta = e.originalEvent && e.originalEvent.shiftKey ? -1 : 1;
-      map.setZoomAround(e.latlng, map.getZoom() + delta);
+    // MapLibre GL + the Protomaps hosted style: the exact stack busrouter.sg
+    // uses. WebGL is why it stays smooth: loaded vector data is reprojected
+    // on the GPU and parent tiles stay on screen, scaled, until finer tiles
+    // arrive, so zooming never flashes blank the way the old Leaflet canvas
+    // renderer (protomaps-leaflet) did. The key is a client-side tile key,
+    // public by design like the Supabase anon key. MapLibre zoom runs one
+    // lower than Leaflet for the same view (512px tiles vs 256px).
+    map = new maplibregl.Map({
+      container: "map",
+      // Style generated from @protomaps/basemaps (tools/gen-style.mjs) over
+      // the v4 tiles: the hosted v2 style points at v3 tiles, whose schema
+      // renames kind to pmap:kind and drops building housenumbers entirely,
+      // which silently killed the mall/estate/block labels.
+      style: darkMode ? "mapstyle-dark.json" : "mapstyle-light.json",
+      center: [SINGAPORE.lon, SINGAPORE.lat],
+      zoom: 11,
+      maxZoom: 18,
+      attributionControl: { compact: true }
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+    // Native one-handed double-tap-drag zoom (the gesture the hand-rolled
+    // Leaflet version imitated) and double-click zoom.
+    if (map.tapDragZoom) map.tapDragZoom.enable();
+    if (map.doubleClickZoom) map.doubleClickZoom.enable();
+    map.on("style.load", addCustomLabelLayers);
+    map.on("move", sizeRings);
+    map.on("zoomstart", () => {
+      // Any zoom takes precedence over a pin tap's deferred card.
+      if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
+      lastHoldZoomAt = Date.now();
     });
   } else {
     document.querySelector("#map-fallback").hidden = false;
@@ -350,33 +298,46 @@ if (typeof document !== "undefined") {
   const searchAreaBtn = document.querySelector("#search-area");
 
   function blueDot(lat, lon, accuracy) {
-    return L.layerGroup([
-      L.circleMarker([lat, lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0096e6", fillOpacity: 1 }),
-      ...(accuracy ? [L.circle([lat, lon], { radius: accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12 })] : [])
-    ]);
+    const wrap = document.createElement("div");
+    wrap.className = "gps-wrap";
+    let ringEntry = null;
+    if (accuracy) {
+      const ring = ringElement();
+      wrap.appendChild(ring);
+      ringEntry = { el: ring, getPos: () => ({ lat, lon }), metres: accuracy };
+    }
+    const dot = document.createElement("div");
+    dot.className = "blue-dot";
+    wrap.appendChild(dot);
+    const marker = new maplibregl.Marker({ element: wrap, anchor: "center" }).setLngLat([lon, lat]);
+    if (ringEntry) { ringMarkers.push(ringEntry); marker.__ringEntry = ringEntry; }
+    return marker;
   }
 
   function drawMyLocationMarker() {
     if (!map) return;
-    if (myLocationMarker) { myLocationMarker.remove(); myLocationMarker = null; }
+    if (myLocationMarker) { removeMarker(myLocationMarker); myLocationMarker = null; }
     // When the origin IS the GPS fix, the origin marker already is the dot.
     if (myLocation && currentOrigin.type !== "gps") {
       myLocationMarker = blueDot(myLocation.lat, myLocation.lon, myLocation.accuracy).addTo(map);
+      sizeRings();
     }
   }
 
   function drawOriginMarker() {
     if (!map) return;
-    if (originMarker) { originMarker.remove(); originMarker = null; }
+    if (originMarker) { removeMarker(originMarker); originMarker = null; }
     if (currentOrigin.type === "gps") {
       originMarker = blueDot(currentOrigin.lat, currentOrigin.lon, currentOrigin.accuracy).addTo(map);
     } else {
       // Place and centre origins get a quiet target ring, not a "you" dot.
-      originMarker = L.circleMarker([currentOrigin.lat, currentOrigin.lon], {
-        radius: 9, color: "#0b86c4", weight: 2.5, fillColor: "#2dd4ee", fillOpacity: 0.35
-      }).addTo(map);
+      const el = document.createElement("div");
+      el.className = "origin-ring";
+      originMarker = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat([currentOrigin.lon, currentOrigin.lat]).addTo(map);
     }
     drawMyLocationMarker();
+    sizeRings();
   }
 
   function originShortLabel() {
@@ -426,7 +387,7 @@ if (typeof document !== "undefined") {
     currentOrigin = next;
     drawOriginMarker();
     updateOriginUI();
-    if (moveMap && map) map.setView([next.lat, next.lon], zoom ?? Math.max(map.getZoom(), next.type === "gps" ? 15 : 13));
+    if (moveMap && map) map.jumpTo({ center: [next.lon, next.lat], zoom: zoom ?? Math.max(map.getZoom(), next.type === "gps" ? 14 : 12) });
     renderListOnly(note);
   }
 
@@ -441,7 +402,7 @@ if (typeof document !== "undefined") {
     hideSuggestions();
     drawOriginMarker();
     updateOriginUI();
-    if (map) map.setView([target.lat, target.lon], Math.max(map.getZoom(), 12));
+    if (map) map.jumpTo({ center: [target.lon, target.lat], zoom: Math.max(map.getZoom(), 11) });
     renderListOnly();
   }
 
@@ -594,21 +555,24 @@ if (typeof document !== "undefined") {
 
   // ------------------------------------------------------------------- pins
   function drawPins(points) {
-    if (!markers) return;
-    markers.clearLayers();
-    points.forEach((point) => {
-      const icon = point.status === "unverified" ? pinIconUnverified : pinIcon;
-      L.marker([point.lat, point.lon], { icon }).addTo(markers)
-        .on("click", () => {
-          // A tap-drag zoom that just happened must not open the card.
-          if (Date.now() - lastHoldZoomAt < 400) return;
-          lastPinTapAt = Date.now();
-          if (pendingCardTimer) clearTimeout(pendingCardTimer);
-          pendingCardTimer = setTimeout(() => {
-            pendingCardTimer = null;
-            showCard(point);
-          }, 220);
-        });
+    if (!map) return;
+    pinMarkers.forEach((m) => m.remove());
+    pinMarkers = points.map((point) => {
+      const marker = new maplibregl.Marker({
+        element: makePinElement(point.status === "unverified"), anchor: "bottom"
+      }).setLngLat([point.lon, point.lat]).addTo(map);
+      marker.getElement().addEventListener("click", (event) => {
+        event.stopPropagation();
+        // A tap-drag zoom that just happened must not open the card.
+        if (Date.now() - lastHoldZoomAt < 400) return;
+        lastPinTapAt = Date.now();
+        if (pendingCardTimer) clearTimeout(pendingCardTimer);
+        pendingCardTimer = setTimeout(() => {
+          pendingCardTimer = null;
+          showCard(point);
+        }, 220);
+      });
+      return marker;
     });
   }
 
@@ -668,7 +632,7 @@ if (typeof document !== "undefined") {
           listPanel.hidden = true; // the card opens under the panel otherwise
           const lt = document.querySelector("#list-toggle-label");
           if (lt) lt.textContent = "List";
-          if (map) map.setView([found.lat, found.lon], Math.max(map.getZoom(), 16));
+          if (map) map.jumpTo({ center: [found.lon, found.lat], zoom: Math.max(map.getZoom(), 15) });
           showCard(found);
         }
       });
@@ -797,20 +761,22 @@ if (typeof document !== "undefined") {
       lat == null ? "No location picked yet" : `📌 ${label}: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
     if (map && lat != null) {
       if (!formPin) {
-        formPin = L.marker([lat, lon], { icon: pinIcon, draggable: true, zIndexOffset: 1000 }).addTo(map);
+        formPin = new maplibregl.Marker({
+          element: makePinElement(false), anchor: "bottom", draggable: true
+        }).setLngLat([lon, lat]).addTo(map);
         formPin.on("dragend", () => {
-          const p = formPin.getLatLng();
+          const p = formPin.getLngLat();
           setFormCoords(p.lat, p.lng, "Pin moved");
         });
       } else {
-        formPin.setLatLng([lat, lon]);
+        formPin.setLngLat([lon, lat]);
       }
     }
     updatePickBar();
   }
 
   function clearFormPin() {
-    if (formPin && map) { map.removeLayer(formPin); }
+    if (formPin) { formPin.remove(); }
     formPin = null;
   }
 
@@ -833,7 +799,11 @@ if (typeof document !== "undefined") {
       if (moved >= 1) text += ` · moved ${moved} m`;
     }
     pickBarText.textContent = `${text} · drag to adjust`;
-    if (pickCircle && formPin) pickCircle.setLatLng(formPin.getLatLng());
+    if (pickCircle && formPin) {
+      const p = formPin.getLngLat();
+      pickCircle.setLngLat([p.lng, p.lat]);
+      sizeRings();
+    }
   }
 
   function enterPickMode(keepPrev = false) {
@@ -850,13 +820,16 @@ if (typeof document !== "undefined") {
     formEl.classList.add("picking");
     pickBar.hidden = false;
     if (pickState.accuracy && formPin && !pickCircle) {
-      pickCircle = L.circle(formPin.getLatLng(), {
-        radius: pickState.accuracy, color: "#0096e6", weight: 1, fillOpacity: 0.12
-      }).addTo(map);
+      pickCircle = blueDot(formState.lat, formState.lon, pickState.accuracy).addTo(map);
+      // The pick ring follows the form pin, not a fixed spot.
+      if (pickCircle.__ringEntry) {
+        pickCircle.__ringEntry.getPos = () => ({ lat: formState.lat, lon: formState.lon });
+      }
+      sizeRings();
     }
     updatePickBar();
-    map.setView([formState.lat, formState.lon], Math.max(map.getZoom(), 16));
-    map.invalidateSize();
+    map.jumpTo({ center: [formState.lon, formState.lat], zoom: Math.max(map.getZoom(), 15) });
+    map.resize();
   }
 
   function exitPickMode(confirmed) {
@@ -873,9 +846,9 @@ if (typeof document !== "undefined") {
     pickState.active = false;
     formEl.classList.remove("picking");
     pickBar.hidden = true;
-    if (pickCircle && map) { map.removeLayer(pickCircle); }
+    if (pickCircle) { removeMarker(pickCircle); }
     pickCircle = null;
-    if (map) map.invalidateSize();
+    if (map) map.resize();
   }
 
   function openForm(mode, point = null) {
@@ -900,7 +873,7 @@ if (typeof document !== "undefined") {
       (point.tags.temperature || "").split(",").map((s) => s.trim()).filter(Boolean)
         .forEach((t) => { if (TEMP_CHIPS.includes(t)) formState.temps.add(t); });
       setFormCoords(point.lat, point.lon, "Current spot");
-      if (map) map.setView([point.lat, point.lon], Math.max(map.getZoom(), 16));
+      if (map) map.jumpTo({ center: [point.lon, point.lat], zoom: Math.max(map.getZoom(), 15) });
     } else {
       clearFormPin();
       setFormCoords(null, null, "");
@@ -917,7 +890,7 @@ if (typeof document !== "undefined") {
     pickBar.hidden = true;
     pickState.active = false;
     pickState.accuracy = null;
-    if (pickCircle && map) { map.removeLayer(pickCircle); }
+    if (pickCircle) { removeMarker(pickCircle); }
     pickCircle = null;
     clearFormPin();
   }
@@ -1051,7 +1024,7 @@ if (typeof document !== "undefined") {
     hideSuggestions();
     applyOrigin(
       { type: "place", name: area.name, lat: area.lat, lon: area.lon },
-      { zoom: 13, note: `Near ${area.name} · nearest first` });
+      { zoom: 12, note: `Near ${area.name} · nearest first` });
   }
 
   function selectPoint(id) {
@@ -1061,7 +1034,7 @@ if (typeof document !== "undefined") {
     listPanel.hidden = true;
     const lt = document.querySelector("#list-toggle-label");
     if (lt) lt.textContent = "List";
-    if (map) map.setView([fresh.lat, fresh.lon], Math.max(map.getZoom(), 16));
+    if (map) map.jumpTo({ center: [fresh.lon, fresh.lat], zoom: Math.max(map.getZoom(), 15) });
     showCard(fresh);
   }
 
@@ -1191,7 +1164,7 @@ if (typeof document !== "undefined") {
         pickState.accuracy = coords.accuracy;
         setFormCoords(coords.latitude, coords.longitude, "📍 My location");
         enterPickMode(true); // show the spot on the map so the user can check and fine-tune it
-        if (map) map.setView([coords.latitude, coords.longitude], 17);
+        if (map) map.jumpTo({ center: [coords.longitude, coords.latitude], zoom: 16 });
       },
       () => setFormError("Location unavailable. Try 🗺️ Pick from map."),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
@@ -1201,13 +1174,22 @@ if (typeof document !== "undefined") {
   document.querySelector("#pick-confirm").addEventListener("click", () => exitPickMode(true));
   document.querySelector("#pick-cancel").addEventListener("click", () => exitPickMode(false));
   if (map) {
+    // MapLibre fires "click" after drags too, unlike Leaflet, so remember
+    // where the press started and ignore clicks that end far from it.
+    let downPoint = null;
+    map.getContainer().addEventListener("pointerdown", (event) => {
+      downPoint = { x: event.clientX, y: event.clientY };
+    }, true);
     map.on("click", (event) => {
-      if (Date.now() - lastHoldZoomAt < 400) return; // a tap-drag zoom just ended
+      if (Date.now() - lastHoldZoomAt < 400) return; // a zoom gesture just ended
       if (Date.now() - lastPinTapAt < 100) return; // this click belongs to a pin tap
+      if (downPoint && event.originalEvent &&
+          Math.abs(event.originalEvent.clientX - downPoint.x) +
+          Math.abs(event.originalEvent.clientY - downPoint.y) > 8) return; // it was a drag
       // A genuine empty-map tap also cancels a card a pin tap was deferring.
       if (pendingCardTimer) { clearTimeout(pendingCardTimer); pendingCardTimer = null; }
       if (!formEl.hidden) {
-        setFormCoords(event.latlng.lat, event.latlng.lng, "Pin moved");
+        setFormCoords(event.lngLat.lat, event.lngLat.lng, "Pin moved");
         return;
       }
       // Tapping the map outside the detail card closes it. A pin tap also

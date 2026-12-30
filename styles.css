@@ -20,9 +20,14 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #map{position:fixed;inset:0;height:100dvh;width:100%;z-index:0;background:#dfeef4;-webkit-touch-callout:none}
 .water-pin{background:none;border:none}
 .water-pin svg{display:block;filter:drop-shadow(0 3px 6px rgba(11,59,77,.35))}
-.leaflet-control-attribution{font-size:9px!important;max-width:62vw;background:rgba(255,255,255,.7)!important}
-.leaflet-control-zoom{margin-bottom:282px!important;margin-right:14px!important;border:none!important;box-shadow:var(--shadow)!important;border-radius:14px!important;overflow:hidden}
-.leaflet-control-zoom a{border:none!important;color:var(--deep)!important;width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
+.maplibregl-ctrl-attribution{font-size:9px!important;max-width:62vw;background:rgba(255,255,255,.7)!important}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin:0 10px 282px 0;border:none;box-shadow:var(--shadow);border-radius:14px;overflow:hidden}
+.maplibregl-ctrl-group button{width:44px;height:44px}
+.gps-wrap{position:relative;width:0;height:0;pointer-events:none}
+.blue-dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#0096e6;border:3px solid #fff;box-shadow:0 1px 6px rgba(11,59,77,.45)}
+.acc-ring{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,150,230,.12);border:1px solid rgba(0,150,230,.45)}
+.origin-ring{width:18px;height:18px;border-radius:50%;border:2.5px solid #0b86c4;background:rgba(45,212,238,.35);pointer-events:none}
+.water-pin{cursor:pointer}
 :focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 .controls select:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 
@@ -194,6 +199,6 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
   #list-close{background:#0d3247;color:#eaf6fb;border-color:rgba(255,255,255,.16)}
   #results .distance{color:#fff}
   .badge-room{background:#123c50;color:#9db8c4}
-  .leaflet-control-attribution{background:rgba(10,42,58,.7)!important;color:#9db8c4!important}
-  .leaflet-control-attribution a{color:#9db8c4!important}
+  .maplibregl-ctrl-attribution{background:rgba(10,42,58,.7)!important;color:#9db8c4!important}
+  .maplibregl-ctrl-attribution a{color:#9db8c4!important}
 }
