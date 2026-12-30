@@ -409,10 +409,10 @@ if (typeof document !== "undefined") {
   let allPoints = [];
   const cardEl = document.querySelector("#card");
   const wrapEl = document.querySelector("#card-wrap");
-  const miniEl = document.querySelector("#card-mini");
+  const headEl = document.querySelector("#card-head");
   const countEl = document.querySelector("#count");
   function setCardHidden(v) { wrapEl.hidden = v; cardEl.hidden = v; }
-  miniEl.addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
 
   function directionsUrl(point) {
     return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
@@ -461,25 +461,40 @@ if (typeof document !== "undefined") {
     }
 
     const miniTemps = tempBadges(tags.temperature).map((label) => label.split(" ")[0]).join("");
-    miniEl.innerHTML = `<div class="card-mini-row">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>`;
+    headEl.innerHTML = `
+      <div class="head-mini" role="button" aria-label="Back to top of this card" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>
+      <div class="head-full">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <h3>${escapeHtml(point.name)}</h3>
+        <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
+        <div class="head-rows">
+          ${badges ? `<p class="badges">${badges}</p>` : ""}
+          ${rows.join("")}
+        </div>
+      </div>`;
     cardEl.innerHTML = `
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <button id="card-close" type="button" aria-label="Close">✕</button>
-      <h3>${escapeHtml(point.name)}</h3>
-      <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
-      ${badges ? `<p class="badges">${badges}</p>` : ""}
-      ${rows.join("")}
       <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
       ${community}`;
     setCardHidden(false);
     cardEl.scrollTop = 0;
     wrapEl.classList.remove("mini-on");
-    cardEl.onscroll = () => {
-      const st = cardEl.scrollTop;
-      if (st > 90) wrapEl.classList.add("mini-on");
-      else if (st < 35) wrapEl.classList.remove("mini-on");
+    wrapEl.style.setProperty("--p", "0");
+    headEl.style.height = "auto";
+    const headFull = headEl.offsetHeight;
+    headEl.style.height = "";
+    wrapEl.style.setProperty("--head-full", `${headFull}px`);
+    const RANGE = Math.max(60, headFull - 47);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+    const updateP = () => {
+      ticking = false;
+      let p = Math.min(1, Math.max(0, cardEl.scrollTop / RANGE));
+      if (reducedMotion) p = p >= 0.5 ? 1 : 0;
+      wrapEl.style.setProperty("--p", p.toFixed(4));
+      wrapEl.classList.toggle("mini-on", p >= 0.995);
     };
-    document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
+    cardEl.onscroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateP); } };
+    headEl.querySelector(".head-mini").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
 
     if (isCommunity(point)) {
       cardEl.querySelectorAll("[data-vote]").forEach((btn) => {

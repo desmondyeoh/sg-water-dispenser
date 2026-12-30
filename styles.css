@@ -93,21 +93,20 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #status{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:1000;max-width:min(78vw,430px);margin:0;background:rgba(11,59,77,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.85rem;font-weight:600;line-height:1.35;padding:9px 13px;border-radius:14px;box-shadow:var(--shadow)}
 
 .sheet-handle{width:40px;height:4px;border-radius:99px;background:#cfdde3;margin:0 auto 10px}
-#card-wrap{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:1100;display:flex;flex-direction:column;max-height:58dvh}
+#card-wrap{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:1100;display:flex;flex-direction:column;max-height:64dvh}
 #card-wrap[hidden]{display:none}
-#card{position:static;background:var(--card);border-radius:var(--radius);box-shadow:0 16px 44px rgba(11,59,77,.3);padding:12px 20px 18px;overflow-y:auto;flex:1 1 auto;min-height:0}
-#card h3{margin:0 28px 2px 0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em;transition:font-size .28s ease}
-#card-wrap.mini-on #card h3{font-size:.98rem}
-#card p{margin:5px 0;line-height:1.45;color:var(--muted);font-weight:600}
+#card-head{position:relative;flex:0 0 auto;overflow:hidden;background:var(--card);border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 16px 44px rgba(11,59,77,.3);height:calc(var(--head-full,320px) - var(--p,0) * (var(--head-full,320px) - 47px))}
+.head-full{padding:12px 20px 12px;opacity:clamp(0,calc((0.95 - var(--p,0)) / 0.35),1)}
+#card-wrap.mini-on .head-full{visibility:hidden}
+.head-full h3{margin:0 28px 2px 0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em;transform-origin:left top;transform:scale(calc(1 - var(--p,0) * 0.08))}
+#card-head p,#card p{margin:5px 0;line-height:1.45;color:var(--muted);font-weight:600}
 .card-hero{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
-.card-big{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--deep);white-space:nowrap;flex:0 0 auto;transition:font-size .28s ease}
-#card-wrap.mini-on .card-big{font-size:1.25rem}
-.card-away{color:var(--muted);font-weight:700;min-width:0;transition:opacity .28s ease}
-#card-wrap.mini-on .card-away{opacity:0}
-#card-mini{position:relative;z-index:2;height:0;margin-bottom:0;overflow:hidden;background:var(--card);border-radius:var(--radius) var(--radius) 0 0;border-bottom:1px solid var(--glass-border);box-shadow:0 -8px 22px rgba(11,59,77,.14);cursor:pointer;flex:0 0 auto;transition:height .28s ease,margin-bottom .28s ease}
-#card-wrap.mini-on #card-mini{height:47px;margin-bottom:-47px}
-.card-mini-row{display:flex;align-items:center;gap:8px;height:47px;padding:0 64px 0 20px;font-weight:800;font-size:.98rem;opacity:0;transform:translateY(6px);transition:opacity .28s ease,transform .28s ease}
-#card-wrap.mini-on .card-mini-row{opacity:1;transform:none}
+.card-big{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--deep);white-space:nowrap;flex:0 0 auto;transform-origin:left bottom;transform:scale(calc(1 - var(--p,0) * 0.42)) translateY(calc(var(--p,0) * -4px))}
+.card-away{color:var(--muted);font-weight:700;min-width:0;opacity:clamp(0,calc(1 - var(--p,0) / 0.4),1)}
+.head-rows{opacity:clamp(0,calc(1 - var(--p,0) / 0.55),1);transform:translateY(calc(var(--p,0) * -14px))}
+.head-mini{position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;gap:8px;padding:0 64px 0 20px;background:var(--card);border-bottom:1px solid var(--glass-border);box-shadow:0 6px 14px rgba(11,59,77,.08);font-weight:800;font-size:.98rem;opacity:clamp(0,calc((var(--p,0) - 0.6) / 0.35),1);transform:translateY(calc((1 - var(--p,0)) * 8px));pointer-events:none;cursor:pointer}
+#card-wrap.mini-on .head-mini{pointer-events:auto}
+#card{position:static;background:var(--card);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 16px 44px rgba(11,59,77,.3);padding:2px 20px 18px;overflow-y:auto;flex:1 1 auto;min-height:0}
 #card-wrap.mini-on #card-close{background:#d7ecf5}
 .mini-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mini-dist{color:var(--deep);white-space:nowrap}
