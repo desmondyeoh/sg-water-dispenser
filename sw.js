@@ -1,5 +1,5 @@
-const CACHE = "sg-water-dispenser-v29";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "dispensers.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg"];
+const CACHE = "sg-water-dispenser-v30";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "mapstyle-light.json", "mapstyle-dark.json", "dispensers.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

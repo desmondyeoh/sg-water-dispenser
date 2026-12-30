@@ -259,9 +259,14 @@ if (typeof document !== "undefined") {
     // lower than Leaflet for the same view (512px tiles vs 256px).
     map = new maplibregl.Map({
       container: "map",
-      style: `https://api.protomaps.com/styles/v2/${darkMode ? "dark" : "light"}.json?key=33d1ef9df56ee5ad`,
+      // Style generated from @protomaps/basemaps (tools/gen-style.mjs) over
+      // the v4 tiles: the hosted v2 style points at v3 tiles, whose schema
+      // renames kind to pmap:kind and drops building housenumbers entirely,
+      // which silently killed the mall/estate/block labels.
+      style: darkMode ? "mapstyle-dark.json" : "mapstyle-light.json",
       center: [SINGAPORE.lon, SINGAPORE.lat],
       zoom: 11,
+      maxZoom: 18,
       attributionControl: { compact: true }
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
