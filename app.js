@@ -476,8 +476,8 @@ if (typeof document !== "undefined") {
     wrapEl.classList.remove("mini-on");
     cardEl.onscroll = () => {
       const st = cardEl.scrollTop;
-      if (st > 150) wrapEl.classList.add("mini-on");
-      else if (st < 60) wrapEl.classList.remove("mini-on");
+      if (st > 90) wrapEl.classList.add("mini-on");
+      else if (st < 35) wrapEl.classList.remove("mini-on");
     };
     document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
 
