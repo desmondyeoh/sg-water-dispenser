@@ -483,7 +483,7 @@ if (typeof document !== "undefined") {
     const headFull = headEl.offsetHeight;
     headEl.style.height = "";
     wrapEl.style.setProperty("--head-full", `${headFull}px`);
-    const RANGE = Math.max(60, headFull - 47);
+    const RANGE = Math.min(130, Math.max(60, headFull - 47));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let ticking = false;
     const updateP = () => {
