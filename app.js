@@ -475,10 +475,29 @@ if (typeof document !== "undefined") {
     cardEl.scrollTop = 0;
     wrapEl.style.setProperty("--p", "0");
     wrapEl.classList.remove("mini-on");
-    cardEl.onscroll = () => {
-      const p = Math.min(1, Math.max(0, cardEl.scrollTop / 170));
+    let miniP = 0, miniSnapTimer = null, miniSnapAnim = null;
+    const setMiniP = (p) => {
+      miniP = p;
       wrapEl.style.setProperty("--p", p.toFixed(3));
       wrapEl.classList.toggle("mini-on", p >= 1);
+    };
+    const snapMini = () => {
+      const target = miniP >= 0.5 ? 1 : 0;
+      if (miniP === target) return;
+      const from = miniP, start = performance.now();
+      cancelAnimationFrame(miniSnapAnim);
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 160);
+        setMiniP(from + (target - from) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) miniSnapAnim = requestAnimationFrame(step);
+      };
+      miniSnapAnim = requestAnimationFrame(step);
+    };
+    cardEl.onscroll = () => {
+      cancelAnimationFrame(miniSnapAnim);
+      setMiniP(Math.min(1, Math.max(0, cardEl.scrollTop / 170)));
+      clearTimeout(miniSnapTimer);
+      miniSnapTimer = setTimeout(snapMini, 90);
     };
     document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
 
