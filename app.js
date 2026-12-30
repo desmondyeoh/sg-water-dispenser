@@ -477,7 +477,7 @@ if (typeof document !== "undefined") {
     cardEl.scrollTop = 0;
     wrapEl.classList.remove("mini-on");
     wrapEl.style.setProperty("--p", "0");
-    const RANGE = 130;
+    const RANGE = 80;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let ticking = false;
     const updateP = () => {
