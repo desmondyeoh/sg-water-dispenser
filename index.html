@@ -88,7 +88,11 @@
 
 <p id="status" role="status">⏳ Loading…</p>
 
-<section id="card" hidden aria-label="Dispenser details"></section>
+<div id="card-wrap" hidden>
+  <div id="card-bar" role="button" aria-label="Back to top of this card" title="Back to top"></div>
+  <button id="card-close" type="button" aria-label="Close">✕</button>
+  <section id="card" aria-label="Dispenser details"></section>
+</div>
 
 <section id="list-panel" hidden aria-label="Nearest points">
   <div class="panel-head">
