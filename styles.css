@@ -99,6 +99,12 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .card-hero{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
 .card-big{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--deep);white-space:nowrap;flex:0 0 auto}
 .card-away{color:var(--muted);font-weight:700;min-width:0}
+.mini-anchor{position:sticky;top:-12px;height:0;z-index:6}
+.card-mini{position:absolute;top:12px;left:-20px;right:-20px;display:flex;align-items:center;gap:8px;padding:11px 64px 11px 20px;background:var(--card);border-bottom:1px solid var(--glass-border);border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 8px 16px rgba(11,59,77,.10);font-weight:800;font-size:.98rem;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+#card.mini-on .card-mini{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.mini-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mini-dist{color:var(--deep);white-space:nowrap}
+.mini-temps{white-space:nowrap}
 #card-close{position:absolute;top:10px;right:12px;background:var(--surface);border:none;border-radius:50%;width:44px;height:44px;font-size:1.05rem;color:var(--deep);cursor:pointer}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .badge{font-size:.82rem;font-weight:800;padding:5px 10px;border-radius:999px}

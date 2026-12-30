@@ -456,7 +456,9 @@ if (typeof document !== "undefined") {
       </div>`;
     }
 
+    const miniTemps = tempBadges(tags.temperature).map((label) => label.split(" ")[0]).join("");
     cardEl.innerHTML = `
+      <div class="mini-anchor"><div class="card-mini" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div></div>
       <div class="sheet-handle" aria-hidden="true"></div>
       <button id="card-close" type="button" aria-label="Close">✕</button>
       <h3>${escapeHtml(point.name)}</h3>
@@ -466,6 +468,10 @@ if (typeof document !== "undefined") {
       <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
       ${community}`;
     cardEl.hidden = false;
+    cardEl.scrollTop = 0;
+    cardEl.classList.remove("mini-on");
+    cardEl.onscroll = () => { cardEl.classList.toggle("mini-on", cardEl.scrollTop > 150); };
+    cardEl.querySelector(".card-mini").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
     document.querySelector("#card-close").addEventListener("click", () => { cardEl.hidden = true; selectedPoint = null; });
 
     if (isCommunity(point)) {
