@@ -409,7 +409,6 @@ if (typeof document !== "undefined") {
   let allPoints = [];
   const cardEl = document.querySelector("#card");
   const wrapEl = document.querySelector("#card-wrap");
-  const headEl = document.querySelector("#card-head");
   const countEl = document.querySelector("#count");
   function setCardHidden(v) { wrapEl.hidden = v; cardEl.hidden = v; }
   document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
@@ -461,29 +460,22 @@ if (typeof document !== "undefined") {
     }
 
     const miniTemps = tempBadges(tags.temperature).map((label) => label.split(" ")[0]).join("");
-    headEl.innerHTML = `
-      <div class="head-mini" role="button" aria-label="Back to top of this card" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>
-      <div class="head-full">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <h3>${escapeHtml(point.name)}</h3>
-        <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
-        <div class="head-rows">
-          ${badges ? `<p class="badges">${badges}</p>` : ""}
-          ${rows.join("")}
-        </div>
-      </div>`;
     cardEl.innerHTML = `
+      <div class="head-sticky" role="button" aria-label="Back to top of this card" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h3>${escapeHtml(point.name)}</h3>
+      <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
+      <div class="head-rows">
+        ${badges ? `<p class="badges">${badges}</p>` : ""}
+        ${rows.join("")}
+      </div>
       <a class="card-go" target="_blank" rel="noopener" href="${directionsUrl(point)}">Get Directions →</a>
       ${community}`;
     setCardHidden(false);
     cardEl.scrollTop = 0;
     wrapEl.classList.remove("mini-on");
     wrapEl.style.setProperty("--p", "0");
-    headEl.style.height = "auto";
-    const headFull = headEl.offsetHeight;
-    headEl.style.height = "";
-    wrapEl.style.setProperty("--head-full", `${headFull}px`);
-    const RANGE = Math.min(130, Math.max(60, headFull - 47));
+    const RANGE = 130;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let ticking = false;
     const updateP = () => {
@@ -494,7 +486,7 @@ if (typeof document !== "undefined") {
       wrapEl.classList.toggle("mini-on", p >= 0.995);
     };
     cardEl.onscroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateP); } };
-    headEl.querySelector(".head-mini").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
+    cardEl.querySelector(".head-sticky").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
 
     if (isCommunity(point)) {
       cardEl.querySelectorAll("[data-vote]").forEach((btn) => {
