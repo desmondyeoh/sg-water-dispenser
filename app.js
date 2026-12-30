@@ -227,11 +227,15 @@ if (typeof document !== "undefined") {
       "text-halo-width": 1.6
     };
     try {
+      // Add order matters: MapLibre places later layers first, so the last
+      // added wins label collisions. Block numbers go first (lowest
+      // priority): there are hundreds of them and they crowded out estate
+      // names (Alkaff Lakeview never placed). Major POIs go last.
       map.addLayer({
-        id: "sgwd-pois-major", type: "symbol", source: "protomaps", "source-layer": "pois", minzoom: 14,
-        filter: ["in", ["get", "kind"], ["literal", ["mall", "station", "hospital", "school"]]],
-        layout: { "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 12, "text-max-width": 9, "text-padding": 2 },
-        paint: poiPaint
+        id: "sgwd-block-numbers", type: "symbol", source: "protomaps", "source-layer": "buildings", minzoom: 16,
+        filter: ["has", "addr_housenumber"],
+        layout: { "text-field": ["get", "addr_housenumber"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-padding": 2 },
+        paint: { "text-color": dark ? "#c8d6de" : "#5b7a88", "text-halo-color": dark ? "#16232b" : "#ffffff", "text-halo-width": 1.4 }
       });
       map.addLayer({
         id: "sgwd-pois-residential", type: "symbol", source: "protomaps", "source-layer": "pois", minzoom: 15,
@@ -240,10 +244,10 @@ if (typeof document !== "undefined") {
         paint: poiPaint
       });
       map.addLayer({
-        id: "sgwd-block-numbers", type: "symbol", source: "protomaps", "source-layer": "buildings", minzoom: 16,
-        filter: ["has", "addr_housenumber"],
-        layout: { "text-field": ["get", "addr_housenumber"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-padding": 2 },
-        paint: { "text-color": dark ? "#c8d6de" : "#5b7a88", "text-halo-color": dark ? "#16232b" : "#ffffff", "text-halo-width": 1.4 }
+        id: "sgwd-pois-major", type: "symbol", source: "protomaps", "source-layer": "pois", minzoom: 14,
+        filter: ["in", ["get", "kind"], ["literal", ["mall", "station", "hospital", "school"]]],
+        layout: { "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 12, "text-max-width": 9, "text-padding": 2 },
+        paint: poiPaint
       });
     } catch (e) { /* stock labels still work without ours */ }
   }
