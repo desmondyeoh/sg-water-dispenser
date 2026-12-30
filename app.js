@@ -412,6 +412,8 @@ if (typeof document !== "undefined") {
   const countEl = document.querySelector("#count");
   function setCardHidden(v) { wrapEl.hidden = v; cardEl.hidden = v; }
   document.querySelector("#card-close").addEventListener("click", () => { setCardHidden(true); selectedPoint = null; });
+  const barEl = document.querySelector("#card-bar");
+  barEl.addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
 
   function directionsUrl(point) {
     return `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lon}&travelmode=walking`;
@@ -460,8 +462,8 @@ if (typeof document !== "undefined") {
     }
 
     const miniTemps = tempBadges(tags.temperature).map((label) => label.split(" ")[0]).join("");
+    barEl.innerHTML = `💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}`;
     cardEl.innerHTML = `
-      <div class="head-sticky" role="button" aria-label="Back to top of this card" title="Back to top">💧 <span class="mini-name">${escapeHtml(point.name)}</span><span class="mini-dist">${formatDistance(point.distance)}</span>${miniTemps ? `<span class="mini-temps">${miniTemps}</span>` : ""}</div>
       <div class="sheet-handle" aria-hidden="true"></div>
       <h3>${escapeHtml(point.name)}</h3>
       <div class="card-hero"><span class="card-big">${formatDistance(point.distance)}</span><span class="card-away">away · straight-line from ${escapeHtml(originShortLabel())}</span></div>
@@ -486,7 +488,6 @@ if (typeof document !== "undefined") {
       wrapEl.classList.toggle("mini-on", p >= 0.995);
     };
     cardEl.onscroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateP); } };
-    cardEl.querySelector(".head-sticky").addEventListener("click", () => { cardEl.scrollTo({ top: 0, behavior: "smooth" }); });
 
     if (isCommunity(point)) {
       cardEl.querySelectorAll("[data-vote]").forEach((btn) => {
